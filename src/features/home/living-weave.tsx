@@ -61,12 +61,12 @@ export function LivingWeave({ selected }: { selected: GoalId }) {
   const active = eligible && visible && inView && supported && !staticView && !failed;
   const current = goals.find((goal) => goal.id === selected)!;
   return <div className="weave-composition">
-    <div className="art-caption"><span className="art-caption-rule" />INDIVIDUAL AMBITIONS.<br /><span>CONNECTED POSSIBILITIES.</span></div>
+    <div className="art-caption"><span className="art-caption-rule" />THREE PATHS.<br /><span>MORE POSSIBILITIES.</span></div>
     <div ref={stage} className="weave-stage" data-scene-state={active && ready ? "interactive" : "static"} data-selected-goal={selected} aria-hidden="true">
       <div className={`weave-poster-layer ${active && ready ? "is-hidden" : ""}`}><WeavePoster selected={selected} /></div>
       {active && <SceneBoundary onFailure={onFailure}><Scene selected={selected} onReady={onReady} onFailure={onFailure} onDispose={onDispose} /></SceneBoundary>}
     </div>
-    <div className="art-footnote"><span className="art-goal"><span className="status-dot" />{current.short}</span><span className="art-footnote-copy">A different path.<br />A new possibility.</span></div>
+    <div className="art-footnote"><span className="art-goal"><span className="status-dot" />{current.number} / {current.short}</span><span className="art-footnote-copy">A change in perspective.<br />A place to begin.</span></div>
     {eligible && supported && !failed && <button className="art-view-toggle" onClick={() => { setStaticView(!staticView); setReady(false); }}>{staticView ? "Use interactive artwork" : "Use static artwork"}</button>}
     {failed && <span className="art-view-toggle">Static artwork · interactive view unavailable</span>}
   </div>;

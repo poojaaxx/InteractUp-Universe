@@ -7,7 +7,7 @@ const performanceURL = process.env.PERFORMANCE_URL || "http://127.0.0.1:3100";
 for (const value of [reviewURL, performanceURL]) {
   if (!["localhost", "127.0.0.1"].includes(new URL(value).hostname)) throw new Error("Use local review servers only.");
 }
-const output = path.resolve("test-results/phase-4a");
+const output = path.resolve(process.env.REVIEW_OUTPUT || "test-results/phase-4a");
 await fs.mkdir(output, { recursive: true });
 const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
 const errors = [];
@@ -64,6 +64,8 @@ async function measure(reducedMotion) {
     return {
       ...window.__heroMeasurements,
       domContentLoaded: navigation.domContentLoadedEventEnd,
+      documentEncodedBytes: navigation.encodedBodySize,
+      posterMarkupBytes: new TextEncoder().encode(document.querySelector('.weave-poster')?.outerHTML || '').length,
       resources: performance.getEntriesByType("resource").map((entry) => ({ name: new URL(entry.name).pathname, encodedBytes: entry.encodedBodySize, decodedBytes: entry.decodedBodySize })),
       renderer: canvas ? { trianglesIncludingShadowPass: Number(canvas.dataset.triangles), drawCallsIncludingShadowPass: Number(canvas.dataset.drawCalls), frames: Number(canvas.dataset.frames), dpr: canvas.width / canvas.getBoundingClientRect().width, device: debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : "not exposed" } : null,
     };

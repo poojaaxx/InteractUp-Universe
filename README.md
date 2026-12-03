@@ -1,6 +1,6 @@
 # InteractUp Universe
 
-A competition redesign project for InteractUp. Phase 4A implements the approved Living Weave hero, reusable visual tokens, responsive global navigation and three goal-selection paths. This is a redesign preview, not the official InteractUp platform or a functioning community/event service. Further homepage sections remain deferred for visual review.
+A competition redesign project for InteractUp. Phase 4A implements the approved Living Weave hero, reusable visual tokens, responsive global navigation and three goal-selection paths. Phase 4A.1 refines the sculpture, goal perspectives, composition and compact mobile experience. This is a redesign preview, not the official InteractUp platform or a functioning community/event service. Further homepage sections remain deferred for visual review.
 
 ## Prerequisites and installation
 
@@ -90,6 +90,12 @@ scripts/review-hero.mjs        local screenshot and production measurement helpe
 ```
 
 Future navigation, UI primitives, homepage sections, animation utilities, hooks, feature modules, content/types and public asset directories have an explicit placement plan in [TECH_ARCHITECTURE.md](docs/TECH_ARCHITECTURE.md). Create them with their first real use instead of empty scaffolding or fake implementations. No published community data or demo opportunity fixtures have been introduced.
+
+## Phase 4A.1 refinement
+
+The open Confluence sculpture replaces the ring-like prototype. Goal selection now changes perspective, color, slight path lift and context; all poses remain available through HTML controls and URL state. Mobile uses three compact goal tiles with a shared selected description, plus a static SVG derived from the same geometry. No additional sections or backend features were added. See [verification and before/after evidence](docs/PHASE_4A1_VERIFICATION.md).
+
+Run `node scripts/prototype-weave.mjs` for the three isolated geometry studies; `node scripts/review-refinement.mjs` captures the current dev hero/goal/fallback screenshots and a short WebM under ignored `tmp/phase-4a1/after/`. Set `REVIEW_OUTPUT` to `tmp/phase-4a1/performance` when running the production measurement helper to keep refinement evidence separate. Stop after Phase 4A.1 for visual review.
 
 ## Scope and next phase
 

@@ -1,17 +1,42 @@
 import type { GoalId } from "./goals";
-
-const paths = [
-  { id: "ideas", color: "#625a7c", d: "M208 492C296 544 462 458 492 316C523 169 433 115 343 183C262 245 250 332 296 398" },
-  { id: "connections", color: "#e1ded2", d: "M157 379C84 319 177 112 288 97C402 81 502 304 422 410C350 507 214 423 233 335" },
-  { id: "confidence", color: "#b9b8ad", d: "M162 491C176 387 361 310 438 199C514 87 427 51 350 104C273 159 178 289 142 377C117 435 119 482 162 491" },
-];
-
-export function WeavePoster({ selected }: { selected: GoalId }) {
-  return <svg className="weave-poster" viewBox="0 0 640 600" fill="none" aria-hidden="true">
-    {paths.map(({ id, color, d }) => <g key={id}>
-      <path d={d} stroke="#050608" strokeWidth="55" strokeLinejoin="round" transform="translate(3 7)" />
-      <path d={d} stroke={selected === id ? "#c4f82a" : color} strokeWidth="50" strokeLinejoin="round" />
-      <path d={d} stroke="#ffffff" strokeOpacity="0.09" strokeWidth="1" transform="translate(-21 -1)" />
-    </g>)}
-  </svg>;
+import { pathIds, pathColors, ribbonSection, projectPoint, type Point3 } from "./weave-form";
+// Depth-sorted cross-section faces preserve the actual open paths and twists without Three.js.
+export function WeavePoster({ selected }: {
+    selected: GoalId;
+}) {
+    const faces: {
+        id: GoalId;
+        depth: number;
+        d: string;
+        side: number;
+    }[] = [];
+    for (const id of pathIds) {
+        const rings: Point3[][] = [];
+        for (let step = 0; step <= 44; step++) {
+            const { center, across, depth, width, thickness } = ribbonSection(id, step / 44);
+            rings.push([[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([a, d]) => projectPoint(center.map((v, i) => v + across[i] * a * width / 2 + depth[i] * d * thickness / 2) as Point3, selected)));
+        }
+        for (let step = 0; step < 44; step++)
+            for (let side = 0; side < 4; side++) {
+                const points = [rings[step][side], rings[step + 1][side], rings[step + 1][(side + 1) % 4], rings[step][(side + 1) % 4]];
+                const a = points[1].map((v, i) => v - points[0][i]), b = points[3].map((v, i) => v - points[0][i]);
+                const normal = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+                // Polygon traversal is opposite to the mesh's triangle winding.
+                if (normal[2] > 0)
+                    continue;
+                faces.push({ id, depth: points.reduce((n, p) => n + p[2], 0) / 4, d: points.map(([x, y], i) => `${i ? 'L' : 'M'}${(320 + x * 79).toFixed(1)},${(270 - y * 79).toFixed(1)}`).join('') + 'Z', side });
+            }
+    }
+    faces.sort((a, b) => a.depth - b.depth);
+    return <svg className="weave-poster" viewBox="0 0 640 540" fill="none" aria-hidden="true">
+  <defs>{pathIds.flatMap(id => [false, true].map(edge => {
+            const color = id === selected ? '#c4f82a' : pathColors[id];
+            const shade = (factor: number) => `rgb(${[1, 3, 5].map(offset => Math.round(parseInt(color.slice(offset, offset + 2), 16) * factor)).join(',')})`;
+            return <linearGradient key={`${id}-${edge}`} id={`poster-${id}-${edge}`} gradientUnits="userSpaceOnUse" x1="120" y1="60" x2="480" y2="510"><stop stopColor={shade(edge ? .65 : 1)}/><stop offset=".5" stopColor={shade(edge ? .5 : .88)}/><stop offset="1" stopColor={shade(edge ? .58 : .98)}/></linearGradient>;
+        }))}</defs>
+  {faces.map((face, i) => {
+            const fill = `url(#poster-${face.id}-${face.side % 2 === 1})`;
+            return <path key={i} d={face.d} fill={fill} stroke={fill} strokeWidth="1" strokeLinejoin="round"/>;
+        })}
+ </svg>;
 }

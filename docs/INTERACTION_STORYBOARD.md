@@ -109,3 +109,7 @@ Audience choices are suggestions, not exclusion rules. A founder can still brows
 ## Evaluation tasks for the next approved phase
 
 Prototype a first-time student finding an eligible activity, a professional comparing time commitments, a coordinator finding an enquiry route, and keyboard/mobile users doing the same without canvas. Observe comprehension within the first few seconds and whether map selection helps rather than delays decision-making. Test data-error versus empty-state comprehension and demo-versus-real status. No user-testing results are claimed by this storyboard.
+
+## Phase 4A.1 hero behavior amendment
+
+Selecting a goal now changes the sculpture's orientation and slight offset as well as path emphasis/context. This supersedes the earlier prohibition on purposeful goal perspective changes; the camera stays fixed, pointer travel stays restrained and no idle rotation is introduced. One Fiber interpolation retargets from the current pose when interrupted. URL state and semantic radios remain the source of truth. Static SVG projects the same geometry/perspective immediately. On mobile three adjacent labeled goal tiles display the selected description beneath, with associated accessible descriptions for every radio. Headline/CTA remain readable during the short entrance. See [verification](PHASE_4A1_VERIFICATION.md).

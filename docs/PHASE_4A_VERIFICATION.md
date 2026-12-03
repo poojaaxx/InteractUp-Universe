@@ -91,3 +91,7 @@ Reviewed actual images for typography, word separation, clipping, gaps, alignmen
 - No additional dependencies, live credentials, package/lockfile edits, backend integration, website deployment or extra homepage sections. Screenshot/report artifacts remain ignored; font assets/licenses and the reproducible helper are legitimate source deliverables.
 - Development URL: `http://127.0.0.1:3000`. Leave the development server running; the production measurement server may be stopped after review. New Playwright runs clear generated `test-results`; rerun the helper if screenshots need regenerating.
 - The requested commit message is `Build visual foundation and Living Weave hero`. Final author/commit/push/hash equality and clean-tree state are verified after committing and reported separately. Stop for visual approval before any additional homepage implementation.
+
+## Subsequent visual refinement
+
+This report preserves the Phase 4A baseline and its measured results. Pooja approved the technical foundation and requested visual refinement after manual review; it did not constitute final visual approval. Phase 4A.1 replaces the ring-like geometry and refines composition, interaction and mobile density. See [PHASE_4A1_VERIFICATION.md](PHASE_4A1_VERIFICATION.md) for current evidence, comparisons and remaining limits.

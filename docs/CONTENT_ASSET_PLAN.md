@@ -78,3 +78,7 @@ Priority order: A01/A05/A06/A13/A14 establish truthful identity and participatio
 Use DESIGN_SYSTEM's single budget source: static first-view illustration ≤100 KB; typical photo ≤150 KB/largest ≤250 KB; fonts together ≤120 KB compressed; first immersive runtime/assets ≤1.5 MB compressed; no hero video; optional click-to-play video ≤2 MB selected rendition/roughly ≤15 seconds. These are planning constraints to validate after real assets exist, not achieved file-size claims.
 
 This phase produces only documentation-based wireframes and asset requirements. No final assets are copied from the research references, no production media is generated and no large media library is downloaded.
+
+## Phase 4A.1 asset revision
+
+A03 is now the original open Confluence geometry, selected from three actual local procedural studies; A04 is a depth-sorted SVG projection of the same pure path definition, including each goal perspective. No new downloaded, generative raster/video, third-party model or permission-dependent media was introduced. Local browser screenshots and WebM are ignored review evidence, not website media. Font files and licenses are unchanged. General community/skills/peer supporting copy was rechecked against the [official homepage](https://www.interactup.in/) on 3 December 2026; no statistics, availability or outcomes were inferred. [Refinement evidence](PHASE_4A1_VERIFICATION.md).

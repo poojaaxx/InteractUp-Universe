@@ -128,3 +128,7 @@ Core Web Vitals targets remain LCP ≤2.5 s, INP ≤200 ms, CLS ≤0.1 at the 75
 ## Review acceptance before implementation
 
 Approve screen hierarchy at 1440/390, test 320 px and 200%/400% zoom when implemented, validate actual contrast over all imagery and states, run keyboard/screen-reader tasks, prototype the two immersive contexts against budgets and confirm permissioned content. No numeric budget or wireframe establishes that an unbuilt scene is usable or fast.
+
+## Phase 4A.1 implementation refinement
+
+H01 retains the approved palette/fonts/tokens. Desktop display type now reaches 104 px at 1440 and 128 px at 1920, with a staggered second line. Mobile goal labels are 14 px, metadata generally 11–12 px, selected descriptions 14 px. Static artwork is 130–154 px high; shared geometry/projection gives each goal a distinct perspective without WebGL. Satin roughness 0.56, metalness 0.06, analytic lighting and a 1024 shadow map require no postprocessing. Scene entrance is 420 ms, headline translation 420–450 ms, finite interruptible object easing with no idle loop. Original targets are not achieved performance claims; see [Phase 4A.1 verification](PHASE_4A1_VERIFICATION.md).

@@ -145,3 +145,7 @@ Reference: [WCAG 2.2](https://www.w3.org/TR/WCAG22/). Manual evaluation remains 
 ## Design review artifacts for future phases
 
 Produce an approved moodboard, desktop/mobile key screens, component states, interaction storyboard and content inventory before polishing 3D. Review home, explore, event detail, registration, Passport and institutional enquiry as a connected flow. Save permitted asset sources and licenses with the project. These are future deliverables, not existing artifacts.
+
+## Phase 4A.1 refinement
+
+The implemented H01 now uses an open Confluence sculpture selected after three rendered studies. Variable-width twisted paths replace the ring-like silhouette; a staggered headline shares the editorial stage. Goal changes reveal distinct object perspectives, not camera travel or continuous rotation. Mobile uses compact adjacent controls and a smaller sculpture derived from the same geometry. The practical supporting copy describes communities, skills and peer connection. Earlier six-column/ring-like implementation descriptions above are historical design starting points. See [PHASE_4A1_VERIFICATION.md](PHASE_4A1_VERIFICATION.md) for evidence and limits. Stop for visual approval before additional sections.

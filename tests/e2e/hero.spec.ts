@@ -11,10 +11,13 @@ test("hero is readable, local-only and keyboard reachable", async ({ page }) => 
   await expect(page).toHaveTitle("InteractUp Universe — Your potential. Beyond limits.");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your potential.Beyond limits.");
   await expect(page.getByRole("button", { name: "Explore opportunities" })).toBeVisible();
+  expect(await page.locator('.skip-link').evaluate(element=>element.getBoundingClientRect().bottom)).toBeLessThanOrEqual(0);
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
+  expect(await page.locator('.skip-link').evaluate(element=>element.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
+  expect(await page.locator('.skip-link').evaluate(element=>element.getBoundingClientRect().bottom)).toBeLessThanOrEqual(0);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(700);
   expect(errors).toEqual([]);
@@ -137,6 +140,20 @@ test("all required viewport widths fit without horizontal overflow", async ({ pa
   }
 });
 
+test("compact mobile controls retain descriptions and handle rapid selections", async ({ page }) => {
+  for(const width of [320,390]){
+    await page.setViewportSize({width,height:844});
+    await page.goto('/');
+    await page.evaluate(()=>document.fonts.ready);
+    expect(await page.locator('.goal-options').evaluate(element=>element.getBoundingClientRect().bottom)).toBeLessThan(800);
+    for(const title of ['Find connections','Bring ideas to life','Build confidence','Bring ideas to life']) await page.getByText(title,{exact:true}).click();
+    await expect(page).toHaveURL(/goal=ideas/);
+    await expect(page.locator('.goal-detail')).toHaveText('Follow your curiosity. Start something.');
+    await expect(page.getByRole('radio',{name:'Bring ideas to life',exact:true})).toHaveAccessibleDescription('Follow your curiosity. Start something.');
+    await expect(page.locator('canvas')).toHaveCount(0);
+  }
+});
+
 test("desktop scene responds, settles, and can switch to a static view", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-chromium", "WebGL is intentionally not loaded on mobile/reduced-motion devices.");
   const errors: string[] = [];
@@ -154,8 +171,22 @@ test("desktop scene responds, settles, and can switch to a static view", async (
   expect(Number(await canvas.getAttribute("data-frames"))).toBe(frames);
   expect(Number(await canvas.getAttribute("data-triangles"))).toBeGreaterThan(0);
   expect(Number(await canvas.getAttribute("data-triangles"))).toBeLessThanOrEqual(30_000);
-  await page.getByText("Find connections", { exact: true }).click();
+  const originalPerspective=await canvas.getAttribute('data-orientation');
+  const transitionSamples = await page.evaluate(async () => {
+    (document.querySelector('input[value="connections"]') as HTMLInputElement).click();
+    const samples:string[]=[];
+    for(let frame=0;frame<12;frame++){
+      await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+      samples.push(document.querySelector('canvas')?.getAttribute('data-orientation')||'');
+    }
+    return [...new Set(samples)];
+  });
+  expect(transitionSamples.length).toBeGreaterThan(2);
   await expect.poll(async () => Number(await canvas.getAttribute("data-frames"))).toBeGreaterThan(frames);
+  await expect.poll(async()=>await canvas.getAttribute('data-orientation')).not.toBe(originalPerspective);
+  for(const title of ['Bring ideas to life','Build confidence','Find connections','Bring ideas to life']) await page.getByText(title,{exact:true}).click();
+  await expect(page).toHaveURL(/goal=ideas/);
+  await expect.poll(async()=>await canvas.getAttribute('data-orientation')).toBe('-0.2300,-0.4800,0.1000');
   await page.getByRole("button", { name: "Use static artwork", exact: true }).click();
   await expect(canvas).toHaveCount(0);
   await expect(stage).toHaveAttribute("data-scene-state", "static");

@@ -172,3 +172,7 @@ If permissions/evidence are absent, omit H06 cleanly. Do not invent a quote, com
 ## Cross-section acceptance
 
 At 1440 and 390, the hero CTA and conventional navigation must be recognizable without motion. Every retained module must have source-approved content or an explicit demonstration context. Deep links must work without choosing an audience. Details and registration/enquiry remain conventional routed experiences; this design phase neither implements them nor authorizes live collection. No section requires a scroll animation to reveal eligibility, cost, status or an action.
+
+## Current H01 refinement, Phase 4A.1
+
+The earlier H01 layout table is a design starting point. The implemented hero now has a staggered headline and shared asymmetric art stage, open converging/diverging paths, practical community/skills/peer copy, three meaningful object perspectives and compact mobile radio tiles with a shared selected description. Six audience choices remain in navigation's honest future dialogs. H02–H08 remain deferred. [Actual refinement evidence](PHASE_4A1_VERIFICATION.md).

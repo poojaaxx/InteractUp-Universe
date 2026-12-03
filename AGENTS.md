@@ -2,7 +2,7 @@
 
 ## Current authorization
 
-Phase 4A: Visual Foundation, Global Navigation and Signature Hero Implementation, explicitly authorized by Pooja on 3 December 2026 (Asia/Kolkata). The Living Weave direction, palette, font pairing and asset strategy are approved. Implement the global design system, root layout/navigation, H01 hero, three goal choices and necessary mobile/static/accessibility fallbacks. Verify actual browser screenshots, interaction/accessibility tests and performance, document findings, then commit/push to `origin/main`. Stop after Phase 4A for the user's visual review.
+Phase 4A.1: Living Weave Hero — Visual and Interaction Refinement, explicitly authorized by Pooja on 3 December 2026 (Asia/Kolkata). Preserve the approved technical foundation and concept. Investigate actual rendering, compare three lightweight geometry studies, refine H01 sculpture/composition/copy/motion/mobile controls, verify before-and-after browser evidence and actual performance, then commit/push to `origin/main`. Stop after Phase 4A.1 for visual review; no additional homepage or backend features.
 
 Git is configured on `main` with repository-local `Pooja <poojaavijayakumar@gmail.com>` and `https://github.com/poojaaxx/InteractUp-Universe.git`. The private remote and matching initial planning commit were verified in the preceding phase.
 
@@ -64,6 +64,6 @@ Follow the roadmap gate by gate. A roadmap estimate is not a deadline commitment
 - Keep the repository private during development. Verify the intended remote and its visibility before pushing; do not choose a remote by a similar repository name.
 - Do not create unnecessary branches, force-push, amend/rebase published commits, or rewrite history without explicit approval.
 - Never commit API keys, passwords, credentials, environment secrets, private participant data or authentication state. Review the entire intended diff and staged paths before committing; `.gitignore` does not remove already tracked secrets.
-- Use concise, natural, meaningful commit messages without AI co-author trailers. The authorized Phase 4A commit message is exactly: `Build visual foundation and Living Weave hero`. Previous messages and work remain in Git history; do not rewrite them.
+- Use concise, natural, meaningful commit messages without AI co-author trailers. The authorized Phase 4A.1 commit message is exactly: `Refine Living Weave hero and interactive visual experience`. Previous messages and work remain in Git history; do not rewrite them.
 - Record AI-assisted work accurately in `docs/AI_USAGE_LOG.md`; do not use commit trailers as a substitute for disclosure.
 - For this task, push only to the configured remote's `main` after the required checks pass. Stop and report exact authentication, remote or identity blockers instead of trying a different identity, repository or history rewrite.
