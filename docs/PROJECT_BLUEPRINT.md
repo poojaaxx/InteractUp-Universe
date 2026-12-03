@@ -1,0 +1,95 @@
+# InteractUp Universe — product blueprint
+
+Status: architecture and core scope approved with Pooja's refinements, 3 December 2026. Application initialization and implementation remain unauthorized. Evidence about the original site belongs in [WEBSITE_AUDIT.md](WEBSITE_AUDIT.md).
+
+## Approved planning refinements
+
+Retain Next.js App Router, TypeScript, React, Tailwind CSS and Supabase. Use Motion for micro-interactions/component transitions and React Three Fiber/Three.js for meaningful immersive experiences. GSAP/ScrollTrigger remain planned options for cinematic scroll storytelling; evaluate Lenis during animation implementation. Defer LLM integration until the core website is complete and avoid unnecessary Round 1 admin features.
+
+Premium, original competition-quality visuals and functional usability are joint priorities. Start with one signature 3D experience, then introduce further interactions where they provide meaningful value; there is no one-interaction limit across the site. Avoid generic gaming, cryptocurrency or space templates. Use verified InteractUp content wherever available, label demonstration data clearly and never fabricate actual registrations, partnerships, testimonials or statistics. Accessibility, mobile responsiveness and performance are core requirements.
+
+## Product recommendation
+
+Build a connected growth platform around one promise: help a visitor find a relevant place to participate, understand the commitment, and take a trustworthy next step. Keep **InteractUp Universe** and **Your potential. Beyond limits.** as the proposed concept and tagline, subject to brand approval.
+
+The strongest competition story is a complete journey: choose a goal → discover a suitable community/event → register → find the saved plan and status in a Growth Passport. In demonstration mode this is explicitly a demo submission, not an actual InteractUp registration confirmation. A purposeful constellation makes relationships understandable. It should never delay access to content.
+
+Do not build a virtual world, an open social network, or a comprehensive organization-management system for the first entry. Those products introduce moderation, data and operational requirements without strengthening the core demonstration.
+
+## Product principles
+
+1. Browse before sign-in; request an account only when saving or registering needs durable identity.
+2. Personalization is explicit and reversible. Audience selection highlights relevant options without hiding other routes or inferring identity.
+3. Plain names accompany creative names: “Growth Passport — your saved plan.”
+4. Use the same opportunity data for list, constellation and recommendations.
+5. Make submitted, confirmed and attended different states. Neither registration nor a button click proves attendance or achievement.
+6. Show who runs an activity, what it requires and what happens next. No invented urgency or social proof.
+
+## Proposed sitemap
+
+All routes below are future proposals, not files to create in this phase. Route groups are implementation organization and do not appear in URLs.
+
+| Route | Purpose / main action | Priority |
+| --- | --- | --- |
+| `/` | Introduce promise; choose audience; discover | Core |
+| `/explore` | Filterable community list, optional constellation; select initiative | Core |
+| `/communities/[slug]` | Audience, activities, commitment, cost, contact/join path | Core |
+| `/events` | Upcoming / past events; filter by goal, date, format | Core |
+| `/events/[slug]` | Verified detail, availability, registration | Core |
+| `/navigator` | Short goal/preferences flow and explained recommendations | Core |
+| `/for/students` | Student and early-career entry; relevant next steps | Core |
+| `/for/institutions` | Programme overview and institutional enquiry | Core |
+| `/for/companies` | Proposed collaboration options and partnership enquiry | Core |
+| `/for/founders` | Entrepreneur pathway into approved activities | Core |
+| `/programmes/immersion` | Institutional programme detail; request proposal | Core if content approved; otherwise defer dedicated route |
+| `/about` | Mission, how participation works, approved team information | Core |
+| `/contact` | Structured enquiry; clear contact alternatives | Core |
+| `/sign-in`, `/auth/callback` | Email-link sign-in and safe callback/error handling | Core |
+| `/passport` | Own profile, saved opportunities, registrations, next actions | Core, authenticated |
+| `/privacy`, `/terms`, `/accessibility` | Accurate policies, data handling, accessibility contact | Core |
+| `/stories`, `/stories/[slug]` | Permissioned community stories | Optional |
+| `/resources` | Curated learning material with owner maintenance | Optional |
+| `/admin` | Restricted content/registration management | Optional; use provider dashboard initially |
+| `/verify/[id]` | Owner-authorized credential verification | Deferred |
+
+Primary navigation: Explore, Events, For you (audience menu), About. Keep Find my path and Passport/sign-in as clear actions. Footer: institutions, companies, founders, contact and policies. Keep the top-level navigation compact; make every route reachable through normal links.
+
+Use community/initiative as one canonical content entity. An event may belong to a community. A programme is a structured offer; it must not be duplicated as unrelated records across audience pages. Challenges use event details with a challenge format rather than another disconnected product.
+
+## Audience journeys and completion definitions
+
+| Audience / intent | Journey | Successful outcome | Recovery / trust requirement |
+| --- | --- | --- | --- |
+| Student finding confidence or peers | Student entry → goal selection → community detail → suitable event → sign in → register → Passport | A durable registration and visible status | Preserve intended event across sign-in; display empty/full/closed states honestly |
+| Young professional with limited time | Explore → format/availability filter → compare commitment → save → register later | Saved choice survives refresh and another session | Explain recommendation reasons; allow anonymous browsing |
+| College coordinator | Institutions → programme detail → cohort needs → enquiry → reference | Enquiry stored with reference and stated follow-up process | No invented quote or guaranteed response time; label estimates |
+| Company/brand representative | Companies → collaboration options → relevant objective → enquiry | Stored partnership lead and next-step explanation | No unapproved partner logos, placement promises or sponsorship claims |
+| Community/event participant | Direct event link → eligibility/date/timezone → register → Passport → cancel if offered | Clear registration status and return access | Distinguish pending application from confirmed seat; timezone and location explicit |
+| Aspiring entrepreneur | Founder entry → goal “test an idea” → relevant community/event → save or apply | A real application/registration tied to the chosen opportunity | Do not promise funding, mentors or co-founder matching without confirmed delivery |
+| Returning member | Sign-in → Passport → saved plan/upcoming registration | User can resume one actionable next step | Session expiry, no activity and deleted-event states remain understandable |
+
+## Essential content model and editorial workflow
+
+Each community needs an approved name/slug, summary, audience, goal tags, format, commitment, location, cost/fee note, eligibility, access method, owner/contact, source, review date and publication state. Each event adds start/end/timezone, registration window, status, capacity policy, venue/online instructions and cancellation policy. Keep private access instructions private where appropriate.
+
+Content workflow: collect verified InteractUp sources wherever available → confirm current details with owner → mark approved or clearly labeled sample → review rights → publish → recheck availability. Do not fill gaps with plausible facts. Missing important details should block real registration. Use an explicitly marked demo environment with synthetic opportunities if real publishing authorization is unavailable. Demo labels must remain visible on details, submission feedback and Passport; persisting a demo record never creates or confirms an actual InteractUp registration.
+
+## What makes the concept stronger
+
+- Constellation clusters by visitor goal, with readable relationships and a focused detail panel; size must not imply unsupported popularity.
+- Navigator answers “why this fits” using goal, availability and format, not opaque confidence scores. Visitors can edit inputs and see all results.
+- Passport records saved intent and actual system activity. Add a personal reflection only if needed; do not generate skill ratings or official credentials.
+- Give institutions and partners task-oriented pages rather than forcing everyone through a student-oriented immersive introduction.
+- Establish a polished signature scene and a reliable discovery/conversion flow first. Evaluate additional immersive storytelling or programme interactions by visitor value, visual quality, accessibility and measured cost; do not impose a one-scene cap.
+
+## Evaluation plan
+
+Proposed task targets, not achieved results: at least four of five formative test participants can find a suitable activity without assistance; no participant mistakes a demo event for a live offer; all critical tasks work without the canvas. Record task completion, confusion points and time-to-relevant-detail without exposing personal information. With such a small sample, report observations rather than statistical claims.
+
+## Remaining decisions and authorization
+
+1. Architecture and core scope are approved with the refinements above. Detailed visual tokens, final brand assets and any official use of the Universe name/tagline still need brand review.
+2. Choose real owner-approved content versus explicitly labeled demo content; confirm logo/photo permissions and whether institutional programme detail is in scope.
+3. Confirm deadline, team capacity, available budget and organizer rules. Estimates remain provisional until these are known.
+4. The core stack is approved; authorize application initialization and the next implementation phase separately. Account provisioning, production data, website publication and final submission require appropriate authorization later. The requested private Git planning push is authorized only when identity and configured-remote checks pass.
+5. LLM integration is deferred until core completion; unnecessary Round 1 admin features and official certificates remain outside the core. GSAP/ScrollTrigger remain planned animation options, Lenis awaits evaluation and further meaningful 3D interactions are permitted within approved performance/accessibility requirements.

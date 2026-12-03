@@ -1,0 +1,186 @@
+# Technical architecture
+
+Status: architecture and core scope approved with Pooja's refinements, 3 December 2026; not an installed stack. Approval covers planning decisions, not application initialization. No dependency manifests, application code, schema or service accounts were created. Premium original visual quality, usability, accessibility, mobile responsiveness and performance are joint requirements.
+
+## Stack decision
+
+Use a single Next.js application with managed Supabase services. A separate Express server, microservices, GraphQL gateway or custom authentication service is unnecessary for the proposed core.
+
+| Technology | Decision | Purpose / conditions |
+| --- | --- | --- |
+| Next.js App Router + React | Approved core; install only after implementation authorization | Server-rendered public content, routed detail pages, server-side auth and mutation boundaries |
+| TypeScript | Adopt, strict mode | Explicit domain types and server/client contracts |
+| Tailwind CSS | Adopt current compatible stable major | Design tokens and responsive styling; no obsolete configuration copied from older tutorials |
+| shadcn/ui | Selective adoption | Accessible dialog, field, menu and other primitives; customize styling and audit behavior |
+| Three.js + React Three Fiber | Approved for meaningful immersive experiences | Begin with one signature experience; add further valuable interactions with lazy client modules and equivalent HTML |
+| Drei | Select only needed helpers | Avoid importing broad helper collections or unnecessary assets |
+| Motion | Approved primary UI animation library | Micro-interactions and component transitions; use `motion/react` consistently |
+| GSAP + ScrollTrigger | Retain as planned animation options | Cinematic scroll-based storytelling where the storyboard justifies it; avoid conflicting animation ownership |
+| Lenis | Decision deferred to animation implementation | Begin with native scrolling; evaluate necessity, input behavior and accessibility then |
+| Supabase PostgreSQL + Auth | Adopt for durable core | User identity, saved choices, registrations and enquiries with RLS |
+| Supabase Storage | Conditional | Only if approved uploads/assets need it; no participant uploads initially |
+| Next.js Route Handlers | Adopt for mutations/integrations | Server validation, auth, idempotency and consistent responses |
+| Zod or equivalent small schema validator | Recommend | Runtime input validation; choose one approach |
+| Playwright + axe integration | Adopt in implementation | Behavioral browser tests and automated accessibility checks |
+| Vitest | Conditional dev dependency | Useful for ranking/validation logic; avoid tests that merely repeat implementation |
+| ESLint + TypeScript checks | Adopt | Explicit scripts for lint and type checking alongside production build |
+| Git/GitHub + Vercel | Git planning push authorized conditionally; website deployment remains future work | Private repository, verified Pooja identity and configured `main` remote required; CI/hosting after implementation authorization |
+| LLM / vector search | Defer until core website experience is complete | Rules-based Navigator first; no AI service needed for the core |
+
+Primary references reviewed: [Next.js setup](https://nextjs.org/docs/app/getting-started/installation), [Tailwind Next.js integration](https://tailwindcss.com/docs/installation/framework-guides/nextjs), [shadcn Next.js integration](https://ui.shadcn.com/docs/installation/next), [Motion React](https://motion.dev/docs/react), [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
+
+## Compatibility gate before installation
+
+- Use the then-current supported stable Next.js release, matching React/ReactDOM pair, and a supported Node LTS version available on the chosen Vercel runtime. The retrieved Next.js guide lists Node 20.9 as its minimum; a minimum is not a recommendation to use an old runtime.
+- React Three Fiber's documented pairing is Fiber 9 with React 19, Fiber 8 with React 18. Match the chosen React major and confirm Drei/Three peer ranges rather than upgrading independently. [Fiber installation](https://r3f.docs.pmnd.rs/getting-started/installation)
+- Check stable package metadata, engine requirements, peer ranges, security notices and current licenses when implementation starts. Pin resolved versions in one lockfile; do not claim that this uninstalled combination passed integration tests.
+- Confirm a production build, hydration, lazy scene loading, Auth callback/session refresh and a WebGL-failure fallback in a small vertical slice before adding visual complexity.
+- Use one package manager, preferably npm for a simple Windows handoff. Document `npm.cmd` usage if PowerShell execution policy prevents invoking `npm.ps1`. No install command is to run in this phase.
+
+## Runtime boundaries
+
+```text
+Browser
+  semantic pages / forms / lazy immersive client modules
+       | HTTPS
+Next.js on Vercel
+  Server Components: public data and private Passport rendering
+  Route Handlers: authenticated mutations and validated enquiries
+       | Supabase SDK with user session / least privilege
+Supabase
+  Auth + PostgreSQL constraints + Row Level Security
+       | optional later integration
+  Transactional email / approved external application links
+```
+
+Public content can be statically rendered or revalidated. Passport, auth callback and user-specific API responses must not enter shared caches. Keep immersive modules client-only and lazy; do not import browser/WebGL globals into Server Components. Return useful page content and an appropriate semantic fallback before loading a scene. Start with one signature experience; this is a delivery sequence, not a site-wide cap. Additional interactions need clear visitor value and independent mobile/accessibility/performance review. Avoid loading every scene on every route or running simultaneous offscreen canvases.
+
+Route protection is not enough: each handler verifies identity and resource ownership. Validate auth using server-side verified claims or the appropriate server-confirmed user API, not a client-supplied user ID or an unverified session object. Use current cookie-based SSR integration and safe session refresh; follow the selected Next.js version's middleware/proxy conventions. [Supabase SSR guidance](https://supabase.com/docs/guides/auth/server-side/nextjs)
+
+## Proposed domain and database model
+
+This is a schema plan, not a migration. Use UUID primary keys, foreign keys, constrained states, UTC timestamps and indexes on ownership and lookup fields. Preserve IANA event timezones for display.
+
+| Entity | Key fields and constraints |
+| --- | --- |
+| `profiles` | `user_id` linked to Auth; display name; optional audience/preferences; timestamps; no public member directory by default |
+| `communities` | Unique slug; approved content fields; goal tags; owner reference; review date; draft/published/archived state |
+| `events` | Unique slug; optional community FK; start/end/timezone; registration deadline; venue/format; cost note; capacity; open/closed/cancelled state |
+| `saved_items` | Owner FK plus exactly one community/event target; unique owner/target; enforce target integrity |
+| `registrations` | Owner FK; event FK; pending/confirmed/waitlisted/cancelled status; timestamps; unique user/event |
+| `enquiries` | Institution/company/general category; limited contact fields; message; consent/policy version; reference; processing status |
+| `activity_records` | Optional later: owner, event, evidence/source and approved attendance status; not required for saved-plan Passport |
+| `content_provenance` | Content/asset reference, source URL or permission record, reviewer, approval and review dates |
+
+Store a cancelled registration as a status transition rather than a duplicate row; a re-registration updates the same user/event record under the same capacity rules. Do not create points, payments, certificates, psychological profiles or financial entitlements for the core.
+
+## Authorization and persistence
+
+Proposed policy matrix; it must be implemented and tested before release:
+
+| Resource | Anonymous | Signed-in participant | Trusted content operator |
+| --- | --- | --- | --- |
+| Published communities/events | Read published fields | Same | Create/update via restricted operational access |
+| Drafts/private joining instructions | None | Only authorized joining instructions for own accepted event | Restricted access |
+| Profile/saved items | None | Read/write own allowed fields | No broad browsing requirement for core |
+| Registrations | None | Read own; request valid transitions through server path | Review as needed, with restricted role |
+| Enquiries | Submit via validated handler only | Same; no public listing | Read/process leads |
+
+Enable RLS for every exposed table. User identity comes from the session; users cannot select arbitrary owners or change roles. Protect sensitive columns through grants or narrow database functions as needed. Publish only safe projections; draft or private data cannot be hidden solely in React. [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security)
+
+For finite-capacity events, perform seat allocation in one database transaction/function with locking or equivalent atomic logic. A unique user/event constraint prevents duplicates; a conditional capacity transition prevents overselling. Prevent users from writing `confirmed` directly. If approval is manual, show pending and do not deduct or promise a seat incorrectly. Use an outbox/idempotent delivery process only if notification email is added; email failure must not undo a stored registration.
+
+## Planned API contracts
+
+| Handler | Input | Result / failure behavior |
+| --- | --- | --- |
+| `POST /api/registrations` | Event ID + idempotency token | Verified session required; persisted reference/status; handle duplicate, closed, full and invalid event |
+| `PATCH /api/registrations/[id]` | Allowed transition such as cancel | Ownership and policy checked; conflict for disallowed transition |
+| `PUT/DELETE /api/saved-items` | Valid target ID/type | Idempotent own-item change; no arbitrary owner parameter |
+| `PATCH /api/profile` | Allowed name/preferences fields | Own profile only; reject role or protected-field changes |
+| `POST /api/enquiries` | Category, contact, organization if relevant, message and policy acknowledgement | Server validation; rate limit; store then return opaque reference; generic safe errors |
+| `GET /auth/callback` | Provider callback parameters | Exchange session, validate return destination against local allowlist, restore intended action |
+
+Use an appropriate 2xx response only after the relevant database operation succeeds; distinguish unauthenticated, forbidden, validation, conflict, rate-limit and service-unavailable outcomes. Do not expose stack traces, database internals or user-existence details. Bind idempotency to user/action; never treat a client token as authorization.
+
+## Growth Navigator
+
+Core recommendation logic uses approved goal tags, availability and format. Filter hard constraints first, rank remaining matches with documented weights, apply a stable tie-break and show plain-language reasons. Show an honest no-match state and allow relaxed filters; never fabricate a match. Do not output pseudo-scientific confidence or inferred personality scores.
+
+Anonymous preferences may stay in memory/local storage with a reset; save to a private profile only on request. Do not send contact details or sensitive wellbeing text to an AI provider. Only after the core website experience is complete may a later optional LLM explain retrieved published choices, with provider disclosure, input minimization, quotas, prompt-injection defenses and a deterministic fallback. It must not invent events or make registration decisions.
+
+## Verified content and demonstration boundaries
+
+Prefer verified InteractUp content wherever available and retain source/review metadata. Do not fabricate partnerships, testimonials, statistics or actual registration confirmations. Use explicitly labeled demo fixtures only for unavailable or unapproved real information. Keep demo records/environment distinguishable from real operational data; confirmation copy must say a demo submission was saved, not that InteractUp accepted or confirmed participation. Real registration requires an authorized operational integration or owner-approved system and persisted truthful status.
+
+## Security, privacy and operating plan
+
+- Browser configuration contains only the intended public Supabase project URL and publishable key; never expose secret/service-role credentials. Use user-scoped access and RLS by default.
+- Enquiries can use a narrowly scoped server path; if a privileged key is needed, isolate it server-side, validate fields, apply shared rate limiting and do not reuse it for ordinary user requests. In-memory per-process rate limiting alone is insufficient on serverless hosting.
+- Use safe-origin checks/CSRF protection for cookie-authenticated writes, explicit content types and strict server validation. Avoid broad CORS. Render untrusted text safely; no arbitrary HTML or unchecked outbound URL.
+- Define CSP with tested allowances for images, fonts and the scene; constrain embeds and external links. Do not copy a policy without checking real integrations.
+- Collect minimal contact data, no recording or participant uploads initially. Never log session tokens, full enquiry bodies or personal data in client analytics.
+- Before collecting real data, approve privacy/retention/deletion rules, contact owner and any age/guardian requirements. This plan does not certify legal compliance. Suggested starting retention for unconverted enquiries: review/delete after 90 days, subject to owner approval.
+- Keep preview environments synthetic and isolated from production data. Use minimal structured error logs and request references. Document restore/export and rollback procedures before a public launch.
+
+## Proposed folder structure
+
+Only this document describes future folders; do not scaffold them during planning.
+
+```text
+InteractUp-Universe/
+  AGENTS.md
+  docs/                         # current planning; future validation and handoff
+  public/
+    images/                     # approved optimized assets
+    models/                     # optimized immersive assets if needed
+  src/
+    app/
+      (public)/                 # home, explore, communities, events, audiences, policies
+      (account)/passport/
+      sign-in/
+      auth/callback/
+      api/                      # thin validated request boundaries
+      layout.tsx
+      globals.css
+    components/
+      ui/                       # adapted shared primitives
+      layout/                   # header, footer, page shells
+    features/
+      discovery/                # filters, list, optional constellation
+      navigator/                # rules and explanations
+      events/                   # details and registration flow
+      passport/                 # own saved items/status
+      enquiries/                # institutional/company/general forms
+    lib/
+      supabase/                 # browser/server helpers; privileged module isolated
+      validation/
+      security/
+      content/
+    types/                      # generated database and shared domain types
+  supabase/
+    migrations/
+    seed/                       # clearly synthetic fixtures
+  tests/
+    unit/
+    integration/                # constraints and RLS
+    e2e/
+  .github/workflows/            # future implementation checks
+```
+
+Keep business logic out of route files and shared UI; avoid a generic dumping-ground utilities folder. Start with this single application rather than a monorepo. Avoid unnecessary admin features for Round 1; add an admin feature folder only if a specific operational need and scope are later approved.
+
+## External services and prerequisites
+
+| Dependency | Owner action needed later | Fallback / constraint |
+| --- | --- | --- |
+| Supabase project | User-owned account/project, region, Auth URL allowlists, credentials supplied privately | Do not claim persistent registration if unavailable; explicitly label a nonpersistent demo |
+| Auth email | Configure production-capable email delivery/SMTP and test link expiry/redirects | Provider development defaults are not a production delivery guarantee |
+| Vercel project | Authorized repository connection, compatible runtime and environment variables | Preview only until publication authorization; verify plan quotas at setup |
+| GitHub repository | Pooja-owned/approved private remote; configured author and committer identity; no global configuration changes | Git initialized on `main`; supplied `poojaaxx/InteractUp-Universe` origin verified private; local Pooja identity configured. Initial commit/push verification is reported after execution. See AI usage log. |
+| Form abuse protection | Shared rate-limit store/provider or equivalent durable mechanism | Add challenge service only if abuse warrants it; accessible alternative required |
+| Content/assets | Approved roster, current offers, logo/photo licenses and contact destination | Typography/abstract design plus clearly labeled demo data if approved |
+| Google Drive / recording / Word export | Final submission destination and permissions; future document/video tooling | Plan only; no upload or sharing performed |
+| Optional AI/email integrations | Provider selection, credentials, quotas, cost and privacy review | Rules-based Navigator; stored confirmation without notification email |
+
+No paid-service commitment or free-tier guarantee is made. Recheck costs, quotas, inactivity behavior and deployment limits before provisioning. [Vercel Next.js reference](https://vercel.com/docs/frameworks/full-stack/nextjs)

@@ -1,0 +1,70 @@
+# AI and tools usage log
+
+Project: InteractUp Universe. Started 3 December 2026, Asia/Kolkata. This log describes actual assistance in this workspace and future logging requirements; it is not evidence that unbuilt features exist.
+
+## Actual usage to date
+
+| Date | Tool / assistant | Actual contribution | Human verification / limits |
+| --- | --- | --- | --- |
+| 2026-12-03 | Codex AI coding assistant, via ChatGPT workspace | Read the user brief; researched accessible public pages and primary technical documentation; proposed product scope, design, architecture, tests and roadmap; authored the seven planning Markdown files | User review pending. Exact underlying model identifier is not independently verified here; do not guess one. |
+| 2026-12-03 | Web browsing/retrieval tool | Retrieved public InteractUp home/immersion content and selected official framework/accessibility documentation | Text/link research only. Some URLs were inaccessible; website inventory and technical findings have explicit limits. |
+| 2026-12-03 | PowerShell and local file tools | Read attached brief, inspected workspace/instructions, created and checked planning files | No dependency install, app initialization, runtime tests or external submission. |
+| 2026-12-03 | Codex AI assistant with PowerShell, Git and GitHub CLI | Applied Pooja's approved planning refinements across the seven documents; added persistent version-control rules and a Next.js-oriented `.gitignore`; reviewed changes against a temporary pre-edit snapshot | Architecture/core scope approved by user; implementation remains unauthorized. No AI co-author trailers. No commit or push was made because repository/remote configuration and author name requirements are not satisfied. |
+
+No AI image, video, audio, 3D asset or website implementation was generated in this phase. No LLM recommendation service was integrated. Use of AI to plan the project does not mean the planned Navigator is AI-powered.
+
+## Historical Git inspection during refinement
+
+The following findings describe the earlier refinement pass and are superseded by the authorized Git setup entry below.
+
+- Current workspace is not a Git repository: `git status`, root, branch and remote inspection returned `fatal: not a git repository (or any of the parent directories): .git`.
+- Inherited configuration source: `C:/Users/pooja/.gitconfig`. Configured/effective author and committer: `poojaa1715 <poojaavijayakumar@gmail.com>`. The name differs from required `Pooja`; no global configuration or identity override was applied.
+- GitHub CLI initially could not read its configuration due to access denial. A permitted read-only check succeeded outside that restriction: active account `poojaaxx`; public account email `poojaavijayakumar@gmail.com` matches configured Git email. The private email-list endpoint returned HTTP 404 and reported a missing `user` scope; no additional scope was requested. Public profile association was established, but private verified-email flags were not available.
+- No local branch, configured remote, repository visibility, latest commit or Git working-tree status can be verified without a repository. No remote was guessed, repository created, branch created, commit made or push attempted.
+- Required correction after the intended repository is available: `git config --local user.name "Pooja"`. The existing email matches the active GitHub public profile; if a repository-local email must be set, use `git config --local user.email "poojaavijayakumar@gmail.com"`. Verify both effective author and committer before committing. These commands were provided, not executed.
+- Remaining Git prerequisite: Pooja supplies the intended private repository URL or makes the intended checkout available. Verify its privacy, branch/history and remote before the exact authorized commit and ordinary push to `main`.
+
+## Authorized initial Git setup
+
+- Pooja supplied `https://github.com/poojaaxx/InteractUp-Universe` and explicitly authorized Git initialization, the initial commit and an ordinary push to `origin/main` with upstream tracking.
+- GitHub CLI verified `poojaaxx/InteractUp-Universe` as private; the initial `git ls-remote` check succeeded and returned no existing refs.
+- Codex used Git to initialize this existing workspace on `main`, set repository-local `user.name` to `Pooja` and `user.email` to `poojaavijayakumar@gmail.com`, and configure the supplied HTTPS URL as `origin`. Effective author and committer identities both matched. No global Git settings were modified.
+- AI assistance covered review of the existing planning files and `.gitignore`, documentation status updates, staged-file/secret/whitespace checks, and execution of the authorized commit/push workflow. The required commit message is `Add project research and initial architecture`; no AI co-author trailer is to be added.
+- This entry is prepared before the initial commit. Final push outcome, commit hash, remote/local equality and working-tree status are to be verified after execution and reported to the user; this pre-commit entry does not assert success prematurely.
+- Only the seven planning Markdown files and `.gitignore` are intended for this commit. No application initialization, dependency installation, generated media, participant data or website implementation is included.
+
+## Planning-phase disclosure draft
+
+“We used the Codex AI assistant to help research public source material and draft the product, design and technical planning documents. Public page content and official technical references informed recommendations; their verification limits are recorded. Pooja approved the architecture and core scope, then supplied refinements that the assistant incorporated into the planning documents, version-control instructions and `.gitignore`. Detailed content/brand review remains pending. No application code or generated media was produced in this planning phase.”
+
+This is a planning-only disclosure. Rewrite it to reflect actual implementation contributions before final submission; do not reuse it unchanged if AI later writes code or produces assets.
+
+## Future per-use entry template
+
+- Date and phase:
+- Tool/provider/model/version, only where actually known:
+- Task and relevant prompt summary:
+- Inputs and data provenance; whether any private data was involved:
+- Output files/assets/code affected:
+- Human review, changes and validation performed:
+- Source/license/attribution requirements:
+- Known limitations or rejected output:
+- Status: proposed, incorporated, revised or discarded:
+
+Record meaningful assistance as it happens, including code generation, debugging, copywriting, design references, test creation and asset generation. Do not log secrets or private participant data in prompts or documentation. Keep source/asset attribution separate from AI authorship; an AI-generated output does not automatically establish rights to third-party material.
+
+## Final disclosure checklist, future work
+
+- Record actual libraries and resolved versions from the lockfile, service providers and hosting arrangement.
+- Identify AI-written/revised code, content and media honestly, and describe human integration/review.
+- Separate runtime AI features from development-time AI assistance and ordinary deterministic recommendation logic.
+- List approved photography, logos, icons, fonts, 3D assets and licenses/permissions, including any generated media and the tool used.
+- Cite research sources and dates; distinguish evidence from assumptions and measured results from targets.
+- Obtain organizer AI policy and required declaration format; the user-supplied requirement to disclose tools is known, but the exact organizer wording is not.
+- Reconcile the final Word document, repository README, video narration and this log. Do not claim manual-only authorship or tests that did not run.
+
+## Related records
+
+- Source inventory and audit boundaries: [WEBSITE_AUDIT.md](WEBSITE_AUDIT.md)
+- Technical source references and stack decisions: [TECH_ARCHITECTURE.md](TECH_ARCHITECTURE.md)
+- Submission and validation plan: [FEATURE_ROADMAP.md](FEATURE_ROADMAP.md)

@@ -1,0 +1,80 @@
+# Dependencies and package-manager state
+node_modules/
+.pnp.*
+.yarn/*
+!.yarn/patches/
+!.yarn/plugins/
+!.yarn/releases/
+!.yarn/versions/
+.npm/
+.pnpm-store/
+
+# Next.js, deployment and build output
+.next/
+out/
+build/
+dist/
+.vercel/
+.netlify/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files: only sanitized examples may be committed
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Local credentials and service configuration
+.aws/
+.ssh/
+.supabase/
+supabase/.temp/
+supabase/.branches/
+credentials.json
+service-account*.json
+*-service-account.json
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+
+# Test output and authentication state
+coverage/
+playwright-report/
+blob-report/
+test-results/
+playwright/.auth/
+tests/.auth/
+storage-state*.json
+
+# Caches, logs and temporary files
+.cache/
+.eslintcache
+.stylelintcache
+.parcel-cache/
+.sass-cache/
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+tmp/
+temp/
+
+# Local editor / OS state
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+
+# Keep package lockfiles, Supabase migrations and approved source assets tracked.
+# Review sanitized environment examples and staged content before every commit.
