@@ -2,12 +2,14 @@
 
 ## Current authorization
 
-Planning refinement and Git setup only, as authorized by project owner Pooja on 3 December 2026 (Asia/Kolkata). The architecture and core feature scope are approved with the refinements below. This approval does not authorize application initialization or website implementation. Stop after the requested planning refinement and Git work.
+Phase 2: Project Initialization and Frontend Foundation, explicitly authorized by Pooja on 3 December 2026 (Asia/Kolkata). Initialize Next.js directly in this existing workspace, install the approved compatible dependencies, establish configuration and reusable integration boundaries, create only a temporary development screen, run the requested checks, document results, and commit/push to `origin/main` if checks pass. Stop after Phase 2.
 
-Follow-up authorization: initialize Git in this existing workspace on `main`, configure repository-local `Pooja <poojaavijayakumar@gmail.com>`, connect `https://github.com/poojaaxx/InteractUp-Universe.git`, and make the requested initial commit/push with upstream tracking after review. The repository's private visibility was verified through GitHub CLI. This does not authorize Next.js setup or implementation.
+Git is configured on `main` with repository-local `Pooja <poojaavijayakumar@gmail.com>` and `https://github.com/poojaaxx/InteractUp-Universe.git`. The private remote and matching initial planning commit were verified in the preceding phase.
 
-- Do not initialize Next.js or another application, install dependencies, create website pages, write implementation code, provision services, or deploy during this phase.
-- Updating planning documents and creating `.gitignore` are authorized. Inspect Git configuration; commit and push the approved planning files to the configured remote's `main` only if identity and remote requirements are satisfied. If identity, remote configuration or authentication prevents this, stop Git publication and report the exact issue; do not guess a remote or create a replacement repository.
+- Do not implement final homepage design, 3D experiences, constellation, scroll storytelling, Growth Passport, authentication pages, registration workflows or AI Navigator during Phase 2. Do not select a final color palette/typography system, provision live services or deploy the website.
+- Approved dependencies include Three.js/Fiber/Drei, Motion, GSAP, Supabase JS/SSR, Zod, Lucide, clsx, tailwind-merge and Playwright alongside the core stack. Do not install Lenis, LLM SDKs, heavy UI frameworks or unneeded packages. Explain any justified addition; never bypass peer conflicts with force/legacy-peer-deps.
+- Preserve planning documents. A credential-free build and run are required. `.env.example` may contain blank public configuration fields only; real environment files must remain ignored.
+- Review the full diff and staged paths, verify identity/remote, and push normally only after successful checks. Report authentication or remote blockers; do not guess another repository or rewrite history.
 - Preserve existing work and inspect workspace status and applicable instructions before future edits.
 - Do not silently turn a later review or question into authorization for implementation. Follow the scope the user actually approves.
 
@@ -61,6 +63,6 @@ Follow the roadmap gate by gate. A roadmap estimate is not a deadline commitment
 - Keep the repository private during development. Verify the intended remote and its visibility before pushing; do not choose a remote by a similar repository name.
 - Do not create unnecessary branches, force-push, amend/rebase published commits, or rewrite history without explicit approval.
 - Never commit API keys, passwords, credentials, environment secrets, private participant data or authentication state. Review the entire intended diff and staged paths before committing; `.gitignore` does not remove already tracked secrets.
-- Use concise, natural, meaningful commit messages without AI co-author trailers. The authorized planning commit message is exactly: `Add project research and initial architecture`.
+- Use concise, natural, meaningful commit messages without AI co-author trailers. The authorized Phase 2 commit message is exactly: `Initialize Next.js project and frontend foundation`. The completed initial planning commit used `Add project research and initial architecture`.
 - Record AI-assisted work accurately in `docs/AI_USAGE_LOG.md`; do not use commit trailers as a substitute for disclosure.
 - For this task, push only to the configured remote's `main` after the required checks pass. Stop and report exact authentication, remote or identity blockers instead of trying a different identity, repository or history rewrite.

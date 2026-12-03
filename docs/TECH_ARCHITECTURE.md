@@ -1,14 +1,45 @@
 # Technical architecture
 
-Status: architecture and core scope approved with Pooja's refinements, 3 December 2026; not an installed stack. Approval covers planning decisions, not application initialization. No dependency manifests, application code, schema or service accounts were created. Premium original visual quality, usability, accessibility, mobile responsiveness and performance are joint requirements.
+Status: Phase 2 foundation implementation authorized on 3 December 2026. Next.js configuration, a temporary development route, optional Supabase factories and quality tooling are now implemented directly in the repository root. No final website design, immersive feature, authentication flow, schema or live service is implemented. Premium original visual quality, usability, accessibility, mobile responsiveness and performance remain joint requirements for later phases.
+
+## Phase 2 implementation decisions
+
+- Initialize manually in place using the official Next.js App Router installation approach, preserving existing planning files instead of running a starter generator over a populated directory. The only route is a temporary development screen; it is not the final homepage.
+- Exact installed versions and purposes are recorded in [README.md](../README.md) and pinned in `package.json`/`package-lock.json`. Runtime: Node 24.14.0, npm 11.9.0. React and ReactDOM share version 19.3.1 and Fiber 9.8.2/Drei 10.7.9 accept React 19; Three and its types share 0.187.0.
+- Select TypeScript 6.0.3 rather than latest 7.0.2 because eslint-config-next/typescript-eslint require TypeScript below 6.1. Select ESLint 9.39.5 rather than 10 because the React lint plugin's peer range stops at 9. ESLint 9 emits an upstream unsupported-version/deprecation warning; retain a compatible dependency tree without bypass flags and revisit once the Next/React lint stack supports 10.
+- Tailwind v4 uses its PostCSS adapter and CSS import, without an obsolete v3 config. No external font, final palette or production brand system is selected.
+- Set `turbopack.root` to the current project root to avoid discovery of an unrelated ancestor lockfile. Disable documented `agentRules` and `experimental.agentUpgrade` file generation/reminders so ordinary development does not append managed instructions to the authored `AGENTS.md`; dependency maintenance remains an explicit review task.
+- All approved 3D/animation packages are installed for later use but are not imported by the temporary page. Add real client/lazy boundaries only with their first authorized interaction, rather than an empty canvas or synthetic feature. Future scene loading should use a client wrapper and dynamic import, preserve semantic content and handle reduced motion/mobile/WebGL failure.
+- Supabase config is read lazily. Both public variables absent means disabled and factories return `null`. Invalid/partial configuration yields a safe error at invocation. No environment file, live project, database or auth middleware/proxy is required to start/build.
+- `src/lib/supabase/server.ts` is guarded by the justified tiny `server-only` marker package. Its write-capable cookie adapter is intended for Route Handlers/Server Actions. Do not invoke refresh-capable auth from a read-only Server Component before the separately approved session/proxy design exists. No authorization behavior is claimed.
+- CI runs lint/typecheck/build; Playwright checks the production screen on desktop/mobile Chromium and records page/console errors. The test server sets blank public service variables. See [PHASE_2_VERIFICATION.md](PHASE_2_VERIFICATION.md) for actual executed results and scope limits.
+
+### Implemented and reserved directory boundaries
+
+| Responsibility | Location / creation rule |
+| --- | --- |
+| App Router / root metadata / neutral stylesheet | Implemented in `src/app/` |
+| Shared layout | Implemented in `src/components/layout/` |
+| Class utilities / Supabase boundary | Implemented in `src/lib/` and `src/lib/supabase/` |
+| Automated tests | Implemented in `tests/e2e/` |
+| UI primitives / navigation | Reserve `src/components/ui/` and `src/components/navigation/`; create with first real component |
+| Homepage and other feature modules | Reserve `src/features/home/sections/`, `src/features/discovery/`, `src/features/events/`, etc.; no placeholder feature implementation |
+| Animation and Three components | Reserve `src/components/animation/` and `src/components/three/{scenes,components}/`; isolate browser-dependent modules behind client boundaries |
+| React hooks | Reserve `src/hooks/`; prefer Motion's reduced-motion hook when animations are actually introduced |
+| Data, content and shared types | Reserve `src/data/` and `src/types/`; no fictional records or fake generated schema |
+| Public assets | Reserve `public/{images,icons,models,textures}/`; create with first approved optimized asset |
+
+This intentionally avoids unnecessary empty folders or README-only scaffolding. Future organization is specified now; materialize each reserved directory when its authorized functionality exists. The earlier full sitemap/schema and flow tests below remain proposed, not Phase 2 deliverables.
 
 ## Stack decision
 
 Use a single Next.js application with managed Supabase services. A separate Express server, microservices, GraphQL gateway or custom authentication service is unnecessary for the proposed core.
 
+The Phase 2 implementation summary above and README are the current installation record. The table retains the broader product decisions; installed SDKs do not imply live services or completed features.
+
 | Technology | Decision | Purpose / conditions |
 | --- | --- | --- |
-| Next.js App Router + React | Approved core; install only after implementation authorization | Server-rendered public content, routed detail pages, server-side auth and mutation boundaries |
+| Next.js App Router + React | Installed Phase 2 core | Server-rendered foundation; product detail pages/auth/mutations remain future work |
 | TypeScript | Adopt, strict mode | Explicit domain types and server/client contracts |
 | Tailwind CSS | Adopt current compatible stable major | Design tokens and responsive styling; no obsolete configuration copied from older tutorials |
 | shadcn/ui | Selective adoption | Accessible dialog, field, menu and other primitives; customize styling and audit behavior |
@@ -33,9 +64,9 @@ Primary references reviewed: [Next.js setup](https://nextjs.org/docs/app/getting
 
 - Use the then-current supported stable Next.js release, matching React/ReactDOM pair, and a supported Node LTS version available on the chosen Vercel runtime. The retrieved Next.js guide lists Node 20.9 as its minimum; a minimum is not a recommendation to use an old runtime.
 - React Three Fiber's documented pairing is Fiber 9 with React 19, Fiber 8 with React 18. Match the chosen React major and confirm Drei/Three peer ranges rather than upgrading independently. [Fiber installation](https://r3f.docs.pmnd.rs/getting-started/installation)
-- Check stable package metadata, engine requirements, peer ranges, security notices and current licenses when implementation starts. Pin resolved versions in one lockfile; do not claim that this uninstalled combination passed integration tests.
+- Check stable package metadata, engine requirements, peer ranges, security notices and current licenses on installation/upgrades. Pin resolved versions in one lockfile. Phase 2 build/type/smoke checks passed for the foundation; immersive and live-service integration tests remain unexecuted.
 - Confirm a production build, hydration, lazy scene loading, Auth callback/session refresh and a WebGL-failure fallback in a small vertical slice before adding visual complexity.
-- Use one package manager, preferably npm for a simple Windows handoff. Document `npm.cmd` usage if PowerShell execution policy prevents invoking `npm.ps1`. No install command is to run in this phase.
+- Use npm for the Windows handoff; `npm.cmd` commands are documented. Installation is now authorized for Phase 2 only within the approved dependency scope; no force/legacy-peer-deps bypass is permitted.
 
 ## Runtime boundaries
 
@@ -125,7 +156,7 @@ Prefer verified InteractUp content wherever available and retain source/review m
 
 ## Proposed folder structure
 
-Only this document describes future folders; do not scaffold them during planning.
+This is the broader future architecture. Phase 2 materializes only the implemented boundaries listed above; business-feature routes, data models and empty asset folders remain deferred.
 
 ```text
 InteractUp-Universe/

@@ -1,6 +1,8 @@
 # Feature roadmap, validation and submission
 
-Status: architecture/core scope approved with Pooja's refinements, 3 December 2026. Current authorization covers planning refinement, `.gitignore` and a conditional private Git commit/push only. Application initialization and all implementation phases still require explicit authorization. This roadmap does not create accounts, pages, deployments or submission artifacts.
+Status: architecture/core scope approved with Pooja's refinements, 3 December 2026. Current authorization is the user's Phase 2: Project Initialization and Frontend Foundation, including approved dependencies, temporary development screen, QA, documentation and conditional commit/push. Final visual design, product features, live services and deployment remain outside this phase.
+
+The original estimates below describe a broader roadmap, not automatic authorization. For the current Phase 2, the user's latest scope takes precedence: no detail route, test auth or durable save vertical slice is implemented. The exit checks are lint, strict types, credential-free production build, local dev verification and desktop/mobile/browser-error smoke. See [PHASE_2_VERIFICATION.md](PHASE_2_VERIFICATION.md).
 
 ## Scope and priorities
 
@@ -37,7 +39,7 @@ Estimates assume one experienced developer, usable approved content, prompt revi
 | 6. QA and release preparation | 3–5 days | Cross-browser/manual accessibility review, user tasks, production-like preview, test report | No critical flow/security/accessibility blockers; documented remaining limitations |
 | 7. Submission packaging | 3–6 days | Authorized live deployment, source repo, walkthrough, final Word document and Drive bundle | All links and artifacts reviewed; organizer requirements confirmed; publication/submission authorized |
 
-Approval of the architecture/core scope does not authorize application initialization yet. The private Git planning push is explicitly authorized only if configured identity and remote requirements pass. For future account setup or website publication, prepare a concrete reviewable result before seeking any required final approval.
+Application initialization and the current Phase 2 foundation are now explicitly authorized. The private Phase 2 push is authorized after identity/remote review and successful checks. Future visual design, feature implementation, account setup and website publication require separate authorization.
 
 ## Acceptance requirements
 
@@ -133,4 +135,4 @@ Suggested Drive structure: `01-Report`, `02-Walkthrough`, `03-Screenshots`, `04-
 
 ## Current completion boundary
 
-Planning documents and `.gitignore` are the current deliverables. The earlier Git blockers were resolved by Pooja supplying the private repository URL and authorizing initialization on `main` with the required repository-local identity. The initial commit and push are authorized; their final outcome is verified and reported after execution. No application tests, browser visual review, actual registrations, website deployment or competition submission have occurred. The architecture/core scope is approved; see remaining decisions in [PROJECT_BLUEPRINT.md](PROJECT_BLUEPRINT.md). Explicitly authorize the next phase before application initialization or development begins.
+The initial planning commit/push is complete. Phase 2 adds the frontend foundation and its QA only; actual executed checks are recorded in [PHASE_2_VERIFICATION.md](PHASE_2_VERIFICATION.md). No final website design, live registrations, authentication flows, immersive feature, deployment or competition submission is delivered. Stop after the current Phase 2 commit/push and await approval for the next visual/content design phase.
