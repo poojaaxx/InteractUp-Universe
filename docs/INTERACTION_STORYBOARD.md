@@ -1,6 +1,6 @@
 # Signature interactions, navigation and audience journeys
 
-Phase 3 interaction design, approved for the Phase 4A subset on 3 December 2026. Hero goal selection, URL persistence, procedural path highlighting, accessible navigation and fallback behavior are now implemented; the full constellation, catalogue, accounts and participation flows remain future specifications. Future navigation currently opens truthful availability dialogs instead of missing pages; no participation status is fabricated. Actual tests/limits are in [PHASE_4A_VERIFICATION.md](PHASE_4A_VERIFICATION.md). [HOMEPAGE_BLUEPRINT.md](HOMEPAGE_BLUEPRINT.md) defines section IDs; [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) supplies states/timings/budgets; [WIREFRAMES.md](WIREFRAMES.md) shows composition. All future entities require approved records and demonstration labels where applicable.
+Current status: Phase 4B implements shared local audience/goal state, source-reference filtering/details, the HTML/SVG ecosystem preview, actual optional speaking timer, illustrative/local-demo Passport and working homepage anchors. The original broad journey specifications below remain future contracts for dedicated product pages and authenticated participation. [Current evidence and limits](PHASE_4B_VERIFICATION.md); [homepage reconciliation](HOMEPAGE_BLUEPRINT.md); [system](DESIGN_SYSTEM.md).
 
 ## One connected interaction language
 
@@ -113,3 +113,9 @@ Prototype a first-time student finding an eligible activity, a professional comp
 ## Phase 4A.1 hero behavior amendment
 
 Selecting a goal now changes the sculpture's orientation and slight offset as well as path emphasis/context. This supersedes the earlier prohibition on purposeful goal perspective changes; the camera stays fixed, pointer travel stays restrained and no idle rotation is introduced. One Fiber interpolation retargets from the current pose when interrupted. URL state and semantic radios remain the source of truth. Static SVG projects the same geometry/perspective immediately. On mobile three adjacent labeled goal tiles display the selected description beneath, with associated accessible descriptions for every radio. Headline/CTA remain readable during the short entrance. See [verification](PHASE_4A1_VERIFICATION.md).
+
+## Phase 4B functional homepage amendment
+
+Optional audience choice updates a panel and source-reference discovery; validated goal/audience URLs override stored preferences, with explicit clear/reset. Goal buttons continue to control the approved hero perspectives. SVG/HTML network selection exposes context and shared editorial tags rather than a fabricated real network. Initiative filters/details and external official links work; current schedules remain unverified. Available navigation goes to real homepage anchors with focus after mobile-dialog cleanup.
+
+The practice is now a real optional 30-second countdown with original selectable prompts, pause/resume/reset and untimed reflection, with no audio capture, scoring or AI. A finished timer can unlock one labeled local demonstration marker; clicking illustrative Passport steps never earns activity or official credit. Reflection notes are not stored. Full map, dedicated product routes and authenticated participation remain future work. Motion and GSAP have separate targets, cleanup and reduced-motion behavior. [Current test/evidence record](PHASE_4B_VERIFICATION.md).

@@ -1,48 +1,38 @@
-"use client";
-
-import { createContext, useContext, useState, type ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { Modal } from "@/components/ui/modal";
-import { Button } from "@/components/ui/button";
-import { useGoal } from "@/hooks/use-goal";
-import { goals } from "@/features/home/goals";
+﻿"use client";
+import { createContext, useContext, useEffect, type ReactNode } from "react";
+import { persistPreferences, readPreferences, updatePreferences } from "@/features/discovery/preferences";
+import type { AudienceId } from "@/features/discovery/content";
 
 const destinations = {
-  explore: { title: "More possibilities. On the way.", body: "Community discovery is taking shape. Soon, you’ll be able to find people and experiences around what matters to you." },
-  events: { title: "Good things to look forward to.", body: "Event discovery is coming soon. There are no events available to book on this website yet." },
-  navigator: { title: "Your next step, a little clearer.", body: "A guided way to find your path is coming soon. For now, start with one of the three goals on this page." },
-  about: { title: "A universe of human possibility.", body: "InteractUp Universe is a redesign concept for InteractUp, bringing connection, discovery and personal growth into one experience. This is a preview, not the official InteractUp platform." },
-  students: { title: "Make room for what’s next.", body: "A student and early-career experience is on the way. You can already explore the three goals on the homepage." },
-  institutions: { title: "New perspectives for your students.", body: "An institutional experience is coming soon. Programme enquiries are not open through this preview." },
-  companies: { title: "Better possibilities, together.", body: "A dedicated collaboration experience is on the way. This preview does not list or imply existing brand partnerships." },
-  founders: { title: "Give your what-if a beginning.", body: "A founder-focused discovery experience is coming soon. Funding, matching and applications are not available through this preview." },
+  explore: "opportunities", events: "opportunities", navigator: "audience", about: "about",
+  students: "audience", professionals: "audience", participants: "audience", founders: "audience",
+  institutions: "institutions", companies: "companies", ecosystem: "ecosystem", passport: "passport",
 } as const;
-
 export type Destination = keyof typeof destinations;
-const ExperienceContext = createContext<((destination: Destination) => void) | null>(null);
+const audienceDestinations: Partial<Record<Destination, AudienceId>> = { students: "students", professionals: "professionals", participants: "participants", founders: "founders", institutions: "institutions", companies: "companies" };
 
+export function focusSection(id: string) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  const url = new URL(window.location.href); url.hash = id;
+  window.history.pushState(window.history.state, "", url);
+  // Allow a closing native dialog to restore its trigger before moving focus to the destination.
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    section.focus({ preventScroll: true }); section.scrollIntoView({ block: "start" });
+  }));
+}
+function navigate(destination: Destination) {
+  const audience = audienceDestinations[destination];
+  if (audience) updatePreferences({ audience });
+  focusSection(destinations[destination]);
+}
+const ExperienceContext = createContext<((destination: Destination) => void) | null>(null);
 export function useDestination() {
   const context = useContext(ExperienceContext);
   if (!context) throw new Error("Destination controls require ExperienceProvider.");
   return context;
 }
-
 export function ExperienceProvider({ children }: { children: ReactNode }) {
-  const [destination, setDestination] = useState<Destination | null>(null);
-  const [goal] = useGoal();
-  const content = destination ? destinations[destination] : null;
-  return (
-    <ExperienceContext value={setDestination}>
-      {children}
-      <Modal open={Boolean(content)} onClose={() => setDestination(null)} labelledBy="destination-title">
-        {content && <div className="destination-content">
-          <p className="eyebrow">{destination === "about" ? "THE INTERACTUP UNIVERSE CONCEPT" : "A LITTLE FURTHER AHEAD"}</p>
-          <h2 id="destination-title">{content.title}</h2>
-          <p>{content.body}</p>
-          {destination !== "about" && <p className="destination-goal">Your starting point <span>{goals.find((item) => item.id === goal)?.title}</span></p>}
-          <Button onClick={() => setDestination(null)}>Back to the experience <ArrowUpRight size={18} aria-hidden="true" /></Button>
-        </div>}
-      </Modal>
-    </ExperienceContext>
-  );
+  useEffect(() => { persistPreferences(readPreferences()); window.dispatchEvent(new Event("interactup:preferences")); }, []);
+  return <ExperienceContext value={navigate}>{children}</ExperienceContext>;
 }

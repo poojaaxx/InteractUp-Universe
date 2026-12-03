@@ -1,6 +1,6 @@
 # Homepage experience blueprint
 
-Phase 3 design blueprint, approved for the Phase 4A subset on 3 December 2026. Root/navigation and H01 hero/goal selection are implemented; H02–H08 and product pages remain deferred. The current hero uses the three goal controls; six audience choices are available through the header's future-destination disclosure, not a functional audience landing system. Planned discovery/feature links currently open honest availability dialogs with selected-goal context instead of missing routes. All wider section copy/actions below remain future specifications. Initiative/event names and availability must come from approved records; placeholders are not real offers. See [PHASE_4A_VERIFICATION.md](PHASE_4A_VERIFICATION.md) for actual differences/evidence, [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) for shared tokens, [WIREFRAMES.md](WIREFRAMES.md) for composition and [CONTENT_ASSET_PLAN.md](CONTENT_ASSET_PLAN.md) for assets.
+Current status: the Phase 4B homepage is implemented after approval of Phases 4A/4A.1. The specification below retains the original proposal; the Phase 4B reconciliation at the end and [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md) describe current compositions, functional anchors, source references, local practice/Passport demo and limits. Planned dedicated product routes are still deferred. [Shared system](DESIGN_SYSTEM.md), [interaction contract](INTERACTION_STORYBOARD.md), [assets](CONTENT_ASSET_PLAN.md) and [historical wireframes](WIREFRAMES.md).
 
 ## Refined sequence and content gates
 
@@ -176,3 +176,9 @@ At 1440 and 390, the hero CTA and conventional navigation must be recognizable w
 ## Current H01 refinement, Phase 4A.1
 
 The earlier H01 layout table is a design starting point. The implemented hero now has a staggered headline and shared asymmetric art stage, open converging/diverging paths, practical community/skills/peer copy, three meaningful object perspectives and compact mobile radio tiles with a shared selected description. Six audience choices remain in navigation's honest future dialogs. H02–H08 remain deferred. [Actual refinement evidence](PHASE_4A1_VERIFICATION.md).
+
+## Phase 4B implementation reconciliation
+
+Pooja approved Phases 4A/4A.1 and authorized the complete homepage. The current order is the retained hero, audience index/panel, separate ecosystem preview, illustrated initiative journal, usable practice, illustrative/local-demo Passport, editorial human invitation, institutional/company split, closing/footer. Audience and ecosystem are distinct compositions for readability, superseding the initial merged-module count. No unsupported testimonial/photo/impact section was filled with invented evidence.
+
+Actions now reach functional homepage anchors. Five observed source references carry provenance/caveats and proposed goal/audience tags; there is no invented upcoming schedule. The speaking timer and one local demo milestone are implemented, superseding their earlier future-only specification. The full authenticated Passport, dedicated map/audience pages and live workflows remain deferred. [Actual Phase 4B behavior, screenshots, tests and performance](PHASE_4B_VERIFICATION.md).

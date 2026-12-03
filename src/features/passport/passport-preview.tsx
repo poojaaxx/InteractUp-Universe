@@ -1,0 +1,23 @@
+"use client";
+import { useState } from "react";
+import { ArrowUpRight, Check } from "lucide-react";
+import { passportExamples } from "@/features/discovery/content";
+import { useGoal } from "@/hooks/use-goal";
+import { goals } from "@/features/home/goals";
+import { clearLocalPractice, useLocalPractice } from "./local-activity";
+import { TransitionPanel } from "@/components/ui/transition-panel";
+export function PassportPreview() {
+    const [step, setStep] = useState(0), [goal] = useGoal();
+    const completed = useLocalPractice();
+    return <section id="passport" tabIndex={-1} className="passport-section section-pad" data-surface="light" aria-labelledby="passport-title">
+    <div className="container passport-layout">
+      <div className="passport-intro"><p className="section-kicker">05 / A LITTLE FURTHER, EACH TIME</p><h2 id="passport-title">Become more.<br /><span>One experience<br />at a time.</span></h2><p>The planned Growth Passport brings your next steps into view. Explore this illustrative preview, with one small milestone you can actually try here.</p><div className="passport-step-controls" role="group" aria-label="Preview Passport steps">{passportExamples.map((item, index) => <button key={item.title} aria-pressed={step === index} onClick={() => setStep(index)}><span>0{index + 1}</span>{item.title}<ArrowUpRight size={18} aria-hidden="true"/></button>)}</div></div>
+      <div className="passport-sheet"><div className="passport-sheet-top"><span>INTERACTUP UNIVERSE</span><span>PREVIEW / 001</span></div><p className="passport-wordmark">Growth<br />Passport<span aria-hidden="true">↗</span></p><div className="passport-direction"><span>YOUR SELECTED DIRECTION</span><strong>{goals.find(item => item.id === goal)?.title}</strong></div>
+        <TransitionPanel identity={String(step)} className="passport-step-detail"><p className="section-kicker">{passportExamples[step].label}</p><h3>{passportExamples[step].title}</h3><p>{passportExamples[step].description}</p></TransitionPanel>
+        <div className={`local-milestone ${completed ? "is-complete" : ""}`} role="status"><span className="milestone-symbol" aria-hidden="true">{completed ? <Check size={23}/> : "○"}</span><div><strong>{completed ? "30-second timer finished" : "Your first local demo milestone"}</strong><p>{completed ? "Completed in this browser. A timer completion, not a measured skill or official certificate." : "No completed timer in this browser yet. Try the speaking prompt to unlock this demonstration."}</p></div></div>
+        <div className="passport-sheet-bottom"><a className="editorial-link" href="#practice">{completed ? "Try another prompt" : "Try the practice"}<ArrowUpRight size={18} aria-hidden="true"/></a>{completed && <button onClick={clearLocalPractice}>Clear demo milestone</button>}</div>
+        <p className="passport-disclosure">Illustrative product preview + local demo activity. No account, official credits, certificate or tracked skill progression. A complete authenticated Passport is planned for a later phase.</p>
+      </div>
+    </div>
+  </section>;
+}

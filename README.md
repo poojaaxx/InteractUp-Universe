@@ -1,6 +1,6 @@
 # InteractUp Universe
 
-A competition redesign project for InteractUp. Phase 4A implements the approved Living Weave hero, reusable visual tokens, responsive global navigation and three goal-selection paths. Phase 4A.1 refines the sculpture, goal perspectives, composition and compact mobile experience. This is a redesign preview, not the official InteractUp platform or a functioning community/event service. Further homepage sections remain deferred for visual review.
+A competition redesign project for InteractUp. Phase 4B completes the approved Living Weave homepage with audience/initiative discovery, a lightweight ecosystem preview, local speaking practice and a clearly labeled Passport demonstration. This is an independent redesign preview, not the official InteractUp platform or a registration service. Stop for visual and functional review before dedicated pages or backend work.
 
 ## Prerequisites and installation
 
@@ -11,7 +11,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Stop the server with Ctrl+C. All services are optional for the foundation screen; no credentials or Supabase project are required.
+Open [http://localhost:3000](http://localhost:3000). Stop the server with Ctrl+C. No credentials or Supabase project are required. The homepage runs entirely with source-linked content and browser-local interactions.
 
 ## Installed stack
 
@@ -97,10 +97,21 @@ The open Confluence sculpture replaces the ring-like prototype. Goal selection n
 
 Run `node scripts/prototype-weave.mjs` for the three isolated geometry studies; `node scripts/review-refinement.mjs` captures the current dev hero/goal/fallback screenshots and a short WebM under ignored `tmp/phase-4a1/after/`. Set `REVIEW_OUTPUT` to `tmp/phase-4a1/performance` when running the production measurement helper to keep refinement evidence separate. Stop after Phase 4A.1 for visual review.
 
+## Phase 4B complete homepage
+
+The Confluence hero/renderer is preserved. Continue through six optional audience choices, a labeled HTML/SVG ecosystem, five source-linked initiative references with working goal/audience filters and details, a real 30-second practice timer with pause/resume/reset/untimed reflection, an interactive illustrative Passport with one local demo milestone, editorial human context, institutional/company pathways, a lime closing and complete footer.
+
+`useGoal` and `useAudience` share validated preference logic: valid URL values first, local values second, confidence/everyone defaults last. Preferences and completed timer marker may stay in this browser; they can be cleared independently. Reflection text is not saved/sent. Tags are editorial suggestions, not official eligibility. Programme schedules and availability require confirmation with InteractUp. No microphone, speech score, official certificate, enquiry delivery or authentication is simulated.
+
+Motion's mini entry point loads near the panel that needs its small transform; GSAP/ScrollTrigger loads below the hero on eligible non-reduced desktop views. Practice controls load near approach. No Lenis, new dependency, second canvas or external font/image request. Permission-dependent photographs are replaced by original code-native SVG artwork and an honest editorial invitation.
+
+Run `node scripts/review-homepage.mjs` with the dev server on port 3000 to generate ignored screenshots/section states and an actual walkthrough in `tmp/phase-4b/`. For production measurements, build and start port 3100, set `$env:REVIEW_OUTPUT='tmp/phase-4b/performance'` and `$env:PERFORMANCE_ONLY='1'`, then run `node scripts/review-hero.mjs`. Stop a manual production server before Playwright, which owns port 3100. Historical Phase 4A/4A.1 reports preserve their own results; [PHASE_4B_VERIFICATION.md](docs/PHASE_4B_VERIFICATION.md) is the current record.
+
+Main source additions: `features/discovery/` (typed sources, preferences, audience/network/filter islands and original SVG), `features/practice/` (deferred timer), `features/passport/` (preview and local activity), `home/homepage-sections.tsx`, `home/scroll-narrative.tsx`, `app/homepage.css` and `ui/transition-panel.tsx`. No dedicated product route or server/data migration was added.
 ## Scope and next phase
 
-The hero uses semantic HTML, native radio controls, a keyboard skip link and self-hosted approved typography. Goal selection updates the associated path, context and `?goal=` URL; confidence is the initial preview choice, not an inferred user profile. All future destinations open honest availability dialogs instead of broken routes. No user account, registration, event listing, audience page or live backend is implemented. Development metadata remains `noindex, nofollow`; review that policy before any authorized public launch.
+The hero uses semantic HTML, native radio controls, a keyboard skip link and self-hosted approved typography. Goal selection updates the associated path, context and `?goal=` URL; confidence is the initial preview choice, not an inferred user profile. Available navigation now reaches functional homepage sections; official information and contact actions are explicit external links. No account, actual event registration, dedicated audience page or live backend is implemented. Published initiative references do not establish current event availability. Development metadata remains `noindex, nofollow`; review that policy before any authorized public launch.
 
-The Phase 3 creative direction is approved and its Phase 4A subset is implemented. Review [creative direction](docs/DESIGN_DIRECTION.md), [design system](docs/DESIGN_SYSTEM.md), [homepage blueprint](docs/HOMEPAGE_BLUEPRINT.md), [interaction storyboard](docs/INTERACTION_STORYBOARD.md), [content/asset plan](docs/CONTENT_ASSET_PLAN.md) and [wireframes](docs/WIREFRAMES.md). Stop for review of this visual experience before implementing more homepage sections or features. Refer to [AGENTS.md](AGENTS.md), the [blueprint](docs/PROJECT_BLUEPRINT.md) and [AI usage log](docs/AI_USAGE_LOG.md).
+The Phase 3 creative direction and refined Phase 4A.1 hero are approved; the Phase 4B homepage is implemented. Review [creative direction](docs/DESIGN_DIRECTION.md), [design system](docs/DESIGN_SYSTEM.md), [homepage blueprint](docs/HOMEPAGE_BLUEPRINT.md), [interaction storyboard](docs/INTERACTION_STORYBOARD.md), [content/asset plan](docs/CONTENT_ASSET_PLAN.md) and [wireframes](docs/WIREFRAMES.md). Stop for Phase 4B visual and functional review before implementing dedicated product pages or backend features. Refer to [AGENTS.md](AGENTS.md), the [blueprint](docs/PROJECT_BLUEPRINT.md) and [AI usage log](docs/AI_USAGE_LOG.md).
 
 The previously pending Phase 2 [GitHub Actions quality run](https://github.com/poojaaxx/InteractUp-Universe/actions/runs/47036464570) was subsequently verified completed/success during Phase 3. This does not assert that future design implementation passes those checks.

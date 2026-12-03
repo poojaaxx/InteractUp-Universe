@@ -1,0 +1,54 @@
+import type { GoalId } from "@/features/home/goals";
+
+export const audiences = [
+  { id: "students", label: "Students", line: "Find your voice. Find your people.", description: "Make space for conversations, practical learning and ideas beyond your classroom.", action: "Explore student paths" },
+  { id: "professionals", label: "Young professionals", line: "Bring a new perspective to work.", description: "Explore peer learning, speaking and the connections that make a working life more human.", action: "Explore professional paths" },
+  { id: "institutions", label: "Colleges & institutions", line: "Take learning beyond the lecture.", description: "Discover the published University Immersion programme and a different setting for teamwork and leadership.", action: "Explore institutional learning" },
+  { id: "companies", label: "Companies & brands", line: "Start with a shared possibility.", description: "Have an idea for collaboration? Take it to InteractUp through their official enquiry channel.", action: "Explore collaboration" },
+  { id: "participants", label: "Community participants", line: "A conversation is a place to start.", description: "Explore speaking and peer connection at your own pace. You do not need a profile to look around.", action: "Explore community paths" },
+  { id: "founders", label: "Aspiring entrepreneurs", line: "Give your what-if some company.", description: "Explore idea sharing, peer feedback and the published Startup Launchpad initiative.", action: "Explore founder paths" },
+] as const;
+export type AudienceId = (typeof audiences)[number]["id"];
+export type AudiencePreference = AudienceId | "all";
+export function isAudience(value: unknown): value is AudiencePreference {
+  return value === "all" || audiences.some(audience => audience.id === value);
+}
+
+export type InitiativeId = "fluency" | "connect" | "nutrients" | "launchpad" | "immersion";
+export type Initiative = {
+  id: InitiativeId;
+  name: string;
+  category: string;
+  summary: string;
+  detail: string;
+  source: { url: string; label: string; reviewed: string; caveat: string };
+  // Editorial discovery tags, not official eligibility rules or partnership claims.
+  discovery: { goals: GoalId[]; audiences: AudienceId[] };
+  art: "voice" | "table" | "fold" | "spark" | "window";
+};
+
+export const initiatives: Initiative[] = [
+  { id: "fluency", name: "Fluency chapters", category: "Speaking & expression", summary: "Explore InteractUp’s published focus on impromptu speaking and expression.", detail: "The official site describes fluency chapters and speaking activities. Confirm the current format and access directly with InteractUp.", source: { url: "https://www.interactup.in/", label: "Official InteractUp website", reviewed: "3 December 2026", caveat: "Published description. Current schedules, fees and availability are unverified." }, discovery: { goals: ["confidence"], audiences: ["students", "professionals", "participants"] }, art: "voice" },
+  { id: "connect", name: "Connect Circle", category: "Peer connection · archive reference", summary: "A peer-connection initiative named in a published meetup announcement.", detail: "This reference comes from an older announcement. It establishes the name, not a current meetup or an available place.", source: { url: "https://www.interactup.in/", label: "Official announcement archive", reviewed: "3 December 2026", caveat: "May 2026 announcement. Current activity, location and availability require confirmation." }, discovery: { goals: ["connections"], audiences: ["students", "professionals", "participants", "founders"] }, art: "table" },
+  { id: "nutrients", name: "Mind Nutrients", category: "Learning through exchange", summary: "Peer-led learning built around sharing and explaining practical topics.", detail: "The public description covers business and startup topics. Ask the organiser about current subjects, commitments and entry requirements.", source: { url: "https://www.interactup.in/", label: "Official initiative description", reviewed: "3 December 2026", caveat: "Published description; no current session or acceptance is implied." }, discovery: { goals: ["ideas", "connections"], audiences: ["students", "professionals", "founders"] }, art: "fold" },
+  { id: "launchpad", name: "Startup Launchpad", category: "Ideas into practice", summary: "An initiative for sharing early ideas and seeking peer feedback.", detail: "The published description includes early-stage product discussion. This preview does not offer funding, matching or application delivery.", source: { url: "https://www.interactup.in/", label: "Official Startup Launchpad description", reviewed: "3 December 2026", caveat: "Published description. Confirm current participation directly with the organiser." }, discovery: { goals: ["ideas", "confidence"], audiences: ["students", "professionals", "founders"] }, art: "spark" },
+  { id: "immersion", name: "University Immersion", category: "Institutional experiential learning", summary: "A published New Delhi programme combining applied activities and reflection.", detail: "The programme page describes teamwork, leadership, market challenges and workshops. Discuss a suitable format directly with InteractUp; no terms or outcomes are guaranteed here.", source: { url: "https://www.interactup.in/immersion.html", label: "Official University Immersion programme", reviewed: "3 December 2026", caveat: "Published programme. Current pricing, dates, terms and availability require confirmation." }, discovery: { goals: ["confidence", "connections", "ideas"], audiences: ["institutions"] }, art: "window" },
+];
+
+export function suggestedInitiatives(goal: GoalId, audience: AudiencePreference) {
+  return initiatives.filter(item => audience === "all" || item.discovery.audiences.includes(audience)).sort((a, b) => Number(b.discovery.goals.includes(goal)) - Number(a.discovery.goals.includes(goal)));
+}
+
+// Original editorial practice prompts: these are not official event content.
+export const practicePrompts = [
+  { id: "small-step", title: "A small step", text: "What is one small thing you would try if you felt a little braver?" },
+  { id: "better-question", title: "A better question", text: "What is a question you wish people asked more often?" },
+  { id: "what-if", title: "Your what-if", text: "Describe an everyday problem you would like to make a little better." },
+] as const;
+
+// Illustrative product steps, never presented as already-earned user activity.
+export const passportExamples = [
+  { title: "Find a direction", description: "Keep a goal in view as you explore.", label: "Illustrative step" },
+  { title: "Try something small", description: "Finish the optional timer to add a local demo milestone.", label: "Local demonstration" },
+  { title: "Return with curiosity", description: "A future Passport could bring your saved experiences together.", label: "Planned feature" },
+] as const;

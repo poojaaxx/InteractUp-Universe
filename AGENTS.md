@@ -2,11 +2,11 @@
 
 ## Current authorization
 
-Phase 4A.1: Living Weave Hero — Visual and Interaction Refinement, explicitly authorized by Pooja on 3 December 2026 (Asia/Kolkata). Preserve the approved technical foundation and concept. Investigate actual rendering, compare three lightweight geometry studies, refine H01 sculpture/composition/copy/motion/mobile controls, verify before-and-after browser evidence and actual performance, then commit/push to `origin/main`. Stop after Phase 4A.1 for visual review; no additional homepage or backend features.
+Phase 4B: Complete Immersive Homepage Implementation, explicitly authorized by Pooja on 3 December 2026 (Asia/Kolkata). Phases 4A and 4A.1 are visually approved. Preserve the Confluence hero, identity and renderer; complete the homepage with audience discovery, SVG ecosystem preview, source-linked initiatives, speaking practice, a labeled local Passport demo, editorial human context, institutional/company paths and footer. Verify actual browser visuals, interactions and performance, document results, commit/push to origin/main, then stop for Phase 4B visual and functional review.
 
 Git is configured on `main` with repository-local `Pooja <poojaavijayakumar@gmail.com>` and `https://github.com/poojaaxx/InteractUp-Universe.git`. The private remote and matching initial planning commit were verified in the preceding phase.
 
-- Replace the temporary screen with the approved hero only. Do not add H02–H08/filler sections, Community Constellation, Passport, authentication, registration, institution/company pages or AI integrations. No live Supabase connection or deployment. Handle future navigation destinations honestly without broken links or implied availability.
+- The complete homepage and its local interactions are authorized. Do not implement the full dedicated Constellation, full audience pages, production authentication, live Supabase, real registrations/enquiry delivery or AI APIs. No deployment. Use source-linked content, honest unavailable schedules and explicitly labeled local demonstration activity. Replace availability dialogs where working homepage destinations now exist.
 - The Phase 2 foundation and approved dependencies are installed. No Lenis or LLM SDKs are to be introduced. Record future options without implementing them; never bypass peer conflicts with force/legacy-peer-deps.
 - Preserve planning documents. A credential-free build and run are required. `.env.example` may contain blank public configuration fields only; real environment files must remain ignored.
 - Review the full diff and staged paths, verify identity/remote, and push normally only after successful checks. Report authentication or remote blockers; do not guess another repository or rewrite history.
@@ -27,7 +27,7 @@ Serve students, young professionals, institutions, companies/brands/partners, ev
 4. `docs/TECH_ARCHITECTURE.md`: proposed stack, boundaries, data model, services.
 5. `docs/FEATURE_ROADMAP.md`: phases, acceptance gates, testing, submission plan.
 6. `docs/AI_USAGE_LOG.md`: actual AI assistance and future disclosure process.
-7. Approved Phase 3 design: `docs/DESIGN_SYSTEM.md`, `docs/HOMEPAGE_BLUEPRINT.md`, `docs/INTERACTION_STORYBOARD.md`, `docs/CONTENT_ASSET_PLAN.md` and `docs/WIREFRAMES.md`. These supersede archived exploration. Only the Phase 4A subset is authorized for implementation; further homepage sections require a new approval.
+7. Approved Phase 3 design: `docs/DESIGN_SYSTEM.md`, `docs/HOMEPAGE_BLUEPRINT.md`, `docs/INTERACTION_STORYBOARD.md`, `docs/CONTENT_ASSET_PLAN.md` and `docs/WIREFRAMES.md`. These supersede archived exploration. The Phase 4B homepage is now authorized; dedicated product routes and backend features still require a new approval.
 
 ## Evidence and content standards
 
@@ -64,6 +64,6 @@ Follow the roadmap gate by gate. A roadmap estimate is not a deadline commitment
 - Keep the repository private during development. Verify the intended remote and its visibility before pushing; do not choose a remote by a similar repository name.
 - Do not create unnecessary branches, force-push, amend/rebase published commits, or rewrite history without explicit approval.
 - Never commit API keys, passwords, credentials, environment secrets, private participant data or authentication state. Review the entire intended diff and staged paths before committing; `.gitignore` does not remove already tracked secrets.
-- Use concise, natural, meaningful commit messages without AI co-author trailers. The authorized Phase 4A.1 commit message is exactly: `Refine Living Weave hero and interactive visual experience`. Previous messages and work remain in Git history; do not rewrite them.
+- Use concise, natural, meaningful commit messages without AI co-author trailers. The authorized Phase 4B commit message is exactly: `Build immersive homepage and interactive discovery features`. Previous messages and work remain in Git history; do not rewrite them.
 - Record AI-assisted work accurately in `docs/AI_USAGE_LOG.md`; do not use commit trailers as a substitute for disclosure.
 - For this task, push only to the configured remote's `main` after the required checks pass. Stop and report exact authentication, remote or identity blockers instead of trying a different identity, repository or history rewrite.

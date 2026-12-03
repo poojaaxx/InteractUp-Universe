@@ -1,6 +1,6 @@
 # Phase 3 design system proposal
 
-Date: 3 December 2026. Approved by Pooja for Phase 4A. Semantic colors/type/spacing, button/focus treatments, local fonts, navigation and H01 hero are now implemented; the broader specification below still describes future section/component requirements where outside that scope. [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) explains observed branding and the selected Living Weave concept; archived earlier tokens are superseded. See [PHASE_4A_VERIFICATION.md](PHASE_4A_VERIFICATION.md) for actual responsive refinements, performance and test evidence rather than treating design targets as achieved results.
+Date: 3 December 2026. The palette, local Manrope/Source Sans 3, semantic tokens and refined Confluence hero are approved. Phase 4B now applies the system across the complete homepage, with actual implementation notes at the end. [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md) records current responsive/performance evidence; broader unimplemented product requirements remain proposals.
 
 ## Color roles and section rhythm
 
@@ -132,3 +132,7 @@ Approve screen hierarchy at 1440/390, test 320 px and 200%/400% zoom when implem
 ## Phase 4A.1 implementation refinement
 
 H01 retains the approved palette/fonts/tokens. Desktop display type now reaches 104 px at 1440 and 128 px at 1920, with a staggered second line. Mobile goal labels are 14 px, metadata generally 11–12 px, selected descriptions 14 px. Static artwork is 130–154 px high; shared geometry/projection gives each goal a distinct perspective without WebGL. Satin roughness 0.56, metalness 0.06, analytic lighting and a 1024 shadow map require no postprocessing. Scene entrance is 420 ms, headline translation 420–450 ms, finite interruptible object easing with no idle loop. Original targets are not achieved performance claims; see [Phase 4A.1 verification](PHASE_4A1_VERIFICATION.md).
+
+## Phase 4B implemented section patterns
+
+The approved palette, Manrope/Source Sans 3 and hero geometry remain. Section headlines interpolate roughly 36–76 px, editorial rows replace repeated card grids, dark network buttons use explicit selected/pressed states, and native controls prefer 44 px targets. Original SVG art uses ink/brand violet on muted ivory/coral/lime fields; it never stands in for participant photography. Compact mobile network tiles and full-width timer/select controls preserve readable task parity. The Passport paper is flat and unrotated on mobile. Native scrolling continues, with short Motion mini panel translations and deferred GSAP decorative path draws only on eligible non-reduced desktop views. [Measured performance and actual responsive evidence](PHASE_4B_VERIFICATION.md) supersede aspirational targets above.

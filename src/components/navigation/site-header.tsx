@@ -5,14 +5,14 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Menu } from "lucide-react";
 import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
-import { useDestination, type Destination } from "./experience-provider";
+import { focusSection, useDestination, type Destination } from "./experience-provider";
 
 const audiences: { label: string; destination: Destination }[] = [
   { label: "Students", destination: "students" },
-  { label: "Young professionals", destination: "students" },
+  { label: "Young professionals", destination: "professionals" },
   { label: "Colleges & institutions", destination: "institutions" },
   { label: "Companies & brands", destination: "companies" },
-  { label: "Community participants", destination: "events" },
+  { label: "Community participants", destination: "participants" },
   { label: "Aspiring entrepreneurs", destination: "founders" },
 ];
 
@@ -63,24 +63,24 @@ export function SiteHeader() {
     <div className="container header-inner">
       <Brand />
       <nav className="desktop-nav" aria-label="Main navigation">
-        <button onClick={() => navigate("explore")} aria-haspopup="dialog">Explore</button>
-        <button onClick={() => navigate("events")} aria-haspopup="dialog">Events</button>
+        <a href="#opportunities" onClick={event => { event.preventDefault(); navigate("explore"); }}>Explore</a>
+        <a href="#opportunities" onClick={event => { event.preventDefault(); navigate("events"); }}>Events & initiatives</a>
         <details className="audience-disclosure" ref={disclosure}>
           <summary>For you <ChevronDown size={13} aria-hidden="true" /></summary>
-          <div className="audience-popover"><p className="eyebrow">YOUR OWN WAY FORWARD</p>{audiences.map(({ label, destination }) => <button key={label} onClick={() => navigate(destination)} aria-haspopup="dialog">{label}<ArrowUpRight size={15} aria-hidden="true" /></button>)}<span className="popover-note">Dedicated experiences coming soon.</span></div>
+          <div className="audience-popover"><p className="eyebrow">YOUR OWN WAY FORWARD</p>{audiences.map(({ label, destination }) => <button key={label} onClick={() => navigate(destination)}>{label}<ArrowUpRight size={15} aria-hidden="true" /></button>)}<span className="popover-note">Choose a starting point. Explore freely.</span></div>
         </details>
-        <button onClick={() => navigate("about")} aria-haspopup="dialog">About</button>
+        <a href="#about" onClick={event => { event.preventDefault(); navigate("about"); }}>About</a>
       </nav>
-      <Button className="header-action" variant="outline" onClick={() => navigate("navigator")} aria-haspopup="dialog">Find my path <ArrowUpRight size={17} aria-hidden="true" /></Button>
+      <Button className="header-action" variant="outline" onClick={() => navigate("navigator")}>Find my path <ArrowUpRight size={17} aria-hidden="true" /></Button>
       <button ref={menuButton} className="mobile-menu-trigger icon-button" aria-label="Open navigation" aria-haspopup="dialog" aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen(true)}><Menu size={24} aria-hidden="true" /></button>
     </div>
     <Modal open={mobileOpen} onClose={() => setMobileOpen(false)} labelledBy="mobile-menu-title" className="mobile-navigation">
       <div id="mobile-navigation">
         <p className="eyebrow" id="mobile-menu-title">YOUR UNIVERSE, AT A GLANCE</p>
-        <nav aria-label="Mobile navigation"><Link href="/" aria-current="page" onClick={() => setMobileOpen(false)}>Home <span>01</span></Link><button onClick={() => navigate("explore")}>Explore <ArrowUpRight aria-hidden="true" /></button><button onClick={() => navigate("events")}>Events <ArrowUpRight aria-hidden="true" /></button><button onClick={() => navigate("about")}>About <ArrowUpRight aria-hidden="true" /></button></nav>
+        <nav aria-label="Mobile navigation"><a href="#main-content" aria-current="page" onClick={event => { event.preventDefault(); setMobileOpen(false); focusSection("main-content"); }}>Home <span>01</span></a><button onClick={() => navigate("explore")}>Explore <ArrowUpRight aria-hidden="true" /></button><button onClick={() => navigate("ecosystem")}>Ecosystem <ArrowUpRight aria-hidden="true" /></button><button onClick={() => navigate("about")}>About <ArrowUpRight aria-hidden="true" /></button></nav>
         <p className="eyebrow mobile-audience-title">FIND YOUR PLACE</p>
         <div className="mobile-audiences">{audiences.map(({ label, destination }) => <button key={label} onClick={() => navigate(destination)}>{label}<ArrowUpRight size={16} aria-hidden="true" /></button>)}</div>
-        <p className="popover-note">Discovery and dedicated experiences are coming soon.</p>
+        <p className="popover-note">Explore here. Confirm participation on the official site.</p>
       </div>
     </Modal>
   </header>;

@@ -26,7 +26,7 @@ try{
  const page=await context.newPage();watch(page);await page.goto('http://127.0.0.1:3000');await settled(page,true);
  const perspectives=[];
  for(const [id,title] of [['confidence','Build confidence'],['connections','Find connections'],['ideas','Bring ideas to life']]){
-  await page.getByText(title,{exact:true}).click();await settled(page,true);
+  await page.locator('#goals').getByText(title,{exact:true}).click();await settled(page,true);
   perspectives.push({id,orientation:await page.locator('canvas').getAttribute('data-orientation')});
   await page.screenshot({path:`${output}/webgl-${id}.png`,fullPage:true});
   await page.mouse.move(1100,220,{steps:15});await page.waitForTimeout(350);await page.mouse.move(850,490,{steps:15});await page.waitForTimeout(400);
@@ -36,7 +36,7 @@ try{
   const ctx=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:mode==='reduced-motion'?'reduce':'no-preference'});
   if(mode==='webgl-unavailable')await ctx.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=new Proxy(HTMLCanvasElement.prototype.getContext,{apply(target,receiver,args){return String(args[0]).startsWith('webgl')?null:Reflect.apply(target,receiver,args);}});});
   const p=await ctx.newPage();watch(p);await p.goto('http://127.0.0.1:3000');await settled(p,false);await expect(p.locator('canvas')).toHaveCount(0);
-  for(const [id,title] of [['confidence','Build confidence'],['connections','Find connections'],['ideas','Bring ideas to life']]){await p.getByText(title,{exact:true}).click();await p.screenshot({path:`${output}/${mode}-${id}.png`,fullPage:true});}
+  for(const [id,title] of [['confidence','Build confidence'],['connections','Find connections'],['ideas','Bring ideas to life']]){await p.locator('#goals').getByText(title,{exact:true}).click();await p.screenshot({path:`${output}/${mode}-${id}.png`,fullPage:true});}
   await ctx.close();
  }
  const mobile=await browser.newPage({viewport:{width:390,height:844}});watch(mobile);await mobile.goto('http://127.0.0.1:3000');await mobile.getByRole('button',{name:'Open navigation'}).click();await mobile.waitForTimeout(250);await mobile.screenshot({path:`${output}/mobile-navigation.png`});await mobile.close();

@@ -11,15 +11,14 @@ export function Hero() {
   const [selected, selectGoal] = useGoal();
   const openDestination = useDestination();
   const goal = goals.find((item) => item.id === selected)!;
-  return <main id="main-content" tabIndex={-1}>
-    <section className="hero" aria-labelledby="hero-title" data-surface="dark">
+  return <section className="hero" aria-labelledby="hero-title" data-surface="dark">
       <div className="container">
         <div className="hero-main">
           <div className="hero-copy">
             <p className="eyebrow hero-eyebrow"><span />GROW INTO WHAT’S NEXT</p>
             <h1 id="hero-title"><span>Your potential.</span><span>Beyond limits<span className="hero-period">.</span></span></h1>
             <p className="hero-description">Discover communities, build your skills and connect with people who turn ambition into action.</p>
-            <div className="hero-actions"><Button onClick={() => openDestination("explore")} aria-haspopup="dialog">Explore opportunities <ArrowUpRight size={21} aria-hidden="true" /></Button><span className="availability-note">Discovery is on its way.</span></div>
+            <div className="hero-actions"><Button onClick={() => openDestination("explore")}>Explore opportunities <ArrowUpRight size={21} aria-hidden="true" /></Button><span className="availability-note">Find a place to begin.</span></div>
             <p className="hero-context" aria-live="polite" aria-atomic="true">{goal.context}</p>
           </div>
           <LivingWeave selected={selected} />
@@ -35,5 +34,5 @@ export function Hero() {
         <div className="hero-colophon"><span>AN INTERACTUP REDESIGN CONCEPT</span><span>DIFFERENT PATHS. ONE CONNECTED UNIVERSE. <ArrowDownRight size={16} aria-hidden="true" /></span></div>
       </div>
     </section>
-  </main>;
+  ;
 }

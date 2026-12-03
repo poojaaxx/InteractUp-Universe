@@ -1,6 +1,6 @@
 # Feature roadmap, validation and submission
 
-Status: Phases 1–3 are complete, approved and pushed. Current authorization is Phase 4A: visual foundation, root/navigation, signature Living Weave hero, goal selection, fallbacks, actual visual/performance QA and commit/push. Do not add more homepage sections, product workflows, live services, dependencies or deployment. Stop for user review of the implemented experience.
+Status: Phases 1–4A.1 are complete and approved; Phase 4B implements the complete homepage and functional local interactions. Await Pooja's visual and functional review before dedicated product routes, backend, authentication or deployment. See [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md).
 
 The original estimates below describe a broader roadmap, not automatic authorization or the user's current phase numbering. Phase 2 delivered the foundation without detail routes, test auth or durable saves; see [PHASE_2_VERIFICATION.md](PHASE_2_VERIFICATION.md). Phase 3 defined the now-approved visual/experience package; Phase 4A implements its hero/navigation subset. Approval for later work remains explicit, not implied by the broader roadmap.
 
@@ -39,7 +39,7 @@ Estimates assume one experienced developer, usable approved content, prompt revi
 | 6. QA and release preparation | 3–5 days | Cross-browser/manual accessibility review, user tasks, production-like preview, test report | No critical flow/security/accessibility blockers; documented remaining limitations |
 | 7. Submission packaging | 3–6 days | Authorized live deployment, source repo, walkthrough, final Word document and Drive bundle | All links and artifacts reviewed; organizer requirements confirmed; publication/submission authorized |
 
-Prior private pushes are complete. The creative package and Phase 4A subset are approved; further homepage/feature implementation, account setup and website publication remain separately scoped work after the current visual review.
+Prior private pushes are complete. The creative package and Phases 4A/4A.1 are approved; the Phase 4B homepage now awaits review. Dedicated features, account setup and website publication remain separately scoped work.
 
 ## Acceptance requirements
 
@@ -136,3 +136,7 @@ Suggested Drive structure: `01-Report`, `02-Walkthrough`, `03-Screenshots`, `04-
 ## Current completion boundary
 
 Planning/foundation/design commits are pushed. Phase 4A adds only the root/visual system/navigation and H01 hero with actual test/screenshot/performance evidence in [PHASE_4A_VERIFICATION.md](PHASE_4A_VERIFICATION.md). No catalogue, constellation, Passport, registration/authentication, institutional/company page, AI integration, deployment or submission is delivered. Stop after the Phase 4A commit/push for visual approval before more sections.
+
+## Current Phase 4B gate
+
+The complete homepage and its functional local discovery/practice/Passport-preview interactions are implemented after explicit approval of 4A/4A.1. Source-linked references and honest schedule states replace placeholders; actual registration/authenticated Passport/dedicated map and audience pages remain deferred. Stop for Pooja's visual and functional review, using [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md). No deployment or backend phase is authorized by completion of this gate.

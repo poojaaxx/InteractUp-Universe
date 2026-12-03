@@ -1,8 +1,8 @@
 # InteractUp Universe — product blueprint
 
-Status: architecture/core scope and Living Weave creative package approved, 3 December 2026. Phase 4A implements the design system/root/navigation and signature hero/goal selection only. Stop for visual review before additional homepage sections or features. Planned routes below are still the wider sitemap; future destinations currently use honest availability dialogs rather than missing pages. Evidence about the original site belongs in [WEBSITE_AUDIT.md](WEBSITE_AUDIT.md); actual implementation evidence is in [PHASE_4A_VERIFICATION.md](PHASE_4A_VERIFICATION.md).
+Status: Phase 4B complete homepage is implemented after Pooja's approval of the creative package and refined Confluence hero. Working homepage anchors replace availability dialogs; discovery, practice and labeled local Passport activity run without a backend. Dedicated routes, authentication, real registration/enquiry delivery and deployment remain future scope. [Current verification](PHASE_4B_VERIFICATION.md); [original-site evidence](WEBSITE_AUDIT.md).
 
-Approved Phase 3 design: [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) and its linked system/homepage/storyboard/assets/wireframes preserve this sitemap and data-integrity contract. It merges overlapping homepage modules into eight purposeful sections, defines six optional audience choices and separates goal-level hero art from a future full discovery map. Only Phase 4A's hero/navigation subset is implemented; this wider plan does not authorize live data collection or imply the other features exist.
+Approved Phase 3 design: [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) and its linked system/homepage/storyboard/assets/wireframes preserve this sitemap and data-integrity contract. It merges overlapping homepage modules into eight purposeful sections, defines six optional audience choices and separates goal-level hero art from a future full discovery map. Phase 4B completes the homepage subset; the wider product plan does not authorize live data collection or imply dedicated routes and authenticated workflows exist.
 
 ## Approved planning refinements
 
@@ -95,3 +95,7 @@ Proposed task targets, not achieved results: at least four of five formative tes
 3. Confirm deadline, team capacity, available budget and organizer rules. Estimates remain provisional until these are known.
 4. Phase 4A implementation/QA and commit/push are authorized; further sections/features, account provisioning, production data, website publication and final submission remain separately scoped. Prior phases are complete and pushed.
 5. LLM integration is deferred until core completion; unnecessary Round 1 admin features and official certificates remain outside the core. GSAP/ScrollTrigger remain planned animation options, Lenis awaits evaluation and further meaningful 3D interactions are permitted within approved performance/accessibility requirements.
+
+## Phase 4B current implementation boundary
+
+The approved hero now leads into a complete homepage: optional six-audience discovery, labeled SVG ecosystem, five source-linked initiative references with filters/details, actual optional practice, an illustrative Passport with a local timer-completion demo, honest editorial human context, organisational pathways and useful footer. Homepage navigation reaches these working sections. Source facts, proposed tags/copy, illustrative steps and local activity remain distinct. No dedicated route, live Supabase/auth, actual registration/enquiry delivery or AI API was added. Await Phase 4B visual and functional review; see [verification](PHASE_4B_VERIFICATION.md). Earlier hero-only status paragraphs are historical phase boundaries.

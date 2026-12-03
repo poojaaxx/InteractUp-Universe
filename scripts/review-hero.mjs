@@ -39,12 +39,15 @@ async function measure(reducedMotion) {
   await cdp.send("Network.enable");
   await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
   await page.addInitScript(() => {
-    window.__heroMeasurements = { lcp: 0, cls: 0, sceneReady: null };
+    window.__heroMeasurements = { lcp: 0, cls: 0, sceneReady: null, shifts: [] };
     new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) window.__heroMeasurements.lcp = entry.startTime;
     }).observe({ type: "largest-contentful-paint", buffered: true });
     new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__heroMeasurements.cls += entry.value;
+      for (const entry of list.getEntries()) if (!entry.hadRecentInput) {
+        window.__heroMeasurements.cls += entry.value;
+        window.__heroMeasurements.shifts.push({ value: entry.value, time: entry.startTime, sources: entry.sources.map(source => ({ node: `${source.node?.nodeName}.${source.node?.className || ''}`, previous: source.previousRect.toJSON(), current: source.currentRect.toJSON() })) });
+      }
     }).observe({ type: "layout-shift", buffered: true });
     const observer = new MutationObserver(() => {
       if (document.querySelector('.weave-stage[data-scene-state="interactive"]')) {
@@ -97,6 +100,7 @@ try {
   }
   await fs.writeFile(path.join(output, "performance.json"), JSON.stringify({ environment: "Local production server, cold HTTP cache, unthrottled desktop Chromium, DPR 2 capped by app, SwiftShader software GPU; lab evidence, not field data", measurements }, null, 2));
 
+  if (process.env.PERFORMANCE_ONLY !== "1") {
   for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
     const mobile = width < 768;
     const context = await browser.newContext({ viewport: { width, height: width === 1920 ? 1080 : 900 }, isMobile: mobile, hasTouch: mobile });
@@ -108,7 +112,7 @@ try {
     await page.screenshot({ path: path.join(output, `hero-${width}.png`), fullPage: true });
     if (width === 1440) {
       for (const [id, title] of [["confidence", "Build confidence"], ["connections", "Find connections"], ["ideas", "Bring ideas to life"]]) {
-        await page.getByText(title, { exact: true }).click();
+        await page.locator('#goals').getByText(title, { exact: true }).click();
         await settle(page, true);
         await page.screenshot({ path: path.join(output, `goal-${id}.png`), fullPage: true });
       }
@@ -135,6 +139,7 @@ try {
     await expect(page.locator("canvas")).toHaveCount(0);
     await page.screenshot({ path: path.join(output, `${mode}.png`), fullPage: true });
     await context.close();
+  }
   }
   expect(errors, "browser page/console errors").toEqual([]);
   console.log(`Saved review evidence to ${output}; browser errors: 0.`);

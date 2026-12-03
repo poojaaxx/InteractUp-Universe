@@ -12,8 +12,10 @@ test("hero is readable, local-only and keyboard reachable", async ({ page }) => 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your potential.Beyond limits.");
   await expect(page.getByRole("button", { name: "Explore opportunities" })).toBeVisible();
   expect(await page.locator('.skip-link').evaluate(element=>element.getBoundingClientRect().bottom)).toBeLessThanOrEqual(0);
+  await expect(page.locator('.skip-link')).toHaveCSS('opacity', '0');
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
+  await expect(page.locator('.skip-link')).toHaveCSS('opacity', '1');
   expect(await page.locator('.skip-link').evaluate(element=>element.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
@@ -31,7 +33,7 @@ test("all goals change context and survive refresh with a shareable URL", async 
     ["connections", "Find connections", "Your next connection could change your perspective."],
     ["ideas", "Bring ideas to life", "Give that what-if a place to begin."],
   ]) {
-    await page.getByText(title, { exact: true }).click();
+    await page.locator("#goals").getByText(title, { exact: true }).click();
     await expect(page.getByRole("radio", { name: title, exact: true })).toBeChecked();
     await expect(page.locator(".hero-context")).toHaveText(context);
     await expect(page).toHaveURL(new RegExp(`goal=${id}`));
@@ -44,20 +46,15 @@ test("all goals change context and survive refresh with a shareable URL", async 
   await expect(page.getByRole("radio", { name: "Find connections", exact: true })).toBeChecked();
 });
 
-test("future destinations are honest dialogs and return focus", async ({ page }) => {
+test("hero discovery action reaches working opportunities and moves focus", async ({ page }) => {
   await page.goto("/?goal=ideas");
-  const action = page.getByRole("button", { name: "Explore opportunities" });
-  await action.click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText("Community discovery is taking shape");
-  await expect(dialog).toContainText("Bring ideas to life");
-  await page.keyboard.press("Escape");
-  await expect(dialog).not.toBeVisible();
-  await expect(action).toBeFocused();
-  await expect(page).toHaveURL(/\/?goal=ideas/);
+  await page.getByRole("button", { name: "Explore opportunities", exact: true }).click();
+  await expect(page.locator("#opportunities")).toBeFocused();
+  await expect(page).toHaveURL(/goal=ideas.*#opportunities/);
+  await expect(page.getByRole("heading", { name: "Make your next move." })).toBeVisible();
+  await expect(page.getByRole("dialog")).not.toBeVisible();
 });
-
-test("mobile navigation traps focus, closes and hands off to a future destination", async ({ page }) => {
+test("mobile navigation traps focus, closes and hands off to a working homepage pathway", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const trigger = page.getByRole("button", { name: "Open navigation" });
@@ -70,9 +67,7 @@ test("mobile navigation traps focus, closes and hands off to a future destinatio
   await expect(trigger).toBeFocused();
   await trigger.click();
   await menu.getByRole("button", { name: "Colleges & institutions" }).click();
-  await expect(page.getByRole("dialog", { name: "New perspectives for your students." })).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(trigger).toBeFocused();
+  await expect(page.locator("#institutions")).toBeFocused();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
 });
 
@@ -86,9 +81,8 @@ test("desktop audience disclosure supports Escape and focus restoration", async 
   await expect(summary).toBeFocused();
   await summary.click();
   await page.getByRole("button", { name: "Companies & brands", exact: true }).click();
-  await expect(page.getByRole("dialog")).toContainText("does not list or imply existing brand partnerships");
-  await page.keyboard.press("Escape");
-  await expect(summary).toBeFocused();
+  await expect(page.locator("#companies")).toBeFocused();
+  await expect(page).toHaveURL(/audience=companies.*#companies/);
 });
 
 test("reduced motion retains static artwork and all goal controls", async ({ page }) => {
@@ -96,7 +90,7 @@ test("reduced motion retains static artwork and all goal controls", async ({ pag
   await page.goto("/");
   await expect(page.locator(".weave-stage")).toHaveAttribute("data-scene-state", "static");
   await expect(page.locator("canvas")).toHaveCount(0);
-  await page.getByText("Bring ideas to life", { exact: true }).click();
+  await page.locator("#goals").getByText("Bring ideas to life", { exact: true }).click();
   await expect(page.getByRole("radio", { name: "Bring ideas to life", exact: true })).toBeChecked();
   expect(await page.locator(".weave-poster path").first().evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0s");
 });
@@ -122,10 +116,10 @@ test(`WebGL ${failure} preserves artwork, context and navigation`, async ({ page
   await page.waitForTimeout(700);
   await expect(page.locator("canvas")).toHaveCount(0);
   await expect(page.locator(".weave-stage")).toHaveAttribute("data-scene-state", "static");
-  await page.getByText("Find connections", { exact: true }).click();
+  await page.locator("#goals").getByText("Find connections", { exact: true }).click();
   await expect(page.locator(".hero-context")).toContainText("change your perspective");
   await page.getByRole("button", { name: "Explore opportunities" }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.locator("#opportunities")).toBeFocused();
   expect(errors).toEqual([]);
 });
 }
@@ -146,7 +140,7 @@ test("compact mobile controls retain descriptions and handle rapid selections", 
     await page.goto('/');
     await page.evaluate(()=>document.fonts.ready);
     expect(await page.locator('.goal-options').evaluate(element=>element.getBoundingClientRect().bottom)).toBeLessThan(800);
-    for(const title of ['Find connections','Bring ideas to life','Build confidence','Bring ideas to life']) await page.getByText(title,{exact:true}).click();
+    for(const title of ['Find connections','Bring ideas to life','Build confidence','Bring ideas to life']) await page.locator('#goals').getByText(title,{exact:true}).click();
     await expect(page).toHaveURL(/goal=ideas/);
     await expect(page.locator('.goal-detail')).toHaveText('Follow your curiosity. Start something.');
     await expect(page.getByRole('radio',{name:'Bring ideas to life',exact:true})).toHaveAccessibleDescription('Follow your curiosity. Start something.');
@@ -184,7 +178,7 @@ test("desktop scene responds, settles, and can switch to a static view", async (
   expect(transitionSamples.length).toBeGreaterThan(2);
   await expect.poll(async () => Number(await canvas.getAttribute("data-frames"))).toBeGreaterThan(frames);
   await expect.poll(async()=>await canvas.getAttribute('data-orientation')).not.toBe(originalPerspective);
-  for(const title of ['Bring ideas to life','Build confidence','Find connections','Bring ideas to life']) await page.getByText(title,{exact:true}).click();
+  for(const title of ['Bring ideas to life','Build confidence','Find connections','Bring ideas to life']) await page.locator('#goals').getByText(title,{exact:true}).click();
   await expect(page).toHaveURL(/goal=ideas/);
   await expect.poll(async()=>await canvas.getAttribute('data-orientation')).toBe('-0.2300,-0.4800,0.1000');
   await page.getByRole("button", { name: "Use static artwork", exact: true }).click();

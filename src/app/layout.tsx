@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { ExperienceProvider } from "@/components/navigation/experience-provider";
 import { SiteHeader } from "@/components/navigation/site-header";
 import "./globals.css";
+import "./homepage.css";
 
 const manrope = localFont({ src: "../assets/fonts/manrope-latin.woff2", variable: "--font-manrope", weight: "400 700", display: "swap", fallback: ["Arial"] });
 const sourceSans = localFont({ src: "../assets/fonts/source-sans-3-latin.woff2", variable: "--font-source-sans", weight: "400 700", display: "swap", fallback: ["Arial"] });
