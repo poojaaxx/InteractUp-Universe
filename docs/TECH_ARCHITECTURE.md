@@ -2,6 +2,8 @@
 
 Status: Phase 2 foundation implementation authorized on 3 December 2026. Next.js configuration, a temporary development route, optional Supabase factories and quality tooling are now implemented directly in the repository root. No final website design, immersive feature, authentication flow, schema or live service is implemented. Premium original visual quality, usability, accessibility, mobile responsiveness and performance remain joint requirements for later phases.
 
+Phase 3 is documentation-only design definition: see [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), [HOMEPAGE_BLUEPRINT.md](HOMEPAGE_BLUEPRINT.md) and [INTERACTION_STORYBOARD.md](INTERACTION_STORYBOARD.md). It retains the stack and performance ceilings, proposes one active canvas at a time, an HTML/2D homepage discovery preview and a separately loaded full-map context. No application/configuration/dependency changes are made in Phase 3; measured scene budgets and live integrations remain future work.
+
 ## Phase 2 implementation decisions
 
 - Initialize manually in place using the official Next.js App Router installation approach, preserving existing planning files instead of running a starter generator over a populated directory. The only route is a temporary development screen; it is not the final homepage.

@@ -2,12 +2,12 @@
 
 ## Current authorization
 
-Phase 2: Project Initialization and Frontend Foundation, explicitly authorized by Pooja on 3 December 2026 (Asia/Kolkata). Initialize Next.js directly in this existing workspace, install the approved compatible dependencies, establish configuration and reusable integration boundaries, create only a temporary development screen, run the requested checks, document results, and commit/push to `origin/main` if checks pass. Stop after Phase 2.
+Phase 3: Creative Direction, UI/UX Design and Experience Definition, explicitly authorized by Pooja on 3 December 2026 (Asia/Kolkata). Define concepts, visual identity, homepage, navigation/journeys, interaction storyboards, content/asset requirements and documentation-based wireframes. Review and commit/push the design documentation to `origin/main`. Stop after Phase 3 and wait for creative-direction approval before implementation.
 
 Git is configured on `main` with repository-local `Pooja <poojaavijayakumar@gmail.com>` and `https://github.com/poojaaxx/InteractUp-Universe.git`. The private remote and matching initial planning commit were verified in the preceding phase.
 
-- Do not implement final homepage design, 3D experiences, constellation, scroll storytelling, Growth Passport, authentication pages, registration workflows or AI Navigator during Phase 2. Do not select a final color palette/typography system, provision live services or deploy the website.
-- Approved dependencies include Three.js/Fiber/Drei, Motion, GSAP, Supabase JS/SSR, Zod, Lucide, clsx, tailwind-merge and Playwright alongside the core stack. Do not install Lenis, LLM SDKs, heavy UI frameworks or unneeded packages. Explain any justified addition; never bypass peer conflicts with force/legacy-peer-deps.
+- This phase is design definition only. Preserve the temporary development screen, source code, configuration, package manifest and lockfile. Do not install any dependencies, implement screens/features/3D/authentication, connect live Supabase or deploy. A recommended design palette/type system may be documented but must not be applied to the app yet.
+- The Phase 2 foundation and approved dependencies are installed. No Lenis or LLM SDKs are to be introduced. Record future options without implementing them; never bypass peer conflicts with force/legacy-peer-deps.
 - Preserve planning documents. A credential-free build and run are required. `.env.example` may contain blank public configuration fields only; real environment files must remain ignored.
 - Review the full diff and staged paths, verify identity/remote, and push normally only after successful checks. Report authentication or remote blockers; do not guess another repository or rewrite history.
 - Preserve existing work and inspect workspace status and applicable instructions before future edits.
@@ -27,6 +27,7 @@ Serve students, young professionals, institutions, companies/brands/partners, ev
 4. `docs/TECH_ARCHITECTURE.md`: proposed stack, boundaries, data model, services.
 5. `docs/FEATURE_ROADMAP.md`: phases, acceptance gates, testing, submission plan.
 6. `docs/AI_USAGE_LOG.md`: actual AI assistance and future disclosure process.
+7. Phase 3 design proposal: `docs/DESIGN_SYSTEM.md`, `docs/HOMEPAGE_BLUEPRINT.md`, `docs/INTERACTION_STORYBOARD.md`, `docs/CONTENT_ASSET_PLAN.md` and `docs/WIREFRAMES.md`. Phase 3 proposals supersede explicitly archived design exploration, but remain pending user approval for implementation.
 
 ## Evidence and content standards
 
@@ -63,6 +64,6 @@ Follow the roadmap gate by gate. A roadmap estimate is not a deadline commitment
 - Keep the repository private during development. Verify the intended remote and its visibility before pushing; do not choose a remote by a similar repository name.
 - Do not create unnecessary branches, force-push, amend/rebase published commits, or rewrite history without explicit approval.
 - Never commit API keys, passwords, credentials, environment secrets, private participant data or authentication state. Review the entire intended diff and staged paths before committing; `.gitignore` does not remove already tracked secrets.
-- Use concise, natural, meaningful commit messages without AI co-author trailers. The authorized Phase 2 commit message is exactly: `Initialize Next.js project and frontend foundation`. The completed initial planning commit used `Add project research and initial architecture`.
+- Use concise, natural, meaningful commit messages without AI co-author trailers. The authorized Phase 3 commit message is exactly: `Define visual identity and interactive experience design`. Completed prior commits used `Add project research and initial architecture` and `Initialize Next.js project and frontend foundation`.
 - Record AI-assisted work accurately in `docs/AI_USAGE_LOG.md`; do not use commit trailers as a substitute for disclosure.
 - For this task, push only to the configured remote's `main` after the required checks pass. Stop and report exact authentication, remote or identity blockers instead of trying a different identity, repository or history rewrite.

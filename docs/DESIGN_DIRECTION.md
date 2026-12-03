@@ -1,5 +1,75 @@
 # Design direction
 
+## Phase 3 recommendation — pending creative approval
+
+Date: 3 December 2026. **InteractUp Universe — Your potential. Beyond limits.** Combine the Connected Universe's discoverable relationships with the Human Network's warmth and real participation. The recommended expression is **The Living Weave**: distinct paths becoming useful connections, presented through strong editorial typography, human photography and a purposeful sculptural interface. No planets, starfields, fictional members, cryptocurrency motifs or game interface.
+
+This Phase 3 proposal supersedes the historical palette/layout notes retained later in this file. The authoritative new token specification is [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Designs are recommendations, not approved production branding. The temporary Next.js screen, packages and configuration remain unchanged.
+
+## Research: observed identity versus creative proposal
+
+The [public homepage](https://www.interactup.in/) emphasizes confidence, peer connection and growth. Its hierarchy leads from introduction/discovery into activities and tools, then governance and contact. Existing initiative names and functionality boundaries are recorded in the [audit](WEBSITE_AUDIT.md); a visible interface is not proof of delivery or current availability.
+
+Read the live [index.css](https://www.interactup.in/index.css) and inspected declared/computed styles in Chromium. The fresh session reported `data-theme="light"`. Observed light tokens: white `#FFFFFF`, slate `#F8FAFC`, primary violet `#5B21B6`, emerald `#065F46`, rose `#BE123C`, primary text `#0F172A`. Dark declarations include `#090E17`, violet `#8B5CF6`, emerald `#10B981` and rose `#F43F5E`. Declared families are Montserrat headings and Inter body. These are source observations, not a brand manual or proof of a single sanctioned palette.
+
+The existing raster logo was visible in the intro and contains dark lettering/speech forms on a light square. Its public availability does not grant reuse/redesign permission. Preserve its integrity and request a vector master; do not recolor or recreate it by inference. See asset register A01.
+
+The browser research blocked media, most images and font downloads; only the small logo was allowed. The intro remained visible in the constrained screenshot. Consequently this pass verifies CSS declarations, selected computed styles and the logo, not full motion, typography rendering or all responsive page states. No login, microphone permission, form submission or message was triggered; no final production media was downloaded.
+
+The [institutional programme page](https://www.interactup.in/immersion.html) is a separate source for institutional content. Programme names may anchor the design; operational details, prices, dates and outcomes still need owner confirmation before publication.
+
+**Compatibility decision:** carry the observed deep violet into the proposed light-surface action system; retain contrast and a direct, ambitious tone. Add warm ivory and obsidian for editorial rhythm. Lime is a new discovery accent, not an existing brand claim. Digital violet/coral are restrained supporting accents. This develops the observed identity rather than treating the exploratory palette as established branding. Avoid promising medical/wellbeing outcomes or unverified commercial benefits.
+
+## Reference research and original principles
+
+| Reference reviewed | Available evidence | Principle to explore in our own design | What is not transferred |
+| --- | --- | --- | --- |
+| [Stripe](https://stripe.com/) | Public product/solution navigation and content retrieved; regional redirect occurred | Clear hierarchy and concrete task paths alongside an ambitious product story | Brand palette, gradients, layouts, illustrations, copy or source code |
+| [It's Nice That](https://www.itsnicethat.com/) | Public editorial categories and content index retrieved | Specific editorial titles, human creative work and varied information density | Article/media assets, type system or compositions |
+| [Are.na](https://www.are.na/) | Public explanation of organizing and connecting content retrieved | Legible relationships and intentional exploration that keep content identifiable | Private collections, network data or interface assets |
+| [Awwwards](https://www.awwwards.com/) / interaction directory | Retrieval unavailable | Award-oriented aspiration: one memorable purposeful interaction, readable narrative and restraint | No claim to have reviewed an award-winning entry, award status or current visual execution |
+| [The Dots](https://the-dots.com/) | Retrieval unavailable | Intended community-platform comparison remains an open research item | No claim about its current experience |
+
+Accessible external pages were text/link references, not full visual/motion audits. Principles above are our design inferences, not measured usability conclusions. Do not copy proprietary assets or describe this research as validation by an awards jury.
+
+## Three distinct creative/hero concepts
+
+| Concept | Composition and meaningful interaction | Strength / trade-off | Decision |
+| --- | --- | --- | --- |
+| A. The Living Weave | Large two-line promise next to three matte, broad ribbon paths. Choosing a goal brings its path forward and reveals matching discovery links. | Human relationship metaphor without depicting fabricated people; procedural geometry can be light. Needs readable labels and restraint to avoid becoming an abstract sculpture. | **Recommend.** Best continuity between hero and community discovery. |
+| B. The Open Table | Overhead shared worktable with tactile paper markers for a conversation, an event and an idea. Selecting a marker explains a way to participate. | Welcoming and concrete. Asset/lighting effort is higher; can resemble a board game or lean too heavily on fictional tabletop scenes. | Reserve for a later campaign if real programme context supports it. |
+| C. The Growth Atlas | Editorial sheets unfold into layered paths; choosing a destination opens a readable route/commitment comparison. | Strong typography and excellent static fallback; supports institutional clarity. Less immediate human warmth; unfolding can resemble a generic productivity UI. | Reuse its route clarity as a supporting pattern, not the main hero. |
+
+Selection criteria are relevance, distinction, accessibility, content truth, mobile clarity and measured implementation cost. These are reasoned design judgments, not tested conversion results. No final models or renderings were generated.
+
+## Selected hero: exact art direction
+
+- At a 1440 px viewport, use 80 px outer margins, a 1280 px content width and twelve columns. Reserve six columns for typography and six for a roughly 628×460 px centerpiece; preserve a minimum 24 px optical gap. Header is 72 px high; the first composition targets about 760 px total including audience choices, without forcing a viewport lock.
+- Heading uses the retained tagline as two editorial lines: “Your potential.” / “Beyond limits.” Proposed Manrope 700 at 88/90 px. Keep an intact readable text layer; no individually scattered letters or moving line breaks. Supporting draft: “Find people, communities and experiences that help you take your next step.” It is proposed copy, not a measured outcome claim.
+- Primary action **Explore opportunities** → `/explore`; secondary text link **Find my path** → `/navigator`. With an explicit audience/goal, carry only validated filter context to those routes. Navigation and CTA render in HTML before any scene.
+- Three broad, non-emissive paths represent proposed goal groups: confidence, connection and ideas. They intersect without merging into a single undifferentiated knot. No spheres, orbiting avatars, glowing particles or network-density claims. Small DOM labels identify goals; actual community names appear only from approved records in discovery.
+- Camera uses a shallow fixed orthographic three-quarter view. Pointer movement changes the sculpture by at most ±3° and approximately 6 px projected travel, eased over 180–220 ms. It never moves the text or viewport. Rest is still; no idle loop. Selecting a goal lifts/highlights one path over 300 ms and updates an adjacent text explanation. Click/tap does not auto-navigate or register.
+- Each goal has a normal HTML button; hover/focus previews match, and Enter/Space selects. Keyboard users never enter a canvas focus trap. Keep canvas redundant/hidden to assistive technology while DOM controls and result text convey all information.
+- Initial reveal may settle within 450 ms after assets are ready. Headline/CTA remain visible from the first render; do not run an intro screen or wait for GPU initialization. Retain native scrolling; no hero pin or camera flight.
+- At 390 px, show text and CTA first, then a 180 px static line/path composition and six audience choices in two columns. Prefer the static alternative by default; explicit “Enable interactive view” may load a compact scene if capability/performance permits. No hover instructions on touch.
+- Reduced motion, save-data preference where detectable, context loss or WebGL failure use the same static composition and goal buttons with immediate selection feedback. A loading/error in the optional view never obscures text or disables discovery.
+
+## Homepage and journeys
+
+Use eight purposeful sections: H01 hero/audience → H02 ecosystem/constellation preview → H03 initiatives/upcoming events → H04 optional challenge → H05 Passport explanation → H06 conditional human story → H07 institutions/companies → H08 final action/footer. Merge duplicated discovery sections, bring upcoming events forward and omit unsupported story/challenge modules. Exact layouts, copy, states, timings and transitions are in [HOMEPAGE_BLUEPRINT.md](HOMEPAGE_BLUEPRINT.md).
+
+Students and young professionals need relevance/commitment; institutions need a programme and enquiry path; companies need a credible collaboration scope; participants need event status and access instructions; founders need a next practical opportunity without a funding promise. Six audience choices are optional, explicit and reversible. All content remains reachable without choosing or signing in. Journey/navigation contracts and the full Community Constellation storyboard are in [INTERACTION_STORYBOARD.md](INTERACTION_STORYBOARD.md).
+
+## Creative approval gate
+
+Review A versus B/C; approve or revise the Living Weave; approve the observed-violet/new-lime identity extension and proposed font pairing; choose real media permissions and which conditional sections can be supported; confirm the balance of mobile static versus opt-in 3D. Approving this design package does not retroactively validate programme facts, partnerships or registrations. Implementation remains a separate authorization.
+
+Wireframes: [WIREFRAMES.md](WIREFRAMES.md). Asset/content ownership and fallbacks: [CONTENT_ASSET_PLAN.md](CONTENT_ASSET_PLAN.md). Performance/accessibility and component states: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
+
+## Archived Phase 1/2 exploration — superseded, retained for provenance
+
+The following text is the earlier exploratory proposal, preserved rather than erased. Its paper/ink/coral/sage tokens and future-deliverable statements are historical. Use the Phase 3 recommendation and linked design system for the current proposal; do not combine the old/new palettes.
+
 Planning refined with Pooja's approved decisions on 3 December 2026. Architecture and core scope are approved; detailed tokens below remain proposed design choices, not measured existing brand tokens. No mockup, page or image asset has been created in this phase.
 
 ## Creative thesis: connected people, visible possibilities

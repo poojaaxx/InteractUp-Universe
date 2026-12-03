@@ -1,0 +1,111 @@
+# Signature interactions, navigation and audience journeys
+
+Phase 3 design proposal, 3 December 2026. No functional feature is implemented here. [HOMEPAGE_BLUEPRINT.md](HOMEPAGE_BLUEPRINT.md) defines section IDs; [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) supplies states/timings/budgets; [WIREFRAMES.md](WIREFRAMES.md) shows composition. All entities require approved records and visible demonstration labeling where applicable.
+
+## One connected interaction language
+
+The Living Weave hero is a goal-level metaphor, not a representation of real personal relationships. H02 offers a small HTML/2D discovery preview. The full Community Constellation is a separate `/explore` view backed by the same catalogue as its accessible list. Begin with the hero signature experience, then build the full map only when its filtering/comparison value warrants it; additional meaningful interactions are allowed. Never run hero and discovery canvases simultaneously.
+
+Three proposed broad goals: **Confidence and expression**, **Peer connection**, **Ideas and practical growth**. These are new navigation taxonomy, not claimed existing programme categories. Assign specific goal tags only after content-owner review; do not force an initiative into a category just to populate a diagram.
+
+## Hero storyboard
+
+| Beat | Visitor sees / does | Meaningful response | Alternative / stop condition |
+| --- | --- | --- | --- |
+| 0. First render | Promise, support, CTA, static path composition, optional audience choices | Can follow a useful route immediately | Do not wait for JavaScript or a loader to show text |
+| 1. Optional enhancement | Desktop scene becomes ready | Same labeled paths gain restrained depth; ≤450 ms settling | Poster persists if unavailable; no blank canvas |
+| 2. Inspect a goal | Pointer hover or keyboard focus on a labeled goal control | Corresponding path and one-line explanation are emphasized | Focus ring and words remain complete without geometry |
+| 3. Select | Click, tap, Enter or Space | One goal becomes selected over ~300 ms; explanation and action context update; choice is reversible | No automatic navigation, saved record or personal score |
+| 4. Explore | Activate primary CTA | `/explore?goal=...` with the selected optional audience filter | A normal route works independently of the scene |
+| 5. Leave view | Scroll beyond hero or change route | Stop rendering/dispose as appropriate | Do not keep an invisible animation loop or auto-reset the chosen filter |
+
+Pointer response is decorative orientation only (≤±3°, about 6 px projection); goal selection and its explanation are functional. Camera travel, animated particle fields and ribbon movement without a purpose are omitted.
+
+## Community Constellation: scene and entity grammar
+
+| Category | Visual representation | Information contract |
+| --- | --- | --- |
+| Goal group | Three fixed typographic anchors on the map perimeter | Proposed taxonomy; never “online people” or a claimed initiative count |
+| Community / initiative | Small beveled tile with a DOM name label and format glyph | One published community ID/slug; equal scale unless a clearly explained non-popularity metric exists |
+| Event / challenge | A labeled event row in selected community's DOM information panel; optional simple connector mark | Actual event record/status; not another swarm of unlabeled spheres |
+| Institutional programme | Programme link within an appropriate detail panel/audience path | Only if approved; no invented partner or price |
+| Person / attendee | Not a map node in Round 1 | No real personal network, avatar cloud, live-presence or density implication |
+
+Edges mean **shared approved goal tags** only. Explain that sentence beside the legend. Display selected community's direct relationships; do not imply collaborations, referrals, membership overlap or commercial partnerships. Do not size nodes by unverified popularity. Default ordering and tie-break use stable content order/name, not animation randomness.
+
+Desktop map begins with at most 12 visible community tiles plus the three fixed goal anchors; use groups/filters rather than claiming all records fit at once. Related event details stay in the panel. An exact result count may be shown only from a real completed query; never put a plausible count into wireframes as evidence.
+
+## Camera, selection and layout
+
+- Desktop reference: `/explore`, 1280 px content at 1440 viewport. Search/filters span the top; map/list region about 840 px wide and a 416 px detail column separated by 24 px. Map viewport roughly 520 px high with a reserved loading footprint. See WF03.
+- Fixed shallow orthographic view, no free-fly camera or scroll zoom. Provide labeled zoom-in/out and reset-view controls only if testing shows zoom is useful. Zoom is discrete/capped; selected labels must remain readable. Never intercept the document wheel to control a camera.
+- Selection changes tile outline, DOM selected state and the information panel. Hover/focus previews the same name and relationship; it does not replace committed selection or open a new page.
+- Panel fields: approved name, concise purpose, audience/eligibility, format/location, commitment/cost note, availability/review status, why related to selected goal, related published events and normal detail link. Unknown values read “Details awaiting confirmation” rather than invented facts; hide real participation action until critical details are confirmed.
+- The scene is supplemental and hidden from assistive technology when duplicated by the semantic list. The keyboard interface is the list and real control elements, not an improvised ARIA graph widget. Share selected/filter state across map/list.
+- Selecting a list item keeps focus on its control and updates a concise polite status message once. The detail panel has a heading and ordinary links reachable next in the tab order. Do not repeatedly announce geometry movement. Route navigation later manages page-title/heading focus normally.
+
+## Discovery state storyboard
+
+| State / trigger | Visible response | Recovery / accessibility |
+| --- | --- | --- |
+| D0: direct `/explore` visit | Heading, search label, goal/audience/format filters, semantic results and view controls | Browse without onboarding or sign-in; default list always usable |
+| D1: choose map | Keep list alternative; load heavy client module inside reserved area; label “Loading interactive view” | Loading does not cover filters or prevent list/detail actions |
+| D2: map ready | Labeled communities under three goal anchors; short legend and reset controls | Equivalent names/actions exist in list; no surprise focus change |
+| D3: hover/focus | Name/outline and eligible direct connections emphasized | Same information on focus/touch selection; no hover-only content |
+| D4: commit selection | Tile/check state and adjacent panel update over 220–300 ms | Keep current focus, announce selected name once; change selection without route jump |
+| D5: filter/search | Only matching approved records remain; stable order and clear active filters | Keep query in URL, retain search focus and provide clear/reset; no camera sweep |
+| D6: switch map/list | Same records/filter/selection persist | View toggle is explicit; screen reader sees one canonical list, not duplicate controls |
+| D7: no matching results | Plain explanation, current filters, clear-all and broader browse | No simulated result or false empty/live counter |
+| D8: catalogue load/error | Separate real data loading/error from scene loading/error | Preserve query, offer retry and navigation; never replace a fetch failure with “no communities exist” |
+| D9: WebGL unavailable/context lost | Static relationship diagram plus complete list/panel | Explain optional view unavailable; no reload loop; retry only by explicit action |
+| D10: reduced motion | Static diagram/list, immediate selection and no pointer/camera motion | All essential functions retained; preference respected before enhancement |
+| D11: mobile | List first; goal/audience filters in normal flow or clearly labeled disclosure; inline detail | No required pan/pinch, tiny canvas labels or bottom-sheet focus complexity |
+| D12: open community | Normal `/communities/[slug]` route with context | Browser back returns query/selection; shareable detail URL works without map |
+| D13: save/join/register later | Explicit action on detail page, after eligibility/status explanation | Saving is not joining; sign-in only if a durable personal action requires it |
+
+Search matches approved name, short description and goal tags. Proposed URL keys: `q`, `goal`, `audience`, `format`, `view` and selected `community` slug. Only allow known values; invalid values fall back with no destructive action. Debounce text query around 250 ms if network-backed, but update input immediately. Announce result summary after settled query, not on every keystroke. Keep browser back/forward meaningful; do not flood history for each letter or pointer move.
+
+Default mobile list is a full alternative, not a reduced catalogue. If a later opt-in map is offered, tapping a named item updates the same inline panel; use explicit view/detail controls rather than requiring precision dragging. More filters can be a native disclosure; essential search remains visible. Page scrolling must work normally over the visual.
+
+## Discovery to participation: honest status contract
+
+1. Explore → community detail explains purpose/commitment → approved event detail explains eligibility, cost, time/timezone, format and availability.
+2. If participation uses an external approved application, label the destination before leaving. Returning from WhatsApp/Google Forms does **not** create a confirmed in-app registration. The UI can say the external application was opened, not accepted.
+3. If an owner-authorized internal flow is later implemented, authenticate only at a durable-write boundary; preserve the intended event. Server/database persistence precedes any “received” state. Pending application and confirmed seat have different labels and rules.
+4. Passport displays only the current user's actual stored states. Saved means saved intent; submitted means recorded application; confirmed requires authorized confirmation. Attendance and certificates require separate verified evidence and are outside Round 1 core.
+5. In demonstration mode all relevant list/detail/action/status surfaces say demo; persistence of a demo record does not confirm an actual InteractUp registration. No fabricated welcome or attendance message.
+
+These are design contracts for future implementation, not working workflows.
+
+## Navigation specification
+
+| Context | Design / active behavior | Keyboard and touch contract |
+| --- | --- | --- |
+| Desktop header | Logo, Explore, Events, For you, About; right side Find my path and Passport/sign-in when available | Ordinary links. “For you” is a labeled disclosure button, not a custom menubar; Enter/Space toggles, Escape closes and restores trigger focus |
+| Active route | Underline plus `aria-current="page"`; detail routes keep parent category context without marking multiple pages current | State not conveyed by accent color alone |
+| For you / audience | Six clearly named links with short intent descriptions; optional audience selector on hero | No required profile quiz or sign-in; selecting a homepage radio changes context only; explicit subsequent action navigates |
+| Mobile header | 64 px high; logo and labeled Menu button; primary CTA remains in hero | Menu dialog has heading, close button, focus management, Escape, background inertness while open and focus return. No swipe-only close |
+| Immersive sections | Conventional header remains accessible; map controls stay inside their region; no global orbit-navigation replacement | Skip link bypasses header; focus ring always visible; sticky header never obscures target headings/focus |
+| Secondary footer | Audience paths, About/Contact, privacy/terms/accessibility and truthful competition-entry disclosure | Named link groups, no inaccessible icon-only or accordion-only policy links |
+| Deep links | `/communities/[slug]`, `/events/[slug]`, optional immersion programme, future Passport | Never require returning to an animation/start screen to open a shared link |
+
+At narrow desktop widths, collapse navigation before labels collide. Use stable opaque header surfaces with correct contrast across dark/light sections, not a blend-mode logo that disappears. Proposed scroll offset for anchored headings: header height plus 16 px; test actual zoom/focus occlusion later. Avoid hide-on-scroll navigation in the first implementation.
+
+Primary routes remain those in [PROJECT_BLUEPRINT.md](PROJECT_BLUEPRINT.md): `/explore`, `/events`, `/navigator`, audience routes and `/about`. Secondary routes include `/contact`, policies, community/event details, `/passport`, sign-in/callback and optional story/resource routes. No new product route is required by this design package.
+
+## Six audience journeys
+
+| Audience | Entry → recommended content / interaction | Final action and truthful state |
+| --- | --- | --- |
+| Students | Hero Student choice or `/for/students` → goal/format/commitment → community → appropriate event | Save or apply/register once implemented; no mandatory onboarding; confirmed status only with actual authority |
+| Young professionals | Hero professional choice or `/for/students?audience=young-professional` → availability/format, concise commitment comparison and explained matches | Save an option or follow a real event/application link; route reuses the approved early-career landing, no new page required |
+| Colleges | Header/hero Institutions → `/for/institutions` → approved programme/outcomes/process → optional immersion detail | Tailored enquiry with cohort needs; future reference after persistence; no unverified quote or guaranteed outcome |
+| Companies / brands | `/for/companies` → approved collaboration objectives and relevant formats → contact requirements | Partnership enquiry; no logo wall, recruitment claim or implied existing relationship |
+| Community participants | Shared event URL or `/events` → date/timezone/location/eligibility/status → community context if needed | Application/registration or external handoff; accessible return/status; no false confirmation for opening a link |
+| Aspiring entrepreneurs | Founder choice or `/for/founders` → “Ideas and practical growth” → approved initiative/event details | Save or apply to a real offer; no promise of funding, co-founder matches or investor access |
+
+Audience choices are suggestions, not exclusion rules. A founder can still browse a speaking activity; an institution can inspect public communities. Validate query state and offer “All audiences”/reset. No automatic demographic inference or sensitive wellbeing profiling.
+
+## Evaluation tasks for the next approved phase
+
+Prototype a first-time student finding an eligible activity, a professional comparing time commitments, a coordinator finding an enquiry route, and keyboard/mobile users doing the same without canvas. Observe comprehension within the first few seconds and whether map selection helps rather than delays decision-making. Test data-error versus empty-state comprehension and demo-versus-real status. No user-testing results are claimed by this storyboard.

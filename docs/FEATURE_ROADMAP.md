@@ -1,8 +1,8 @@
 # Feature roadmap, validation and submission
 
-Status: architecture/core scope approved with Pooja's refinements, 3 December 2026. Current authorization is the user's Phase 2: Project Initialization and Frontend Foundation, including approved dependencies, temporary development screen, QA, documentation and conditional commit/push. Final visual design, product features, live services and deployment remain outside this phase.
+Status: architecture/core scope approved with Pooja's refinements, 3 December 2026. Phase 2 foundation is complete and pushed. Current authorization is Phase 3: creative direction, UI/UX and experience definition, including design documentation/wireframes and commit/push only. Application changes, new dependencies, product features, live services and deployment remain outside this phase.
 
-The original estimates below describe a broader roadmap, not automatic authorization. For the current Phase 2, the user's latest scope takes precedence: no detail route, test auth or durable save vertical slice is implemented. The exit checks are lint, strict types, credential-free production build, local dev verification and desktop/mobile/browser-error smoke. See [PHASE_2_VERIFICATION.md](PHASE_2_VERIFICATION.md).
+The original estimates below describe a broader roadmap, not automatic authorization or the user's current phase numbering. Phase 2 delivered the foundation without detail routes, test auth or durable saves; see [PHASE_2_VERIFICATION.md](PHASE_2_VERIFICATION.md). Phase 3 now defines visual direction, states, journeys and documentation-based wireframes; its approval gate is creative/content review, not deployment.
 
 ## Scope and priorities
 
@@ -39,7 +39,7 @@ Estimates assume one experienced developer, usable approved content, prompt revi
 | 6. QA and release preparation | 3–5 days | Cross-browser/manual accessibility review, user tasks, production-like preview, test report | No critical flow/security/accessibility blockers; documented remaining limitations |
 | 7. Submission packaging | 3–6 days | Authorized live deployment, source repo, walkthrough, final Word document and Drive bundle | All links and artifacts reviewed; organizer requirements confirmed; publication/submission authorized |
 
-Application initialization and the current Phase 2 foundation are now explicitly authorized. The private Phase 2 push is authorized after identity/remote review and successful checks. Future visual design, feature implementation, account setup and website publication require separate authorization.
+The private Phase 2 push is complete. Phase 3 design definition and its documentation push are authorized. Approval of the proposed creative package is required before website implementation; feature implementation, account setup and website publication remain separately scoped work.
 
 ## Acceptance requirements
 
@@ -135,4 +135,4 @@ Suggested Drive structure: `01-Report`, `02-Walkthrough`, `03-Screenshots`, `04-
 
 ## Current completion boundary
 
-The initial planning commit/push is complete. Phase 2 adds the frontend foundation and its QA only; actual executed checks are recorded in [PHASE_2_VERIFICATION.md](PHASE_2_VERIFICATION.md). No final website design, live registrations, authentication flows, immersive feature, deployment or competition submission is delivered. Stop after the current Phase 2 commit/push and await approval for the next visual/content design phase.
+Planning and Phase 2 foundation commits are pushed. Phase 3 adds design specifications and wireframes only; review [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) and its linked deliverables before approving implementation. No final website screens, live registrations/authentication, immersive feature, deployment or competition submission are delivered. Stop after the Phase 3 documentation commit/push.

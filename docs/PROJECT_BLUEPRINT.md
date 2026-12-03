@@ -1,6 +1,8 @@
 # InteractUp Universe — product blueprint
 
-Status: architecture and core scope approved with Pooja's refinements, 3 December 2026. Phase 2 application initialization and frontend foundation are now authorized; final visual design and product-feature implementation remain outside this phase. Evidence about the original site belongs in [WEBSITE_AUDIT.md](WEBSITE_AUDIT.md).
+Status: architecture and core scope approved with Pooja's refinements, 3 December 2026. Phase 2 foundation is complete; current Phase 3 authorization covers creative/UI/UX design definition and documentation only. Application implementation remains on hold pending creative approval. Evidence about the original site belongs in [WEBSITE_AUDIT.md](WEBSITE_AUDIT.md).
+
+Phase 3 proposal: [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) and its linked system/homepage/storyboard/assets/wireframes preserve this sitemap and data-integrity contract. It merges overlapping homepage modules into eight purposeful sections, uses six explicit optional audience choices and proposes goal-level hero art plus a separate full discovery map. These design choices are recommendations, not implemented features or approval to collect live data.
 
 ## Approved planning refinements
 
@@ -91,5 +93,5 @@ Proposed task targets, not achieved results: at least four of five formative tes
 1. Architecture and core scope are approved with the refinements above. Detailed visual tokens, final brand assets and any official use of the Universe name/tagline still need brand review.
 2. Choose real owner-approved content versus explicitly labeled demo content; confirm logo/photo permissions and whether institutional programme detail is in scope.
 3. Confirm deadline, team capacity, available budget and organizer rules. Estimates remain provisional until these are known.
-4. The core stack and Phase 2 initialization/frontend foundation are approved. Final visual design, feature implementation, account provisioning, production data, website publication and final submission require appropriate authorization later. The private initial planning push was completed and verified; the requested Phase 2 commit/push is authorized after checks pass.
+4. The core stack and Phase 2 foundation are complete. Phase 3 design definition and its commit/push are authorized; the recommended creative package awaits approval before visual/feature implementation. Account provisioning, production data, website publication and final submission require appropriate authorization later. Prior planning/foundation pushes were completed and verified.
 5. LLM integration is deferred until core completion; unnecessary Round 1 admin features and official certificates remain outside the core. GSAP/ScrollTrigger remain planned animation options, Lenis awaits evaluation and further meaningful 3D interactions are permitted within approved performance/accessibility requirements.
