@@ -2,7 +2,7 @@
 
 ## Current authorization
 
-Phase 4B: Complete Immersive Homepage Implementation, explicitly authorized by Pooja on 3 December 2026 (Asia/Kolkata). Phases 4A and 4A.1 are visually approved. Preserve the Confluence hero, identity and renderer; complete the homepage with audience discovery, SVG ecosystem preview, source-linked initiatives, speaking practice, a labeled local Passport demo, editorial human context, institutional/company paths and footer. Verify actual browser visuals, interactions and performance, document results, commit/push to origin/main, then stop for Phase 4B visual and functional review.
+Phase 4B.2: Focused Visual, Functional and Journey Refinement, explicitly authorized by Pooja on 3 December 2026 (Asia/Kolkata). Preserve the approved hero, Confluence sculpture, identity, renderer and original artwork. Resolve the five audited defects, improve deterministic journey state, mobile access, contextual actions, programme context and purposeful transitions. Verify rendered visuals, regressions and comparable performance; document results, include the approved pending Phase 4B.1 audit documents, commit/push to origin/main, then stop. Do not start Phase 5 without approval. The original audit remains a historical record.
 
 Git is configured on `main` with repository-local `Pooja <poojaavijayakumar@gmail.com>` and `https://github.com/poojaaxx/InteractUp-Universe.git`. The private remote and matching initial planning commit were verified in the preceding phase.
 
@@ -64,6 +64,6 @@ Follow the roadmap gate by gate. A roadmap estimate is not a deadline commitment
 - Keep the repository private during development. Verify the intended remote and its visibility before pushing; do not choose a remote by a similar repository name.
 - Do not create unnecessary branches, force-push, amend/rebase published commits, or rewrite history without explicit approval.
 - Never commit API keys, passwords, credentials, environment secrets, private participant data or authentication state. Review the entire intended diff and staged paths before committing; `.gitignore` does not remove already tracked secrets.
-- Use concise, natural, meaningful commit messages without AI co-author trailers. The authorized Phase 4B commit message is exactly: `Build immersive homepage and interactive discovery features`. Previous messages and work remain in Git history; do not rewrite them.
+- Use concise, natural, meaningful commit messages without AI co-author trailers. The authorized Phase 4B.2 commit message is exactly: `Refine homepage journeys, accessibility and visual storytelling`. Previous messages and work remain in Git history; do not rewrite them.
 - Record AI-assisted work accurately in `docs/AI_USAGE_LOG.md`; do not use commit trailers as a substitute for disclosure.
 - For this task, push only to the configured remote's `main` after the required checks pass. Stop and report exact authentication, remote or identity blockers instead of trying a different identity, repository or history rewrite.

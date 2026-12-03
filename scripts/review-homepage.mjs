@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import { chromium, expect } from '@playwright/test';
-const output='tmp/phase-4b';
+const output=process.env.REVIEW_OUTPUT || 'tmp/phase-4b';
 await fs.mkdir(output,{recursive:true});
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']});
 const errors=[],warnings=[],layout=[];
@@ -44,12 +44,16 @@ try{
  await page.getByRole('button',{name:'Reset discovery',exact:true}).click();
  await page.locator('summary').filter({hasText:'Explore Startup Launchpad'}).click();await page.waitForTimeout(250);
  await page.locator('.opportunity-row').filter({hasText:'Startup Launchpad'}).screenshot({path:`${output}/opportunity-details.png`});
+ await page.getByRole('group',{name:'Choose your audience'}).getByRole('button',{name:'Students',exact:false}).click();
+ await page.locator('#node-launchpad').click();await page.locator('#ecosystem-detail').getByRole('button',{name:'Explore these paths'}).click();await expect(page.locator('.opportunity-row').first()).toHaveAttribute('data-initiative','launchpad');await page.locator('#opportunities').screenshot({path:`${output}/journey-selected-startup.png`});
+ await page.locator('.opportunity-row').first().getByRole('button',{name:'Try a related 30-second prompt'}).click();
  const start=page.getByRole('button',{name:'Start 30 seconds',exact:true});await start.scrollIntoViewIfNeeded();await page.locator('#practice').screenshot({path:`${output}/practice-ready.png`});
  await start.click();await page.waitForTimeout(2200);await page.locator('#practice').screenshot({path:`${output}/practice-countdown.png`});
  await page.getByRole('button',{name:'Pause practice',exact:true}).click();await page.locator('#practice').screenshot({path:`${output}/practice-paused.png`});
  await page.getByRole('button',{name:'Resume practice',exact:true}).click();await page.waitForTimeout(29000);
  await expect(page.locator('.practice-controls')).toHaveAttribute('data-timer-state','complete');
  await page.locator('#practice').screenshot({path:`${output}/practice-complete.png`});
+ await page.getByRole('button',{name:'See the local demo milestone',exact:true}).click();await expect(page.locator('#passport')).toBeFocused();
  await page.locator('#passport').screenshot({path:`${output}/passport-local-milestone.png`});
  for(const title of ['Find a direction','Try something small','Return with curiosity']){await page.getByRole('group',{name:'Preview Passport steps'}).getByRole('button',{name:new RegExp(title)}).click();await page.waitForTimeout(250);}
  await page.getByRole('contentinfo').scrollIntoViewIfNeeded();await page.waitForTimeout(800);await page.getByRole('link',{name:'Back to top',exact:true}).click();await page.waitForTimeout(1000);

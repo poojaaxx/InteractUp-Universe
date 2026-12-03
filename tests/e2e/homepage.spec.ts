@@ -34,7 +34,7 @@ test("all six audience choices personalize content and persist with URL priority
   }
   await page.reload();
   await expect(page.locator(".audience-panel")).toHaveAttribute("data-audience", "founders");
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("interactup.preferences.v1")!))).toEqual({ goal: "ideas", audience: "founders" });
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("interactup.preferences.v1")!))).toEqual({ goal: "ideas", audience: "founders", filter: "all", initiative: null });
   await page.goto("/");
   await expect(page.locator(".audience-panel")).toHaveAttribute("data-audience", "founders");
   await expect(page.getByRole("radio", { name: "Bring ideas to life", exact: true })).toBeChecked();
@@ -85,7 +85,7 @@ test("discovery filters, details, empty/reset state and honest schedules work", 
   const detail = page.locator(".opportunity-row").filter({ hasText: "Startup Launchpad" });
   await expect(detail.locator("details")).toHaveAttribute("open", "");
   await expect(detail).toContainText("does not offer funding, matching or application delivery");
-  await expect(detail.getByRole("link", { name: /Official information/ })).toHaveAttribute("href", "https://www.interactup.in/");
+  await expect(detail.getByRole("link", { name: /Official information/ })).toHaveAttribute("href", "https://www.interactup.in/#startup");
   await page.getByRole("combobox", { name: "Filter opportunities by audience" }).selectOption("companies");
   await expect(page.locator(".opportunity-row")).toHaveCount(0);
   await expect(page.locator(".discovery-empty")).toBeVisible();

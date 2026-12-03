@@ -6,7 +6,7 @@ import type { AudienceId } from "@/features/discovery/content";
 const destinations = {
   explore: "opportunities", events: "opportunities", navigator: "audience", about: "about",
   students: "audience", professionals: "audience", participants: "audience", founders: "audience",
-  institutions: "institutions", companies: "companies", ecosystem: "ecosystem", passport: "passport",
+  institutions: "institutions", companies: "companies", ecosystem: "ecosystem", passport: "passport", practice: "practice",
 } as const;
 export type Destination = keyof typeof destinations;
 const audienceDestinations: Partial<Record<Destination, AudienceId>> = { students: "students", professionals: "professionals", participants: "participants", founders: "founders", institutions: "institutions", companies: "companies" };
@@ -24,7 +24,9 @@ export function focusSection(id: string) {
 function navigate(destination: Destination) {
   const audience = audienceDestinations[destination];
   if (audience) updatePreferences({ audience });
-  focusSection(destinations[destination]);
+  const profile = readPreferences().audience;
+  const target = destination === "explore" && (profile === "companies" || profile === "institutions") ? profile : destinations[destination];
+  focusSection(target);
 }
 const ExperienceContext = createContext<((destination: Destination) => void) | null>(null);
 export function useDestination() {

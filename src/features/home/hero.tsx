@@ -6,6 +6,7 @@ import { useDestination } from "@/components/navigation/experience-provider";
 import { useGoal } from "@/hooks/use-goal";
 import { goals } from "./goals";
 import { LivingWeave } from "./living-weave";
+import { HeroQuickAction } from "./journey-wayfinding";
 
 export function Hero() {
   const [selected, selectGoal] = useGoal();
@@ -18,7 +19,7 @@ export function Hero() {
             <p className="eyebrow hero-eyebrow"><span />GROW INTO WHAT’S NEXT</p>
             <h1 id="hero-title"><span>Your potential.</span><span>Beyond limits<span className="hero-period">.</span></span></h1>
             <p className="hero-description">Discover communities, build your skills and connect with people who turn ambition into action.</p>
-            <div className="hero-actions"><Button onClick={() => openDestination("explore")}>Explore opportunities <ArrowUpRight size={21} aria-hidden="true" /></Button><span className="availability-note">Find a place to begin.</span></div>
+            <div className="hero-actions"><Button onClick={() => openDestination("explore")}>Explore opportunities <ArrowUpRight size={21} aria-hidden="true" /></Button><HeroQuickAction /></div>
             <p className="hero-context" aria-live="polite" aria-atomic="true">{goal.context}</p>
           </div>
           <LivingWeave selected={selected} />

@@ -1,7 +1,8 @@
 import { isGoal, type GoalId } from "@/features/home/goals";
-import { isAudience, type AudiencePreference } from "./content";
+import { isAudience, isInitiative, type InitiativeId, type AudiencePreference } from "./content";
 
-export type Preferences = { goal: GoalId; audience: AudiencePreference };
+export type Preferences = { goal: GoalId; audience: AudiencePreference; filter: GoalId | "all"; initiative: InitiativeId | null };
+export const defaultPreferences: Preferences = { goal: "confidence", audience: "all", filter: "all", initiative: null };
 const key = "interactup.preferences.v1";
 const event = "interactup:preferences";
 let memory: Partial<Preferences> = {};
@@ -12,14 +13,21 @@ function stored(): Partial<Preferences> {
     const raw: unknown = JSON.parse(localStorage.getItem(key) || "{}");
     if (!raw || typeof raw !== "object") return memory;
     const value = raw as Record<string, unknown>;
-    return { goal: typeof value.goal === "string" && isGoal(value.goal) ? value.goal : undefined, audience: isAudience(value.audience) ? value.audience : undefined, ...memory };
+    return { ...validate(value), ...memory };
   } catch { return memory; }
 }
 
+function validate(value: Record<string, unknown>): Preferences {
+  return { goal: typeof value.goal === "string" && isGoal(value.goal) ? value.goal : "confidence", audience: isAudience(value.audience) ? value.audience : "all", filter: typeof value.filter === "string" && isGoal(value.filter) ? value.filter : "all", initiative: isInitiative(value.initiative) ? value.initiative : null };
+}
 export function readPreferences(): Preferences {
-  const url = new URLSearchParams(window.location.search), local = stored();
-  const goal = url.get("goal"), audience = url.get("audience");
-  return { goal: isGoal(goal) ? goal : local.goal || "confidence", audience: isAudience(audience) ? audience : local.audience || "all" };
+  const url = new URLSearchParams(window.location.search);
+  // A journey URL is a complete shared snapshot. Missing/invalid fields use defaults,
+  // never another visitor's stored filters. With no journey URL, resume local choices.
+  if (["goal", "audience", "filter", "initiative"].some(key => url.has(key))) {
+    return validate(Object.fromEntries(url));
+  }
+  return { ...defaultPreferences, ...stored() };
 }
 
 export function persistPreferences(value: Preferences) {
@@ -34,7 +42,9 @@ export function updatePreferences(patch: Partial<Preferences>) {
   const url = new URL(window.location.href);
   url.searchParams.set("goal", value.goal);
   url.searchParams.set("audience", value.audience);
-  window.history.replaceState(window.history.state, "", url);
+  url.searchParams.set("filter", value.filter);
+  url.searchParams.set("initiative", value.initiative || "none");
+  window.history.pushState(window.history.state, "", url);
   window.dispatchEvent(new Event(event));
 }
 
@@ -50,7 +60,7 @@ export function clearPreferences() {
   memory = {};
   try { localStorage.removeItem(key); } catch { storageAvailable = false; }
   const url = new URL(window.location.href);
-  url.searchParams.delete("goal"); url.searchParams.delete("audience");
+  for (const field of ["goal", "audience", "filter", "initiative"]) url.searchParams.delete(field);
   window.history.replaceState(window.history.state, "", url);
   window.dispatchEvent(new Event(event));
 }

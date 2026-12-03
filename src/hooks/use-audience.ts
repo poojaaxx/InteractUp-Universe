@@ -4,5 +4,5 @@ import { readPreferences, subscribePreferences, updatePreferences } from "@/feat
 import type { AudiencePreference } from "@/features/discovery/content";
 export function useAudience() {
   const audience = useSyncExternalStore(subscribePreferences, () => readPreferences().audience, () => "all" as AudiencePreference);
-  return [audience, (value: AudiencePreference) => updatePreferences({ audience: value })] as const;
+  return [audience, (value: AudiencePreference) => updatePreferences({ audience: value, initiative: null })] as const;
 }
