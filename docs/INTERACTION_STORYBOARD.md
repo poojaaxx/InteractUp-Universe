@@ -1,6 +1,6 @@
 # Signature interactions, navigation and audience journeys
 
-Phase 3 design proposal, 3 December 2026. No functional feature is implemented here. [HOMEPAGE_BLUEPRINT.md](HOMEPAGE_BLUEPRINT.md) defines section IDs; [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) supplies states/timings/budgets; [WIREFRAMES.md](WIREFRAMES.md) shows composition. All entities require approved records and visible demonstration labeling where applicable.
+Phase 3 interaction design, approved for the Phase 4A subset on 3 December 2026. Hero goal selection, URL persistence, procedural path highlighting, accessible navigation and fallback behavior are now implemented; the full constellation, catalogue, accounts and participation flows remain future specifications. Future navigation currently opens truthful availability dialogs instead of missing pages; no participation status is fabricated. Actual tests/limits are in [PHASE_4A_VERIFICATION.md](PHASE_4A_VERIFICATION.md). [HOMEPAGE_BLUEPRINT.md](HOMEPAGE_BLUEPRINT.md) defines section IDs; [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) supplies states/timings/budgets; [WIREFRAMES.md](WIREFRAMES.md) shows composition. All future entities require approved records and demonstration labels where applicable.
 
 ## One connected interaction language
 

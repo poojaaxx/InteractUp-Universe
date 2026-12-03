@@ -1,6 +1,6 @@
 # InteractUp Universe
 
-A competition redesign project for InteractUp. Phase 2 establishes the frontend foundation only. The current page is a temporary development screen, not the final homepage, visual identity or a functioning community platform.
+A competition redesign project for InteractUp. Phase 4A implements the approved Living Weave hero, reusable visual tokens, responsive global navigation and three goal-selection paths. This is a redesign preview, not the official InteractUp platform or a functioning community/event service. Further homepage sections remain deferred for visual review.
 
 ## Prerequisites and installation
 
@@ -21,17 +21,17 @@ Exact direct versions are pinned in `package.json`; resolved transitive versions
 | --- | --- | --- |
 | Application | Next.js 16.5.0; React/ReactDOM 19.3.1 | App Router, Server Components and routing |
 | Language | TypeScript 6.0.3 | Strict types; selected within Next ESLint's supported range |
-| Styling | Tailwind CSS / PostCSS adapter 4.3.5 | Utility styling; no final design tokens selected |
+| Styling | Tailwind CSS / PostCSS adapter 4.3.5 | Approved semantic colors/type/spacing and responsive component styles |
 | Lint | ESLint 9.39.5; eslint-config-next 16.5.0 | Compatible lint rules; ESLint 10 excluded because React lint plugin does not support it |
-| Immersive | Three.js 0.187.0; Fiber 9.8.2; Drei 10.7.9 | Installed for later meaningful client-side scenes; none rendered now |
-| Animation | Motion 14.14.0; GSAP 3.15.1 | Later component transitions and ScrollTrigger storytelling |
+| Immersive | Three.js 0.187.0; Fiber 9.8.2; Drei 10.7.9 | Lazy, procedural Living Weave; selective Drei orthographic camera import |
+| Animation | Motion 14.14.0; GSAP 3.15.1 | Available for later work; this hero uses CSS feedback and Fiber-owned finite transitions only |
 | Backend boundary | Supabase JS 2.120.0; SSR 0.12.7; Zod 4.6.7 | Optional client factories and configuration validation |
 | UI utilities | Lucide React 1.86.0; clsx 2.1.1; tailwind-merge 3.7.3 | Icons for later UI and reusable class merging |
 | Tests | Playwright Test 1.65.2 | Desktop/mobile Chromium smoke, keyboard behavior and console checks |
 | Boundary marker | server-only 0.0.1 | Prevent importing server Supabase helpers into client code |
 | Types | Node 24.19.4; React 19.3.3; ReactDOM 19.3.0; Three 0.187.0 | Types aligned with the selected runtime/library majors |
 
-No Lenis, LLM SDK, shadcn generator, broad UI framework or separate API server is installed. Three/animation packages are not imported by the temporary page and do not enter its client bundle merely because they are installed.
+No new dependencies were introduced in Phase 4A. No Lenis, LLM SDK, shadcn generator, broad UI framework or separate API server is installed. The renderer is dynamically imported on eligible visible desktop views; Motion/GSAP are not imported merely to animate simple CSS feedback. Fonts are self-hosted Manrope/Source Sans 3 Latin WOFF2 subsets (53,404 bytes total), with OFL licenses in `src/assets/fonts/`.
 
 ## Environment configuration
 
@@ -42,7 +42,7 @@ NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 ```
 
-These are public browser configuration values. Never use a service-role/secret key here. Both blank means disabled; partially configured or invalid values produce a clear configuration error only when a Supabase factory is invoked. No client is constructed or request made at module import or by the temporary screen.
+These are public browser configuration values. Never use a service-role/secret key here. Both blank means disabled; partially configured or invalid values produce a clear configuration error only when a Supabase factory is invoked. No client is constructed or request made at module import or by the hero/navigation.
 
 Supabase helpers return `null` when disabled, so future callers must explicitly handle missing configuration. They are not an authentication implementation. The server helper's cookie writes require a Route Handler or Server Action context; session refresh in Server Components requires the future approved auth/proxy integration. Do not assume these factories authorize access or enforce database policies. No schema, RLS rules, live credentials or generated database types exist yet.
 
@@ -65,7 +65,9 @@ npm.cmd run build
 npm.cmd run start
 ```
 
-The GitHub Actions workflow runs `npm ci`, lint, typecheck and production build on pushes to `main` and pull requests. Local results and limitations are recorded in [Phase 2 verification](docs/PHASE_2_VERIFICATION.md); a locally passing check does not establish that hosted CI ran.
+The GitHub Actions workflow runs `npm ci`, lint, typecheck and production build on pushes to `main` and pull requests. Current local results, screenshots and production measurement conditions are recorded in [Phase 4A verification](docs/PHASE_4A_VERIFICATION.md); a locally passing check does not establish that hosted CI ran. Tests cover goal/URL state, keyboard interaction, honest future-destination dialogs, mobile menu focus, all requested widths, reduced motion, unavailable WebGL, renderer quiescence and actual context loss.
+
+For reproducible visual/performance evidence, run the dev server on port 3000 and a separate production server using `npm.cmd run start -- --hostname 127.0.0.1 --port 3100`, then execute `node scripts/review-hero.mjs`. The helper saves ignored screenshots/JSON under `test-results/phase-4a/`; `REVIEW_URL` and `PERFORMANCE_URL` may override loopback URLs. Stop the manual port-3100 server before running Playwright tests, which deliberately refuse to reuse an existing server. Headless Chromium uses SwiftShader here, so GPU timings are not physical-device performance certification.
 
 ## Current structure
 
@@ -73,20 +75,26 @@ The GitHub Actions workflow runs `npm ci`, lint, typecheck and production build 
 .github/workflows/quality.yml
 docs/                         planning, architecture and verification records
 src/
-  app/                        root layout, temporary route and global CSS
-  components/layout/          temporary semantic development shell
+  app/                        root layout, fonts, hero route and semantic CSS tokens
+  assets/fonts/               small WOFF2 subsets and their OFL licenses
+  components/navigation/      header, audience disclosure, future-destination context
+  components/ui/              button variants and accessible modal
+  components/three/           lazy scene, original ribbon geometry and camera
+  features/home/              hero, goal definitions, responsive artwork and poster
+  hooks/                     media-query and URL-backed goal state
   lib/
     utils.ts                  class merging
     supabase/                 optional config, browser and server factories
-tests/e2e/                    foundation smoke tests
+tests/e2e/                    hero/navigation/goal/fallback regression tests
+scripts/review-hero.mjs        local screenshot and production measurement helper
 ```
 
 Future navigation, UI primitives, homepage sections, animation utilities, hooks, feature modules, content/types and public asset directories have an explicit placement plan in [TECH_ARCHITECTURE.md](docs/TECH_ARCHITECTURE.md). Create them with their first real use instead of empty scaffolding or fake implementations. No published community data or demo opportunity fixtures have been introduced.
 
 ## Scope and next phase
 
-The foundation uses semantic HTML, a keyboard skip link, neutral system typography and no external fonts/assets. It has no canvas, animation loop or network-service dependency. Development metadata is marked `noindex, nofollow`; review that policy before an authorized public launch.
+The hero uses semantic HTML, native radio controls, a keyboard skip link and self-hosted approved typography. Goal selection updates the associated path, context and `?goal=` URL; confidence is the initial preview choice, not an inferred user profile. All future destinations open honest availability dialogs instead of broken routes. No user account, registration, event listing, audience page or live backend is implemented. Development metadata remains `noindex, nofollow`; review that policy before any authorized public launch.
 
-Phase 3 now defines a design proposal only; the Phase 2 application remains unchanged. Review [creative direction](docs/DESIGN_DIRECTION.md), [design system](docs/DESIGN_SYSTEM.md), [homepage blueprint](docs/HOMEPAGE_BLUEPRINT.md), [interaction storyboard](docs/INTERACTION_STORYBOARD.md), [content/asset plan](docs/CONTENT_ASSET_PLAN.md) and [wireframes](docs/WIREFRAMES.md). Creative approval is required before implementing the final homepage or immersive features. Future scenes must be lazy client boundaries with meaningful HTML alternatives, reduced-motion behavior, touch support and measured budgets. Refer to [AGENTS.md](AGENTS.md), the [blueprint](docs/PROJECT_BLUEPRINT.md) and [AI usage log](docs/AI_USAGE_LOG.md).
+The Phase 3 creative direction is approved and its Phase 4A subset is implemented. Review [creative direction](docs/DESIGN_DIRECTION.md), [design system](docs/DESIGN_SYSTEM.md), [homepage blueprint](docs/HOMEPAGE_BLUEPRINT.md), [interaction storyboard](docs/INTERACTION_STORYBOARD.md), [content/asset plan](docs/CONTENT_ASSET_PLAN.md) and [wireframes](docs/WIREFRAMES.md). Stop for review of this visual experience before implementing more homepage sections or features. Refer to [AGENTS.md](AGENTS.md), the [blueprint](docs/PROJECT_BLUEPRINT.md) and [AI usage log](docs/AI_USAGE_LOG.md).
 
 The previously pending Phase 2 [GitHub Actions quality run](https://github.com/poojaaxx/InteractUp-Universe/actions/runs/47036464570) was subsequently verified completed/success during Phase 3. This does not assert that future design implementation passes those checks.

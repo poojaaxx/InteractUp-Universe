@@ -1,6 +1,6 @@
 # Homepage experience blueprint
 
-Phase 3 design proposal, 3 December 2026. Pending creative/content approval; no application screens implemented. All headlines below are proposed copy. Initiative/event names and availability must come from approved records; wireframe placeholders are not real offers. Use [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) for tokens, dimensions and shared budgets, [WIREFRAMES.md](WIREFRAMES.md) for composition and [CONTENT_ASSET_PLAN.md](CONTENT_ASSET_PLAN.md) for asset IDs.
+Phase 3 design blueprint, approved for the Phase 4A subset on 3 December 2026. Root/navigation and H01 hero/goal selection are implemented; H02–H08 and product pages remain deferred. The current hero uses the three goal controls; six audience choices are available through the header's future-destination disclosure, not a functional audience landing system. Planned discovery/feature links currently open honest availability dialogs with selected-goal context instead of missing routes. All wider section copy/actions below remain future specifications. Initiative/event names and availability must come from approved records; placeholders are not real offers. See [PHASE_4A_VERIFICATION.md](PHASE_4A_VERIFICATION.md) for actual differences/evidence, [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) for shared tokens, [WIREFRAMES.md](WIREFRAMES.md) for composition and [CONTENT_ASSET_PLAN.md](CONTENT_ASSET_PLAN.md) for assets.
 
 ## Refined sequence and content gates
 

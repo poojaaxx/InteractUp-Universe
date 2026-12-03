@@ -1,24 +1,33 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import localFont from "next/font/local";
+import { ExperienceProvider } from "@/components/navigation/experience-provider";
+import { SiteHeader } from "@/components/navigation/site-header";
 import "./globals.css";
 
+const manrope = localFont({ src: "../assets/fonts/manrope-latin.woff2", variable: "--font-manrope", weight: "400 700", display: "swap", fallback: ["Arial"] });
+const sourceSans = localFont({ src: "../assets/fonts/source-sans-3-latin.woff2", variable: "--font-source-sans", weight: "400 700", display: "swap", fallback: ["Arial"] });
+
 export const metadata: Metadata = {
-  title: "InteractUp Universe — Development Foundation",
-  description: "InteractUp Universe frontend foundation. Website design is in development.",
+  title: "InteractUp Universe — Your potential. Beyond limits.",
+  description: "Individual ambitions. Connected possibilities. Discover the InteractUp Universe redesign experience.",
   robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${manrope.variable} ${sourceSans.variable}`}>
       <body>
         <a
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-3 focus:text-black"
+          className="skip-link"
           href="#main-content"
         >
           Skip to main content
         </a>
-        {children}
+        <ExperienceProvider>
+          <SiteHeader />
+          {children}
+        </ExperienceProvider>
       </body>
     </html>
   );

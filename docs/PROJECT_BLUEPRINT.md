@@ -1,8 +1,8 @@
 # InteractUp Universe — product blueprint
 
-Status: architecture and core scope approved with Pooja's refinements, 3 December 2026. Phase 2 foundation is complete; current Phase 3 authorization covers creative/UI/UX design definition and documentation only. Application implementation remains on hold pending creative approval. Evidence about the original site belongs in [WEBSITE_AUDIT.md](WEBSITE_AUDIT.md).
+Status: architecture/core scope and Living Weave creative package approved, 3 December 2026. Phase 4A implements the design system/root/navigation and signature hero/goal selection only. Stop for visual review before additional homepage sections or features. Planned routes below are still the wider sitemap; future destinations currently use honest availability dialogs rather than missing pages. Evidence about the original site belongs in [WEBSITE_AUDIT.md](WEBSITE_AUDIT.md); actual implementation evidence is in [PHASE_4A_VERIFICATION.md](PHASE_4A_VERIFICATION.md).
 
-Phase 3 proposal: [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) and its linked system/homepage/storyboard/assets/wireframes preserve this sitemap and data-integrity contract. It merges overlapping homepage modules into eight purposeful sections, uses six explicit optional audience choices and proposes goal-level hero art plus a separate full discovery map. These design choices are recommendations, not implemented features or approval to collect live data.
+Approved Phase 3 design: [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) and its linked system/homepage/storyboard/assets/wireframes preserve this sitemap and data-integrity contract. It merges overlapping homepage modules into eight purposeful sections, defines six optional audience choices and separates goal-level hero art from a future full discovery map. Only Phase 4A's hero/navigation subset is implemented; this wider plan does not authorize live data collection or imply the other features exist.
 
 ## Approved planning refinements
 
@@ -90,8 +90,8 @@ Proposed task targets, not achieved results: at least four of five formative tes
 
 ## Remaining decisions and authorization
 
-1. Architecture and core scope are approved with the refinements above. Detailed visual tokens, final brand assets and any official use of the Universe name/tagline still need brand review.
+1. Architecture, scope and Phase 3 visual direction/palette/type/asset strategy are approved; review the implemented Phase 4A experience before more sections. Official-brand/media reuse still requires actual rights clearance; concept approval is not permission to imply this is the official platform.
 2. Choose real owner-approved content versus explicitly labeled demo content; confirm logo/photo permissions and whether institutional programme detail is in scope.
 3. Confirm deadline, team capacity, available budget and organizer rules. Estimates remain provisional until these are known.
-4. The core stack and Phase 2 foundation are complete. Phase 3 design definition and its commit/push are authorized; the recommended creative package awaits approval before visual/feature implementation. Account provisioning, production data, website publication and final submission require appropriate authorization later. Prior planning/foundation pushes were completed and verified.
+4. Phase 4A implementation/QA and commit/push are authorized; further sections/features, account provisioning, production data, website publication and final submission remain separately scoped. Prior phases are complete and pushed.
 5. LLM integration is deferred until core completion; unnecessary Round 1 admin features and official certificates remain outside the core. GSAP/ScrollTrigger remain planned animation options, Lenis awaits evaluation and further meaningful 3D interactions are permitted within approved performance/accessibility requirements.

@@ -1,5 +1,5 @@
-import { DevelopmentShell } from "@/components/layout/development-shell";
+import { Hero } from "@/features/home/hero";
 
 export default function Home() {
-  return <DevelopmentShell />;
+  return <Hero />;
 }

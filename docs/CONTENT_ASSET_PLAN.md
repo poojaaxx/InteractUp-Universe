@@ -1,6 +1,14 @@
 # Content and asset plan
 
-Phase 3 proposal, reviewed 3 December 2026. No final production media or fonts were generated/downloaded. The research browser allowed the small public logo and blocked other images, media and font files. The ignored research screenshot is an observation artifact, not an asset approved for the redesign.
+Phase 3 asset inventory, reviewed 3 December 2026 and retained below for provenance. The research phase acquired no production media/fonts; its ignored original-site screenshot is not a licensed redesign asset. Pooja subsequently approved this strategy for Phase 4A. Current acquisitions/creations are listed here; pending photo/content/partner permissions below remain unresolved rather than assumed approved.
+
+## Phase 4A acquisition and creation record
+
+- A01: use original project-name typography and a new connection-path mark, explicitly within a redesign concept; no official raster logo copied, redrawn or recolored.
+- A02: acquired Manrope v23 Latin WOFF2 (24,532 bytes) and Source Sans 3 v20 Latin WOFF2 (28,872 bytes) from Google Fonts; preserved both OFL files and exact source URLs in `src/assets/fonts/README.md`. Serve via `next/font/local`, without runtime external calls.
+- A03: original procedural three-ribbon geometry created in code, with matte materials and analytic lights; no downloaded model, texture, HDRI or media pack.
+- A04: original inline SVG static poster created in code, reusing the three-goal concept and selected-state colors. This is an illustration, not a photograph of people or evidence of activity.
+- No A05/A06 catalogue/events, permission-dependent photos/quotes, partner marks, achievements, media clips or actual registration confirmations were fabricated or published. Remaining inventory is a future acquisition plan, not an installed asset set.
 
 ## Verified source content and remaining facts
 

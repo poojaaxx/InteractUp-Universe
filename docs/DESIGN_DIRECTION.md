@@ -1,10 +1,10 @@
 # Design direction
 
-## Phase 3 recommendation — pending creative approval
+## Approved Phase 3 direction — Phase 4A hero implemented
 
 Date: 3 December 2026. **InteractUp Universe — Your potential. Beyond limits.** Combine the Connected Universe's discoverable relationships with the Human Network's warmth and real participation. The recommended expression is **The Living Weave**: distinct paths becoming useful connections, presented through strong editorial typography, human photography and a purposeful sculptural interface. No planets, starfields, fictional members, cryptocurrency motifs or game interface.
 
-This Phase 3 proposal supersedes the historical palette/layout notes retained later in this file. The authoritative new token specification is [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Designs are recommendations, not approved production branding. The temporary Next.js screen, packages and configuration remain unchanged.
+Pooja approved the Living Weave, palette, typography, conditional sections and documented asset strategy for Phase 4A. This supersedes the historical exploration retained later in this file. [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) defines the visual system. Phase 4A now implements the root/navigation and signature hero with native goal controls, procedural matte paths, local fonts and static fallbacks; remaining homepage sections and feature pages are not built. Actual optical refinements, screenshots and measurements are recorded in [PHASE_4A_VERIFICATION.md](PHASE_4A_VERIFICATION.md). This is still a redesign concept, not a claim of official brand ownership or verified operational services.
 
 ## Research: observed identity versus creative proposal
 
@@ -60,9 +60,9 @@ Use eight purposeful sections: H01 hero/audience → H02 ecosystem/constellation
 
 Students and young professionals need relevance/commitment; institutions need a programme and enquiry path; companies need a credible collaboration scope; participants need event status and access instructions; founders need a next practical opportunity without a funding promise. Six audience choices are optional, explicit and reversible. All content remains reachable without choosing or signing in. Journey/navigation contracts and the full Community Constellation storyboard are in [INTERACTION_STORYBOARD.md](INTERACTION_STORYBOARD.md).
 
-## Creative approval gate
+## Current implementation review gate
 
-Review A versus B/C; approve or revise the Living Weave; approve the observed-violet/new-lime identity extension and proposed font pairing; choose real media permissions and which conditional sections can be supported; confirm the balance of mobile static versus opt-in 3D. Approving this design package does not retroactively validate programme facts, partnerships or registrations. Implementation remains a separate authorization.
+The Living Weave, identity extension, font pairing, conditional content approach and asset strategy are approved. Review the implemented Phase 4A visual experience before authorizing additional homepage sections. Mobile currently uses static artwork without an opt-in renderer, preserving all goal functions. Future real media still needs actual source/rights clearance; strategy approval does not validate programme facts, partnerships or registrations.
 
 Wireframes: [WIREFRAMES.md](WIREFRAMES.md). Asset/content ownership and fallbacks: [CONTENT_ASSET_PLAN.md](CONTENT_ASSET_PLAN.md). Performance/accessibility and component states: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 

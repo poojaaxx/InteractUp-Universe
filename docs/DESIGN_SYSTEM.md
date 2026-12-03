@@ -1,6 +1,6 @@
 # Phase 3 design system proposal
 
-Date: 3 December 2026. Pending Pooja's creative approval. Specification only: no CSS tokens, fonts, components or production assets are applied to the application. [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) explains observed branding and the selected Living Weave concept; archived earlier tokens are superseded.
+Date: 3 December 2026. Approved by Pooja for Phase 4A. Semantic colors/type/spacing, button/focus treatments, local fonts, navigation and H01 hero are now implemented; the broader specification below still describes future section/component requirements where outside that scope. [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) explains observed branding and the selected Living Weave concept; archived earlier tokens are superseded. See [PHASE_4A_VERIFICATION.md](PHASE_4A_VERIFICATION.md) for actual responsive refinements, performance and test evidence rather than treating design targets as achieved results.
 
 ## Color roles and section rhythm
 
@@ -59,7 +59,7 @@ Propose **Manrope** for display/headings and **Source Sans 3** for body, control
 
 Starting display tracking: about −0.035 em; body tracking normal. Use content-driven interpolation between breakpoints, not a fixed height that clips text. No third mono font for dashboard imitation; use tabular numerals from the body family when needed.
 
-License sources reviewed: [Manrope OFL](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt), [Source Sans 3 OFL](https://github.com/google/fonts/blob/main/ofl/sourcesans3/OFL.txt). Preserve license files and confirm the exact chosen distributions when assets are later acquired; no font files were downloaded or installed in this phase.
+License sources reviewed: [Manrope OFL](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt), [Source Sans 3 OFL](https://github.com/google/fonts/blob/main/ofl/sourcesans3/OFL.txt). No fonts were acquired during Phase 3 definition; Phase 4A now self-hosts 400–700 Latin variable WOFF2 subsets with license/provenance files in `src/assets/fonts/` (53,404 bytes combined). No runtime external font service is needed.
 
 ## Grid, space and shape
 
