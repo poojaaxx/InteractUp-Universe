@@ -483,5 +483,6 @@
 }
 .hello-art { container-type: inline-size; }
 .hello-art > span { font-size: 23cqw; }
+.ecosystem-detail .constellation-entrance { display: flex; width: fit-content; max-width: 100%; font-size: 15px; margin-top: 12px; }
 .opportunity-row:first-child { align-items: start; }
 @media (min-width: 768px) { .opportunity-row:first-child { align-items: center; } }

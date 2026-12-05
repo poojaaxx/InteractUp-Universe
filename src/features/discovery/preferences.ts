@@ -30,7 +30,8 @@ export function readPreferences(): Preferences {
   return { ...defaultPreferences, ...stored() };
 }
 
-export function persistPreferences(value: Preferences) {
+export function persistPreferences(input: Preferences) {
+  const value = { goal: input.goal, audience: input.audience, filter: input.filter, initiative: input.initiative };
   memory = value;
   try { localStorage.setItem(key, JSON.stringify(value)); storageAvailable = true; }
   catch { storageAvailable = false; }

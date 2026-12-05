@@ -8,6 +8,8 @@ import { goals } from "./goals";
 import { useLocalPractice } from "@/features/passport/local-activity";
 import { focusSection } from "@/components/navigation/experience-provider";
 
+import { ContextLink } from "@/components/navigation/context-link";
+
 export function useNextStep() {
   const [goal] = useGoal(), [audience] = useAudience();
   const { initiative } = useDiscovery();
@@ -32,7 +34,7 @@ export function JourneyWayfinding() {
   const organization = audience === "companies" || audience === "institutions";
   return <nav className="journey-wayfinding" data-goal={goal} aria-label="Your journey and quick actions" data-completed={completed}>
     <div className="container journey-inner"><div className="journey-heading"><span className="section-kicker">YOUR THREAD</span><p>{goals.find(item => item.id === goal)?.short} <span aria-hidden="true">/</span> {audiences.find(item => item.id === audience)?.label || "Everyone"}</p></div>
-      <ol className="journey-steps"><li data-reached="true"><a href="#goals">01 Direction</a></li><li data-reached={!!initiative}><a href="#ecosystem">02 Discover</a></li><li data-reached={completed}><a href={organization ? `#${audience}` : "#practice"}>03 {organization ? "Discuss" : "Try"}</a></li><li data-reached={completed}><a href="#passport">{completed ? <Check size={14} aria-hidden="true"/> : "04"} Local progress</a></li></ol>
+      <ol className="journey-steps"><li data-reached="true"><a href="#goals">01 Direction</a></li><li data-reached={!!initiative}><ContextLink href="/constellation">02 Discover</ContextLink></li><li data-reached={completed}><a href={organization ? `#${audience}` : "#practice"}>03 {organization ? "Discuss" : "Try"}</a></li><li data-reached={completed}><a href="#passport">{completed ? <Check size={14} aria-hidden="true"/> : "04"} Local progress</a></li></ol>
       <button className="editorial-link" onClick={() => focusSection(next.id)}>{next.label}<ArrowUpRight size={18} aria-hidden="true"/></button>
     </div>
   </nav>;

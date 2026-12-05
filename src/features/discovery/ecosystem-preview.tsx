@@ -9,6 +9,7 @@ import { TransitionPanel } from "@/components/ui/transition-panel";
 import { focusSection } from "@/components/navigation/experience-provider";
 import { useDiscovery } from "@/hooks/use-discovery";
 import { updatePreferences } from "./preferences";
+import { ContextLink } from "@/components/navigation/context-link";
 const positions = [{ x: 21, y: 20 }, { x: 72, y: 16 }, { x: 47, y: 49 }, { x: 20, y: 80 }, { x: 78, y: 79 }];
 export function EcosystemPreview() {
     const { initiative } = useDiscovery();
@@ -42,7 +43,7 @@ export function EcosystemPreview() {
           <p className="relation-note">{current.discovery.goals.includes(goal) ? `Shares your direction: ${goals.find(item => item.id === goal)?.title}.` : "A different direction to consider."} {!audienceFits && "This may sit outside your selected audience; you can still explore it."}</p>
           <div className="related-paths"><span>Shared editorial goals with</span>{related.map(item => <button key={item.id} onClick={() => setSelected(item.id, true)}>{item.name} <span aria-hidden="true">↗</span></button>)}</div>
           <button className="editorial-link" onClick={() => { updatePreferences({ initiative: current.id }); focusSection("opportunities"); }}>Explore these paths <ArrowUpRight size={20} aria-hidden="true"/></button>
-        </TransitionPanel></div>
+        <ContextLink href="/constellation" className="editorial-link constellation-entrance">Open in Constellation <ArrowUpRight size={20} aria-hidden="true"/></ContextLink></TransitionPanel></div>
       </div>
       <p className="network-legend">Lines connect initiatives with shared editorial goal tags. They do not represent people, partnerships or membership. Homepage preview; current availability requires confirmation.</p>
     </div>

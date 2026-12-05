@@ -99,3 +99,7 @@ Proposed task targets, not achieved results: at least four of five formative tes
 ## Phase 4B current implementation boundary
 
 The approved hero now leads into a complete homepage: optional six-audience discovery, labeled SVG ecosystem, five source-linked initiative references with filters/details, actual optional practice, an illustrative Passport with a local timer-completion demo, honest editorial human context, organisational pathways and useful footer. Homepage navigation reaches these working sections. Source facts, proposed tags/copy, illustrative steps and local activity remain distinct. No dedicated route, live Supabase/auth, actual registration/enquiry delivery or AI API was added. Await Phase 4B visual and functional review; see [verification](PHASE_4B_VERIFICATION.md). Earlier hero-only status paragraphs are historical phase boundaries.
+
+## Phase 5 canonical discovery route
+
+Pooja approved `/constellation` for the dedicated Community Constellation. It supersedes the proposed `/explore` pathname for the implemented map/directory feature; no duplicate route is introduced. Public discovery now combines one shared source-linked catalogue, explicit search/filter/selection URLs, sculptural SVG/HTML and directory parity, detail/related references and contextual homepage practice/organization actions. Existing approved homepage journeys are retained. Dedicated audience pages, authentication, live participation and deployment remain outside Phase 5. See [verification](PHASE_5_VERIFICATION.md) and [catalogue provenance](INITIATIVE_CATALOGUE.md).

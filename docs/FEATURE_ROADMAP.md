@@ -140,3 +140,9 @@ Planning/foundation/design commits are pushed. Phase 4A adds only the root/visua
 ## Current Phase 4B gate
 
 The complete homepage and its functional local discovery/practice/Passport-preview interactions are implemented after explicit approval of 4A/4A.1. Source-linked references and honest schedule states replace placeholders; actual registration/authenticated Passport/dedicated map and audience pages remain deferred. Stop for Pooja's visual and functional review, using [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md). No deployment or backend phase is authorized by completion of this gate.
+
+## Phase 5 status — 5 December 2026
+
+The user-approved Phase 5 is the dedicated Community Constellation and source-linked discovery experience at `/constellation`. It delivers immersive SVG/HTML and directory parity, search/filter/deep-link state, selected/related initiative detail, organization alternatives and continued practice/local-progress journeys. It does not implement the older table's backend/authentication/registration/audience-page proposals. Those phase estimates remain historical planning, not completion claims.
+
+Review the rendered experience and [PHASE_5_VERIFICATION.md](PHASE_5_VERIFICATION.md) before authorizing Phase 6. No production deployment, full authenticated Passport, real enquiry/registration delivery, social messaging or AI Navigator is included. Verify meaningful catalogue additions and owner-approved content rather than expanding graph size for appearance. Physical-device/cross-browser/screen-reader audits and current availability/rights remain future gates.

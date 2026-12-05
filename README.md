@@ -1,6 +1,6 @@
 # InteractUp Universe
 
-A competition redesign project for InteractUp. Phase 4B completes the approved Living Weave homepage with audience/initiative discovery, a lightweight ecosystem preview, local speaking practice and a clearly labeled Passport demonstration. This is an independent redesign preview, not the official InteractUp platform or a registration service. Stop for visual and functional review before dedicated pages or backend work.
+A competition redesign project for InteractUp. Phase 5 adds the Community Constellation: a woven SVG/HTML landscape and accessible directory at `/constellation`, with shared source-linked initiatives, search/filters, contextual details and continued homepage journeys. The approved Living Weave homepage, optional practice and local Passport demo remain. This is an independent redesign preview, not the official platform or a registration service. Phase 5 stops for visual and functional review; backend work and deployment remain deferred.
 
 ## Prerequisites and installation
 
@@ -11,7 +11,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Stop the server with Ctrl+C. No credentials or Supabase project are required. The homepage runs entirely with source-linked content and browser-local interactions.
+Open [the homepage](http://localhost:3000) or [Community Constellation](http://localhost:3000/constellation). Stop the server with Ctrl+C. No credentials or Supabase project are required. Discovery uses shared source-linked content and browser-local state. See [Phase 5 verification](docs/PHASE_5_VERIFICATION.md) and [catalogue provenance](docs/INITIATIVE_CATALOGUE.md).
 
 ## Installed stack
 
@@ -24,7 +24,7 @@ Exact direct versions are pinned in `package.json`; resolved transitive versions
 | Styling | Tailwind CSS / PostCSS adapter 4.3.5 | Approved semantic colors/type/spacing and responsive component styles |
 | Lint | ESLint 9.39.5; eslint-config-next 16.5.0 | Compatible lint rules; ESLint 10 excluded because React lint plugin does not support it |
 | Immersive | Three.js 0.187.0; Fiber 9.8.2; Drei 10.7.9 | Lazy, procedural Living Weave; selective Drei orthographic camera import |
-| Animation | Motion 14.14.0; GSAP 3.15.1 | Available for later work; this hero uses CSS feedback and Fiber-owned finite transitions only |
+| Animation | Motion 14.14.0; GSAP 3.15.1 | Deferred Motion mini panels/landscape entrance, separate homepage GSAP reveals/paths; Fiber owns the hero |
 | Backend boundary | Supabase JS 2.120.0; SSR 0.12.7; Zod 4.6.7 | Optional client factories and configuration validation |
 | UI utilities | Lucide React 1.86.0; clsx 2.1.1; tailwind-merge 3.7.3 | Icons for later UI and reusable class merging |
 | Tests | Playwright Test 1.65.2 | Desktop/mobile Chromium smoke, keyboard behavior and console checks |
