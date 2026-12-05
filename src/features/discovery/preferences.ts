@@ -1,3 +1,4 @@
+import { accountPreferences, accountSnapshot, writeAccountPreferences } from "@/features/account/channel";
 import { recordPreferenceChoices } from "@/features/growth/store";
 import { isGoal, type GoalId } from "@/features/home/goals";
 import { isAudience, isInitiative, type InitiativeId, type AudiencePreference } from "./content";
@@ -10,6 +11,7 @@ let memory: Partial<Preferences> = {};
 let storageAvailable = true;
 
 function stored(): Partial<Preferences> {
+  if(accountSnapshot().mode==="account")return accountPreferences()||defaultPreferences;
   try {
     const raw: unknown = JSON.parse(localStorage.getItem(key) || "{}");
     if (!raw || typeof raw !== "object") return memory;
@@ -31,7 +33,8 @@ export function readPreferences(): Preferences {
   return { ...defaultPreferences, ...stored() };
 }
 
-export function persistPreferences(input: Preferences) {
+export function persistPreferences(input: Preferences, explicitAccountWrite = false) {
+  if(accountSnapshot().mode==="account"){if(explicitAccountWrite)writeAccountPreferences(input);return;}
   const value = { goal: input.goal, audience: input.audience, filter: input.filter, initiative: input.initiative };
   memory = value;
   try { localStorage.setItem(key, JSON.stringify(value)); storageAvailable = true; }
@@ -41,7 +44,7 @@ export function persistPreferences(input: Preferences) {
 export function updatePreferences(patch: Partial<Preferences>) {
   recordPreferenceChoices(patch);
   const value = { ...readPreferences(), ...patch };
-  persistPreferences(value);
+  persistPreferences(value, true);
   const url = new URL(window.location.href);
   url.searchParams.set("goal", value.goal);
   url.searchParams.set("audience", value.audience);
@@ -60,6 +63,7 @@ export function subscribePreferences(callback: () => void) {
 export const getStorageAvailable = () => storageAvailable;
 
 export function clearPreferences() {
+  if(accountSnapshot().mode==="account"){writeAccountPreferences(defaultPreferences);const url=new URL(location.href);for(const field of ["goal","audience","filter","initiative"])url.searchParams.delete(field);history.replaceState(history.state,"",url);return;}
   memory = {};
   try { localStorage.removeItem(key); } catch { storageAvailable = false; }
   const url = new URL(window.location.href);

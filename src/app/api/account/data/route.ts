@@ -1,0 +1,4 @@
+import type { NextRequest } from "next/server";
+import { z } from "zod";
+import { accountRoute, databaseError, privateJson, readBody, requireAccount, sameOrigin } from "@/lib/security/http";
+export async function DELETE(request: NextRequest) { return accountRoute(async () => { sameOrigin(request); const { client, user } = await requireAccount(); const parsed = z.strictObject({ accountId:z.uuid(), confirmation: z.literal("DELETE MY PROTOTYPE DATA"), revision: z.number().int().nonnegative() }).safeParse(await readBody(request)); if (!parsed.success) return privateJson({ error: "Type the exact confirmation before deleting account data." }, 400); if(parsed.data.accountId!==user.id)return privateJson({error:"Account session changed. Sign in again."},401); const { data, error } = await client.rpc("clear_account_data", { expected_revision: parsed.data.revision }); if (error) databaseError(error.code); return privateJson(data); }); }

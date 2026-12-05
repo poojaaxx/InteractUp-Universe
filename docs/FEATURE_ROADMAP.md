@@ -1,6 +1,6 @@
 # Feature roadmap, validation and submission
 
-Current implementation: Phase 7 browser-local Passport/Navigator, audience guides and existing homepage/Constellation. See [PHASE_7_VERIFICATION.md](PHASE_7_VERIFICATION.md); stop for review before Phase 8. Earlier status/phase estimates below are historical.
+Current implementation: Phase 8A account/backend preparation, with guest mode preserved. Supabase configuration is missing; Phase 8B live integration is blocked and not claimed. See [PHASE_8_VERIFICATION.md](PHASE_8_VERIFICATION.md) and [SUPABASE_SETUP.md](SUPABASE_SETUP.md). No Phase 9 or deployment. Earlier phase/status notes below remain historical.
 
 Status: Phases 1–4A.1 are complete and approved; Phase 4B implements the complete homepage and functional local interactions. Await Pooja's visual and functional review before dedicated product routes, backend, authentication or deployment. See [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md).
 
@@ -156,3 +156,8 @@ User-approved scope: six dedicated audience experiences, distinctive lightweight
 ## Phase 7 local-product gate
 
 The authorized phase delivers complete browser-local Passport/Navigator routes and connected development journeys, preserving Phases 1-6. Validate [PHASE_7_VERIFICATION.md](PHASE_7_VERIFICATION.md) before approving Phase 8. Authentication, live Supabase, real registration/enquiry delivery, payment, external AI, speech recording/evaluation, official certificates, social networking and deployment remain deferred. Phase 8 must first define ownership/RLS, consented local import, conflict resolution, idempotency, privacy/retention/deletion and service verification; a local completion marker is never independently verified skill or participation.
+
+
+## Phase 8A / 8B gate - 5 December 2026
+
+Phase 8A implements reviewed migration preparation, auth/account/privacy/request interfaces, strict ownership-bound APIs, account/guest separation, explicit local import and conflict-aware growth integration. Missing external configuration means live Auth/database/email/RLS are not verified. Complete [SUPABASE_SETUP.md](SUPABASE_SETUP.md) and the full two-account Phase 8B checklist before treating the prototype as a live account-backed service. [Actual checks](PHASE_8_VERIFICATION.md). Existing regressions, visual/keyboard access and honest prototype semantics remain required. No Phase 9 or deployment.

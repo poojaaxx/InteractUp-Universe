@@ -1,4 +1,5 @@
 "use client";
+import { accountRecord, accountSnapshot, writeAccountRecord } from "@/features/account/channel";
 import { useSyncExternalStore } from "react";
 import { emptyRecord, validateRecord, validDate, type GrowthRecord, type GrowthEvent, type JourneyContext, type JourneyPlan } from "./model";
 import { isAudience, isInitiative, type InitiativeId, type AudiencePreference } from "@/features/discovery/content";
@@ -9,6 +10,8 @@ const changed="interactup:growth";
 let memory:GrowthRecord=emptyRecord, volatile=false, problem="";
 export function readGrowth(): GrowthRecord {
   if(typeof window==="undefined")return emptyRecord;
+  if(accountSnapshot().mode==="account")return accountRecord()||emptyRecord;
+  if(accountSnapshot().mode==="expired"||accountSnapshot().mode==="loading")return emptyRecord;
   if(volatile)return memory;
   let result=emptyRecord;
   try {
@@ -22,7 +25,7 @@ export function readGrowth(): GrowthRecord {
     memory=result;return result;
   }catch{problem="Browser storage is unavailable or unreadable. Changes stay in this tab until storage works; reload may lose them.";return memory;}
 }
-export function growthProblem(){readGrowth();return problem;}
+export function growthProblem(){const account=accountSnapshot();if(account.mode!=="guest")return account.mode==="loading"||account.mode==="expired"||(account.pending&&!account.message.startsWith("Saving"))?account.message:"";readGrowth();return problem;}
 function notify(){window.dispatchEvent(new Event(changed));}
 function write(record:GrowthRecord){
   memory=record;
@@ -31,12 +34,14 @@ function write(record:GrowthRecord){
   notify();
 }
 export function mutateGrowth(change:(record:GrowthRecord)=>GrowthRecord){
+  const mode=accountSnapshot().mode;if(mode==="loading"||mode==="expired")return false;
   const before=readGrowth();
-  if(problem.startsWith("This local record")){notify();return false;}
+  if(mode==="guest"&&problem.startsWith("This local record")){notify();return false;}
   const next=change(before);if(next.events.length>500){problem="The local history is full (500 actions). Nothing was discarded. Review and reset your local record to start a new journal.";notify();return false;}
+  if(mode==="account")return writeAccountRecord(next);
   write(next);return true;
 }
-export function initializeGrowth(){const record=readGrowth();if(record.legacyImported&&!problem.startsWith("This local record"))write(record);}
+export function initializeGrowth(){if(accountSnapshot().mode!=="guest")return;const record=readGrowth();if(record.legacyImported&&!problem.startsWith("This local record"))write(record);}
 export function addActivity(event:GrowthEvent){return mutateGrowth(r=>r.events.some(e=>e.id===event.id)?r:{...r,events:[...r.events,event]});}
 export function recordPreferenceChoices(patch:{goal?:GoalId;audience?:AudiencePreference}){
   const at=new Date().toISOString();
@@ -66,7 +71,7 @@ export function reportPlanStep(step:string,complete:boolean){mutateGrowth(r=>{
   if(complete)events.push({id:`report:${reference}`,kind:"plan-step",at,reference,goal:r.plan.context.goal,audience:r.plan.context.audience});
   return {...r,plan:{...r.plan,reports},events};
 });}
-export function resetGrowth(){problem="";volatile=false;memory=emptyRecord;for(const key of [growthKey,"interactup.practice-demo.v1","interactup.practice-context.v1"])try{localStorage.removeItem(key);}catch{/* Also replace with an empty in-tab record. */}write({...emptyRecord,legacyImported:true});window.dispatchEvent(new Event("interactup:practice-demo"));}
+export function resetGrowth(){if(accountSnapshot().mode==="account"){writeAccountRecord({...emptyRecord,legacyImported:true});return;}if(accountSnapshot().mode!=="guest")return;problem="";volatile=false;memory=emptyRecord;for(const key of [growthKey,"interactup.practice-demo.v1","interactup.practice-context.v1"])try{localStorage.removeItem(key);}catch{/* Also replace with an empty in-tab record. */}write({...emptyRecord,legacyImported:true});window.dispatchEvent(new Event("interactup:practice-demo"));}
 export function clearPracticeEvents(){mutateGrowth(r=>({...r,legacyImported:true,events:r.events.filter(e=>e.kind!=="practice"&&e.kind!=="legacy-practice")}));}
 function subscribe(callback:()=>void){window.addEventListener(changed,callback);window.addEventListener("storage",callback);return()=>{window.removeEventListener(changed,callback);window.removeEventListener("storage",callback);};}
 export function useGrowth(){const raw=useSyncExternalStore(subscribe,()=>JSON.stringify(readGrowth()),()=>JSON.stringify(emptyRecord));return JSON.parse(raw) as GrowthRecord;}

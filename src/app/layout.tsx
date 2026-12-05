@@ -1,3 +1,4 @@
+import { AccountBridge } from "@/features/account/bridge";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           Skip to main content
         </a>
         <ExperienceProvider>
+          <AccountBridge configured={!!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY} />
           <SiteHeader />
           {children}
         </ExperienceProvider>

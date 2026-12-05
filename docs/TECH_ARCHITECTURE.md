@@ -1,6 +1,6 @@
 # Technical architecture
 
-Current implementation: Phase 7 browser-local Passport/Navigator, audience guides and existing homepage/Constellation. See [PHASE_7_VERIFICATION.md](PHASE_7_VERIFICATION.md); stop for review before Phase 8. Earlier status/phase estimates below are historical.
+Current implementation: Phase 8A account/backend preparation, with guest mode preserved. Supabase configuration is missing; Phase 8B live integration is blocked and not claimed. See [PHASE_8_VERIFICATION.md](PHASE_8_VERIFICATION.md) and [SUPABASE_SETUP.md](SUPABASE_SETUP.md). No Phase 9 or deployment. Earlier phase/status notes below remain historical.
 
 Status: Phase 4B complete homepage is implemented on the approved Next.js foundation, retaining the Confluence renderer and adding typed source references, shared local preferences, discovery/practice/Passport-preview islands and deferred animation. No new dependency, live Supabase, authentication, real registration/enquiry delivery or deployment. See [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md) for current evidence; earlier foundation notes below remain historical.
 
@@ -261,3 +261,12 @@ Storage key `interactup.growth.v1` contains version 1, a legacy-import flag, up 
 Matching reuses Constellation hard filters and primary goal order, then interest overlap, saved intent and prior review for explained ties. Saved plan state is evaluated against actual matching review/timer/reflection events plus labeled reversible reports. Goal changes do not mutate saved context. `write` is the local persistence boundary for a later authenticated repository adapter. Browser storage failure falls back to tab memory with visible disclosure. Unsupported versions are preserved and writes blocked until deliberate reset; invalid known-schema records/IDs are ignored safely. Privacy/reset, exact event rules and limitations are in [Phase 7 verification](PHASE_7_VERIFICATION.md).
 
 Future backend requirements: verified authentication/session refresh, owner-scoped tables/RLS, server validation and idempotency for client-generated IDs, explicit consent and preview before associating local data with an account, provenance/date preservation, conflict/merge rules, retention/deletion and private-cache controls. No automatic import of private notes, trusted skill claims or real participation statuses. Test cross-account access and duplicate/concurrent mutations before enabling synchronization. None of these services are implemented here.
+
+
+## Phase 8A account-backed preparation
+
+The existing Next/Supabase packages are retained. Server Actions implement email/password access and recovery; PKCE and one-time-hash handlers validate local redirects. A narrowly scoped proxy refreshes cookie sessions, while each private API operation independently validates Auth `getUser()`. Public discovery remains server/cache friendly and anonymous; a small mode channel plus configured-only deferred fetch adapter connects existing growth actions. The Supabase SDK remains server-side for this integration. No service-role key or client-auth flag authorizes writes.
+
+Four owner-scoped tables hold profiles, an atomic revisioned growth/preferences document, prototype requests and internal request-limit counters. Derived milestones/catalogue descriptions are not duplicated. Strict server/SQL validation, RLS, revoked direct writes, fixed-owner RPCs, revision/name conflict checks and account-switch consistency guards form the prepared boundaries. Guest local keys remain separate. Import is explicit, notes require separate consent and unselected note text/plan are excluded from the payload. Failed saves retain only tab work; export/discard is explicit. No blanket last-write-wins or durable offline cache.
+
+[Schema](DATABASE_SCHEMA.md), [security/privacy](SECURITY_AND_PRIVACY.md), [configuration/live-test gate](SUPABASE_SETUP.md) and [executed preparation checks](PHASE_8_VERIFICATION.md) describe exact rules. Account/request interfaces are implemented but real authentication, email, migrations, persistence and two-account isolation remain unverified because external configuration is unavailable.

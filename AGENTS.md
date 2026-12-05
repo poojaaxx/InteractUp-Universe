@@ -2,11 +2,11 @@
 
 ## Current authorization
 
-Phase 7: Browser-local Growth Passport, deterministic Growth Navigator and connected development journeys, explicitly authorized by Pooja on 5 December 2026 (Asia/Kolkata). Phases 1-6 are approved. Implement the two dedicated routes, one validated local activity/saved/reflection/plan model, honest milestones and existing timer integration. Preserve approved pages and regression assertions; make integration changes only. Verify rendered visuals, performance and the complete suite, document, commit/push normally, then stop for review. Do not start Phase 8 without approval. Historical audits remain unchanged.
+Phase 8: Supabase backend, authentication, secure persistence and prototype participation/enquiry workflows, explicitly authorized by Pooja on 5 December 2026 (Asia/Kolkata). Phases 1-7 are approved. Phase 8A prepares reviewed migrations, auth/account interfaces, validated ownership-bound persistence, consented local import and clearly labeled prototype requests. Phase 8B may proceed only with valid owner-provided Supabase configuration and actual migration/auth/RLS verification. If configuration is missing, complete and verify preparation, preserve local mode, document exact dashboard steps and stop at that external boundary. Preserve approved pages and all previous regressions. No Phase 9 or deployment. Historical audits remain unchanged.
 
 Git is configured on `main` with repository-local `Pooja <poojaavijayakumar@gmail.com>` and `https://github.com/poojaaxx/InteractUp-Universe.git`. The private remote and matching initial planning commit were verified in the preceding phase.
 
-- The browser-local Passport and deterministic Navigator plus their integration are authorized. Do not implement production authentication, live Supabase, real registrations/enquiry delivery, messaging, external AI or LLM APIs. No deployment. Use source-linked content, honest unavailable schedules and explicitly labeled local demonstration activity. Do not fabricate relationships or expand the catalogue merely to populate a graph.
+- Phase 8 authentication and account-backed prototype workflows are authorized. Live Supabase verification requires real configuration; never describe untested preparation as a working backend. Do not implement unauthorized external registration/enquiry delivery, messaging, external AI or LLM APIs. No deployment. Use source-linked content, honest unavailable schedules and explicitly labeled local demonstration activity. Do not fabricate relationships or expand the catalogue merely to populate a graph.
 - The Phase 2 foundation and approved dependencies are installed. No Lenis or LLM SDKs are to be introduced. Record future options without implementing them; never bypass peer conflicts with force/legacy-peer-deps.
 - Preserve planning documents. A credential-free build and run are required. `.env.example` may contain blank public configuration fields only; real environment files must remain ignored.
 - Review the full diff and staged paths, verify identity/remote, and push normally only after successful checks. Report authentication or remote blockers; do not guess another repository or rewrite history.
@@ -27,7 +27,7 @@ Serve students, young professionals, institutions, companies/brands/partners, ev
 4. `docs/TECH_ARCHITECTURE.md`: proposed stack, boundaries, data model, services.
 5. `docs/FEATURE_ROADMAP.md`: phases, acceptance gates, testing, submission plan.
 6. `docs/AI_USAGE_LOG.md`: actual AI assistance and future disclosure process.
-7. Approved Phase 3 design: `docs/DESIGN_SYSTEM.md`, `docs/HOMEPAGE_BLUEPRINT.md`, `docs/INTERACTION_STORYBOARD.md`, `docs/CONTENT_ASSET_PLAN.md` and `docs/WIREFRAMES.md`. These supersede archived exploration. The homepage, Constellation, audience guides and Phase 7 local product routes are authorized; other dedicated product routes and backend features still require new approval. Current implementation evidence is in `docs/PHASE_7_VERIFICATION.md`.
+7. Approved Phase 3 design: `docs/DESIGN_SYSTEM.md`, `docs/HOMEPAGE_BLUEPRINT.md`, `docs/INTERACTION_STORYBOARD.md`, `docs/CONTENT_ASSET_PLAN.md` and `docs/WIREFRAMES.md`. These supersede archived exploration. The approved frontend and Phase 8 account/prototype routes are authorized within the current stage boundary. Current evidence is in `docs/PHASE_8_VERIFICATION.md`; Phase 8B requires actual configured-service checks.
 
 ## Evidence and content standards
 
@@ -64,6 +64,6 @@ Follow the roadmap gate by gate. A roadmap estimate is not a deadline commitment
 - Keep the repository private during development. Verify the intended remote and its visibility before pushing; do not choose a remote by a similar repository name.
 - Do not create unnecessary branches, force-push, amend/rebase published commits, or rewrite history without explicit approval.
 - Never commit API keys, passwords, credentials, environment secrets, private participant data or authentication state. Review the entire intended diff and staged paths before committing; `.gitignore` does not remove already tracked secrets.
-- Use concise, natural, meaningful commit messages without AI co-author trailers. The authorized Phase 7 commit message is exactly: `Build Growth Passport and personalized development navigator`. Previous messages and work remain in Git history; do not rewrite them.
+- Use concise, natural, meaningful commit messages without AI co-author trailers. For verified Phase 8A preparation while live configuration is blocked, the authorized message is exactly: `Prepare Supabase backend and secure account architecture`. A fully live-verified Phase 8B may use `Integrate authentication, secure persistence and participation workflows`. Previous messages and work remain in Git history; do not rewrite them.
 - Record AI-assisted work accurately in `docs/AI_USAGE_LOG.md`; do not use commit trailers as a substitute for disclosure.
 - For this task, push only to the configured remote's `main` after the required checks pass. Stop and report exact authentication, remote or identity blockers instead of trying a different identity, repository or history rewrite.

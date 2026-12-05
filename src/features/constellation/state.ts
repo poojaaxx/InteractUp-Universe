@@ -18,7 +18,7 @@ export function readConstellationState(): ConstellationState {
 export function updateConstellation(patch: Partial<ConstellationState>, replace = false) {
   recordPreferenceChoices(patch);
   const value = { ...readConstellationState(), ...patch };
-  persistPreferences(value);
+  persistPreferences(value, true);
   visitExtras = { q: value.q, type: value.type, view: value.view };
   try { localStorage.setItem(storageKey, JSON.stringify(visitExtras)); } catch { /* URL state is still shareable. */ }
   const url = new URL(location.href); url.search = constellationQuery(value).toString();

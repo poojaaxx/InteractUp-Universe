@@ -1,0 +1,45 @@
+.account-surface { min-height:calc(100svh - 104px);color-scheme:light;padding-block:24px 70px; }
+.account-breadcrumb { display:flex;gap:16px;align-items:center;border-bottom:1px solid #b7b9b3;padding-bottom:20px;font-size:14px; }
+.account-surface a { text-decoration:underline;text-underline-offset:4px; }
+.auth-composition { display:grid;grid-template-columns:1fr 1fr;gap:90px;padding-block:60px;align-items:start; }
+.auth-composition h1,.account-opening h1 { font-size:clamp(44px,5.5vw,82px);line-height:1.04;font-weight:600;letter-spacing:-.055em;margin-block:24px; }
+.auth-composition h1 em { color:#5b21b6;font-style:normal; }
+.auth-composition header>p:not(.section-kicker) { color:#525a65;font-size:20px;line-height:1.6;max-width:530px; }
+.account-thread { width:85%;height:160px;color:#5b21b6;margin-block:30px; }
+.auth-composition header .account-disclosure { font-size:15px!important;border-top:1px solid #b7b9b3;padding-top:20px; }
+.account-form { border-top:3px solid #5b21b6;padding-top:28px; }
+.account-surface label { display:block;font-size:16px;line-height:1.5;margin-block:18px; }
+.account-surface input:not([type=checkbox]),.account-surface select,.account-surface textarea { display:block;width:100%;border:1px solid #737b85;background:#f4f2eb;color:#0b0d10;border-radius:0;padding:13px 14px;min-height:48px;font:inherit;margin-top:8px; }
+.account-surface small { display:block;font-size:14px;line-height:1.5;color:#525a65;margin-top:9px; }
+.account-surface .account-check { display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;font-size:14px; }
+.account-check input { width:20px;height:20px;flex:none;accent-color:#5b21b6;margin-top:2px; }
+.account-surface button { min-height:44px;padding:12px 18px;border:1px solid #737b85;background:transparent;margin:8px 12px 8px 0;font:inherit; }
+.account-surface button:disabled { opacity:.55;cursor:not-allowed; }
+.account-surface .account-primary { background:#5b21b6;color:#f4f2eb;border-color:#5b21b6; }
+.account-form>.account-primary { width:100%;margin-right:0; }
+.account-form-status { font-size:16px;line-height:1.6;margin-block:16px;color:#5b21b6;overflow-wrap:anywhere; }
+.account-notice { padding:20px;background:#e8e1d6;border-left:3px solid #5b21b6;font-size:16px;line-height:1.6;margin-block:16px; }
+.account-form-links,.account-links { display:flex;flex-wrap:wrap;gap:10px 24px;margin-block:20px; }
+.account-form-links a,.account-links a { display:inline-flex;align-items:center;min-height:44px; }
+.account-opening { max-width:950px;padding-block:32px; }
+.account-opening>p:not(.section-kicker) { font-size:20px;line-height:1.5;color:#525a65; }
+.account-section { padding-block:32px;border-top:1px solid #b7b9b3;max-width:950px; }
+.account-section h2,.privacy-copy h2 { font-size:34px;line-height:1.15;letter-spacing:-.035em;font-weight:600;margin-block:12px 18px; }
+.account-section p,.privacy-copy p { font-size:17px;line-height:1.65;max-width:850px;margin-block:14px; }
+.account-section form { max-width:800px; }
+.account-request-list { list-style:none;padding:0;margin:0; }
+.account-request-list li { padding-block:24px;border-top:1px solid #b7b9b3; }
+.account-request-list h3 { font-size:23px; }
+.account-request-list a { display:block;min-height:44px; }
+.account-delete { background:#e9e1d4;padding-inline:26px;margin-top:24px; }
+.request-form fieldset { border:0;padding:0;margin:0;min-width:0; }
+.request-honeypot { position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden; }
+.request-form>a { display:block;min-height:44px;margin-top:18px; }
+.request-surface--company .account-thread { color:#b44332; }
+.request-surface--institution .account-thread { color:#4c6253; }
+.privacy-copy { max-width:1100px; }
+.privacy-copy section { border-top:1px solid #b7b9b3;padding-block:28px; }
+@media(max-width:1099px) { .auth-composition{gap:40px}.auth-composition h1{font-size:57px} }
+@media(max-width:767px) { .account-surface{padding-block:18px 40px}.auth-composition{display:block;padding-block:28px}.auth-composition h1{font-size:clamp(44px,11vw,60px)}.auth-composition header>p:not(.section-kicker){font-size:18px}.account-thread{display:none}.auth-composition header .account-disclosure{margin-block:22px}.account-form{margin-top:28px;padding-top:20px}.account-opening h1{font-size:45px}.account-section h2,.privacy-copy h2{font-size:29px}.account-section p,.privacy-copy p{font-size:16px}.account-section{padding-block:25px}.account-delete{padding-inline:20px}.account-surface button{font-size:15px;padding:12px}.account-notice{padding:16px;font-size:15px}.account-section .account-check{font-size:15px} }
+
+@media(max-width:767px){.account-surface{min-height:calc(100svh - 78px)}}

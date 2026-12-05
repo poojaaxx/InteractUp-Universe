@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const supabaseConfigSchema = z.object({
   url: z.url(),
-  publishableKey: z.string().trim().min(1),
+  publishableKey: z.string().trim().regex(/^sb_publishable_[A-Za-z0-9_-]+$/),
 });
 
 export function getSupabaseConfig() {

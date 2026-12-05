@@ -110,3 +110,8 @@ The official homepage and immersion descriptions were rechecked 5 December 2026.
 ## Phase 7 content and artwork
 
 Original code-native folio/connecting-path artwork and local milestone marks extend existing tokens/fonts. Three lightweight HTML composition studies informed the journal. No external photo/logo/model/media, participant story, testimonial, statistic or new initiative was added. Existing source-linked catalogue, unknown availability and archive caveats remain. Roadmaps, milestones and preparation prompts are explicitly local editorial guidance, not official programme requirements, skills or qualifications. Screenshot/recording examples contain only synthetic notes created by actual local review actions; they are ignored evidence, not user records or website media. [Phase 7 verification](PHASE_7_VERIFICATION.md).
+
+
+## Phase 8A account and request content
+
+Original lightweight SVG connecting-path motifs extend the approved light palette and typography. No external images, participant data, partnerships, schedules or new catalogue entries were added. Auth, import, reflection and request notices distinguish guest storage, configured account storage and prototype-only requests. The live configuration boundary and unavailable states are explicit; no successful service-delivery media is fabricated. Generated synthetic guest-review evidence remains ignored. See [Phase 8 verification](PHASE_8_VERIFICATION.md).
