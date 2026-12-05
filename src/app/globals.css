@@ -241,3 +241,21 @@ h1, h2, h3 { font-family: var(--font-manrope), Arial, sans-serif; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+/* Account access stays visible; personal identity is never displayed here. */
+.header-utilities { display:flex;align-items:center;gap:12px;margin-left:auto; }
+.desktop-nav { padding-left:20px;gap:26px; }
+.account-navigation { position:relative;flex:none; }
+.account-navigation-trigger { display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 12px;border:1px solid #565e68;background:transparent;color:var(--color-ivory);font-size:14px;position:relative; }
+.account-navigation-trigger:hover,.account-navigation-trigger[aria-expanded=true] { border-color:var(--color-lime);color:var(--color-lime); }
+.account-navigation-indicator { position:absolute;top:5px;left:24px;width:6px;height:6px;background:var(--color-lime);border-radius:50%; }
+.account-navigation-panel { position:absolute;right:0;top:calc(100% + 12px);width:min(300px,calc(100vw - 32px));padding:20px;background:#16191d;border:1px solid #565e68;box-shadow:0 16px 36px #0005;z-index:30;color:var(--color-ivory); }
+.account-navigation-eyebrow { font-size:11px;letter-spacing:.1em;color:#bdc5cf;margin:0 0 10px; }
+.account-navigation-panel nav { display:grid; }
+.account-navigation-panel a,.account-navigation-panel nav button { min-height:44px;padding:11px 0;display:flex;align-items:center;border:0;border-bottom:1px solid #41464d;background:transparent;color:inherit;text-align:left;font:inherit;font-size:16px; }
+.account-navigation-panel a:hover,.account-navigation-panel nav button:hover { color:var(--color-lime); }
+.account-navigation-note { font-size:14px;line-height:1.5;color:#bdc5cf;margin-block:12px; }
+@media(max-width:1099px) { .header-inner{gap:16px}.header-utilities{gap:0}.account-navigation-panel{right:-54px} }
+@media(max-width:374px) { .header-inner{gap:8px}.account-navigation-trigger{padding:10px 8px}.account-navigation-trigger>svg:last-of-type{display:none}.brand-type{font-size:20px}.brand{gap:7px} }
+.recovery-page{min-height:70svh;padding-block:100px;color:#0b0d10}.recovery-page h1{font-size:clamp(40px,6vw,80px);letter-spacing:-.04em;line-height:1.1;max-width:850px}.recovery-page p{font-size:18px;margin-block:24px;max-width:650px}.recovery-page>div{display:flex;gap:24px;flex-wrap:wrap}.recovery-page a,.recovery-page button{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid currentColor;background:transparent}
+@media(min-width:1100px) and (max-width:1279px){.header-inner{gap:18px}.desktop-nav{gap:18px;padding-left:0}.header-action{gap:8px;padding-inline:12px}}
+@media(max-width:767px){.account-navigation-trigger{min-width:44px;justify-content:center}.account-navigation-trigger>span:not(.account-navigation-indicator),.account-navigation-trigger>svg:last-of-type{display:none}}

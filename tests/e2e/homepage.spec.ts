@@ -127,7 +127,7 @@ test("Passport steps are illustrative and do not earn activity by clicking", asy
   await page.goto("/");
   const group = page.getByRole("group", { name: "Preview Passport steps" });
   await group.getByRole("button", { name: /Return with curiosity/ }).click();
-  await expect(page.locator(".passport-step-detail")).toContainText("Planned feature");
+  await expect(page.locator(".passport-step-detail")).toContainText("Continue your journey");
   await expect(page.locator(".passport-disclosure")).toContainText("No account, official credits, certificate");
   await expect(page.locator(".local-milestone")).toContainText("No completed timer");
 });

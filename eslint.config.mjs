@@ -13,6 +13,8 @@ export default defineConfig([
     "playwright-report/**",
     "test-results/**",
     "blob-report/**",
+    "tmp/**",
+    ".npm/**",
   ]),
   { rules: { "@typescript-eslint/no-explicit-any": "error" } },
 ]);

@@ -3,7 +3,7 @@ import { ConstellationExperience } from "@/features/constellation/constellation-
 import { parseQuery } from "@/features/constellation/model";
 import "./constellation.css";
 
-export const metadata: Metadata = { title: "Community Constellation — InteractUp Universe", description: "Follow shared interests through InteractUp's published initiatives. Explore the woven landscape or accessible directory, with source-linked details and useful next steps." };
+export const metadata:Metadata={alternates:{canonical:"/constellation"}, title: "Community Constellation — InteractUp Universe", description: "Follow shared interests through InteractUp's published initiatives. Explore the woven landscape or accessible directory, with source-linked details and useful next steps." };
 export default async function ConstellationPage({ searchParams }: { searchParams: Promise<Record<string,string | string[] | undefined>> }) {
   const raw = await searchParams;
   const params = new URLSearchParams();

@@ -13,7 +13,7 @@ function RequestFields({kind,selected,configured}:RequestFormProps){
     <p className="account-notice">Prototype only. This request is stored in this competition application, not sent to InteractUp. Current availability is unverified. It is not a confirmed registration, partnership or promise of a reply.</p>
     {!configured && <p role="status">The backend is not configured. No submission can be stored in this preview.</p>}
     {mode.mode !== "account" && <p><Link href={`/sign-in?next=${encodeURIComponent(`/participate?kind=${kind}${selected ? `&initiative=${selected}` : ""}`)}`}>Sign in to submit a prototype request</Link>. Public discovery stays available without an account.</p>}
-    <fieldset disabled={busy || success || attempted}><legend className="sr-only">{kind} request fields</legend>
+    <fieldset disabled={busy || success || attempted || !configured || mode.mode !== "account"}><legend className="sr-only">{kind} request fields</legend>
     {kind === "participation" && <label>Published initiative reference<select name="initiative" defaultValue={selected} required><option value="" disabled>Choose a reference</option>{initiatives.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
     <label>Contact name<input name="name" autoComplete="name" maxLength={80} required/></label><label>{kind === "institution" ? "Institutional email" : kind === "company" ? "Work email" : "Contact email"}<input name="email" type="email" autoComplete="email" maxLength={254} required/></label>
     {kind !== "participation" && <label>{kind === "institution" ? "Institution name" : "Organization name"}<input name="organization" autoComplete="organization" maxLength={120} required/></label>}

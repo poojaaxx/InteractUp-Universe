@@ -115,3 +115,9 @@ Original code-native folio/connecting-path artwork and local milestone marks ext
 ## Phase 8A account and request content
 
 Original lightweight SVG connecting-path motifs extend the approved light palette and typography. No external images, participant data, partnerships, schedules or new catalogue entries were added. Auth, import, reflection and request notices distinguish guest storage, configured account storage and prototype-only requests. The live configuration boundary and unavailable states are explicit; no successful service-delivery media is fabricated. Generated synthetic guest-review evidence remains ignored. See [Phase 8 verification](PHASE_8_VERIFICATION.md).
+
+## Phase 9 asset and content recheck
+
+Rechecked the official homepage and Immersion source on 5 December 2026. Existing speaking activity/matching/member interfaces, initiative names and institutional learning concept belong to InteractUp, not this redesign. The original shared catalogue remains five source-linked references with unverified current availability; published numbers, prices, online counts, benefits, certificates, relationships and active schedules are not adopted as verified facts. The official homepage partnership link still targets the published WhatsApp contact; no message was sent.
+
+The approved sculpture, SVG illustrations, Manrope/Source Sans 3 OFL fonts and connection mark are retained. Phase 9 adds a small original code-native SVG favicon and an original Next ImageResponse social card using the existing typography/path/color identity. No stock/AI people, member photos, partner marks, testimonial, model/texture pack or permission-dependent photography was acquired. Human-image/story permissions and organizer/brand approval remain outstanding. Review screenshots and the masked synthetic-data rehearsal are ignored local evidence, not website media or final submission artifacts.

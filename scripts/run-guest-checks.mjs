@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-const env = { ...process.env, NEXT_PUBLIC_SUPABASE_URL: '', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: '', SITE_URL: 'http://127.0.0.1:3000' };
+const env = { ...process.env, NEXT_PUBLIC_SUPABASE_URL: '', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: '', SITE_URL: 'http://127.0.0.1:3100' };
 const probe = spawnSync(process.execPath, ['-e', "console.log(JSON.stringify({urlSuppressed:process.env.NEXT_PUBLIC_SUPABASE_URL==='',keySuppressed:process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY===''}))"], { env, encoding: 'utf8' });
 process.stdout.write(probe.stdout);
 if (probe.status !== 0)

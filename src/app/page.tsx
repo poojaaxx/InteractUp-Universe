@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 import { Hero } from "@/features/home/hero";
 import { HomepageSections, SiteFooter } from "@/features/home/homepage-sections";
 

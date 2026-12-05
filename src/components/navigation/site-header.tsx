@@ -1,13 +1,13 @@
 "use client";
 
 import { AccountNavLink } from "@/features/account/mode-status";
+import { AccountNavigation } from "@/features/account/account-navigation";
 import { useEffect, useRef, useState } from "react";
 import { audienceRoutes } from "@/features/discovery/audience-routes";
 import type { AudienceId } from "@/features/discovery/content";
 import { ContextLink } from "./context-link";
 import { ArrowUpRight, ChevronDown, Menu } from "lucide-react";
 import { Modal } from "@/components/ui/modal";
-import { Button } from "@/components/ui/button";
 import { useDestination, type Destination } from "./experience-provider";
 
 const audiences: { label: string; destination: Destination }[] = [
@@ -74,7 +74,7 @@ export function SiteHeader() {
         </details>
         <ContextLink href="/" hash="about" onClick={event => { event.preventDefault(); navigate("about"); }}>About</ContextLink>
       </nav>
-      <Button className="header-action" variant="outline" onClick={() => navigate("navigator")}>Find my path <ArrowUpRight size={17} aria-hidden="true" /></Button>
+      <div className="header-utilities"><ContextLink className="button button--outline header-action" href="/navigator">Find my path <ArrowUpRight size={17} aria-hidden="true" /></ContextLink><AccountNavigation /></div>
       <button ref={menuButton} className="mobile-menu-trigger icon-button" aria-label="Open navigation" aria-haspopup="dialog" aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen(true)}><Menu size={24} aria-hidden="true" /></button>
     </div>
     <Modal open={mobileOpen} onClose={() => setMobileOpen(false)} labelledBy="mobile-menu-title" className="mobile-navigation">

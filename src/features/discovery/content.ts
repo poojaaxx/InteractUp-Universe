@@ -71,5 +71,5 @@ export const practicePrompts = [
 export const passportExamples = [
   { title: "Find a direction", description: "Keep a goal in view as you explore.", label: "Illustrative step" },
   { title: "Try something small", description: "Finish the optional timer to add a local demo milestone.", label: "Local demonstration" },
-  { title: "Return with curiosity", description: "A future Passport could bring your saved experiences together.", label: "Planned feature" },
+  { title: "Return with curiosity", description: "Return to your Passport to review saved paths, practice and reflections.", label: "Continue your journey" },
 ] as const;
