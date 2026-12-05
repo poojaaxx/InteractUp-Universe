@@ -1,5 +1,7 @@
 # InteractUp Universe — product blueprint
 
+Current implementation: Phase 6 audience guides and existing homepage/Constellation. See [PHASE_6_VERIFICATION.md](PHASE_6_VERIFICATION.md); stop for review before Phase 7. Earlier status/phase estimates below are historical.
+
 Status: Phase 4B complete homepage is implemented after Pooja's approval of the creative package and refined Confluence hero. Working homepage anchors replace availability dialogs; discovery, practice and labeled local Passport activity run without a backend. Dedicated routes, authentication, real registration/enquiry delivery and deployment remain future scope. [Current verification](PHASE_4B_VERIFICATION.md); [original-site evidence](WEBSITE_AUDIT.md).
 
 Approved Phase 3 design: [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) and its linked system/homepage/storyboard/assets/wireframes preserve this sitemap and data-integrity contract. It merges overlapping homepage modules into eight purposeful sections, defines six optional audience choices and separates goal-level hero art from a future full discovery map. Phase 4B completes the homepage subset; the wider product plan does not authorize live data collection or imply dedicated routes and authenticated workflows exist.
@@ -103,3 +105,9 @@ The approved hero now leads into a complete homepage: optional six-audience disc
 ## Phase 5 canonical discovery route
 
 Pooja approved `/constellation` for the dedicated Community Constellation. It supersedes the proposed `/explore` pathname for the implemented map/directory feature; no duplicate route is introduced. Public discovery now combines one shared source-linked catalogue, explicit search/filter/selection URLs, sculptural SVG/HTML and directory parity, detail/related references and contextual homepage practice/organization actions. Existing approved homepage journeys are retained. Dedicated audience pages, authentication, live participation and deployment remain outside Phase 5. See [verification](PHASE_5_VERIFICATION.md) and [catalogue provenance](INITIATIVE_CATALOGUE.md).
+
+## Phase 6 dedicated audience journeys
+
+Approved 5 December 2026. Canonical routes are `/for/students`, `/for/professionals`, `/for/institutions`, `/for/companies`, `/for/communities` (shared participant ID) and `/for/founders` (retains the original sitemap convention). No duplicate entrepreneurs/participants aliases. One dynamic App Router page loads only the selected typed content record; the shared client foundation reuses Constellation matching. Six original editorial compositions support different practical decisions. No backend, full Navigator/Passport, delivery or deployment is included. [Current verification](PHASE_6_VERIFICATION.md).
+
+Route audience is an editorial viewing context, not a saved identity. Opening a guide preserves explicit shared choices. Applying page audience or following a labeled audience discovery link explicitly changes discovery context. General return links retain saved choices. Shared goals/filters/entity, URL precedence, local activity and Back/Forward remain intact.

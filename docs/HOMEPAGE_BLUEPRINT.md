@@ -192,3 +192,7 @@ Mobile audience choices use two columns, network tiles are compact and opportuni
 ## Phase 5 homepage integration
 
 The approved homepage is preserved. Explore in global navigation, Your thread's Discover link and a separate Open in Constellation ecosystem action lead to `/constellation` with the current context. The existing local Explore these paths handoff remains available and regression-covered; the two ecosystem actions have separate readable lines. Context links back from Constellation reuse the existing practice and organization anchors, with route-level hash focus after content renders. No duplicate challenge/Passport implementation or homepage redesign. [Phase 5 verification](PHASE_5_VERIFICATION.md).
+
+## Phase 6 integration only
+
+Approved homepage/hero composition and existing quick audience actions remain. The selected audience panel adds a separate full-guide link; institutional/company articles add corresponding guide entrances. Desktop/mobile menus distinguish existing quick homepage paths from full guides. Global guide links carry shared context and do not prefetch route payloads. Constellation design/controls remain unchanged; the single shared Mind Nutrients record gains an editorial community-participant relevance tag. [Phase 6 evidence](PHASE_6_VERIFICATION.md).

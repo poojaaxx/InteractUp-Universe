@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { audienceRoutes } from "@/features/discovery/audience-routes";
+import type { AudienceId } from "@/features/discovery/content";
 import { ContextLink } from "./context-link";
 import { ArrowUpRight, ChevronDown, Menu } from "lucide-react";
 import { Modal } from "@/components/ui/modal";
@@ -67,7 +69,7 @@ export function SiteHeader() {
         <ContextLink href="/" hash="opportunities" onClick={event => { event.preventDefault(); navigate("events"); }}>Events & initiatives</ContextLink>
         <details className="audience-disclosure" ref={disclosure}>
           <summary>For you <ChevronDown size={13} aria-hidden="true" /></summary>
-          <div className="audience-popover"><p className="eyebrow">YOUR OWN WAY FORWARD</p>{audiences.map(({ label, destination }) => <button key={label} onClick={() => navigate(destination)}>{label}<ArrowUpRight size={15} aria-hidden="true" /></button>)}<span className="popover-note">Choose a starting point. Explore freely.</span></div>
+          <div className="audience-popover"><p className="eyebrow">QUICK HOMEPAGE PATH / FULL GUIDE</p>{audiences.map(({ label, destination }) => <div key={label} className="desktop-audience-route"><button onClick={() => navigate(destination)}>{label}</button><ContextLink href={audienceRoutes[destination as AudienceId]} onClick={() => { if(disclosure.current) disclosure.current.open=false; }} label={`Open ${label.toLowerCase()} guide`}>Guide<ArrowUpRight size={15} aria-hidden="true" /></ContextLink></div>)}<span className="popover-note">Choose a starting point. Explore freely.</span></div>
         </details>
         <ContextLink href="/" hash="about" onClick={event => { event.preventDefault(); navigate("about"); }}>About</ContextLink>
       </nav>
@@ -78,8 +80,8 @@ export function SiteHeader() {
       <div id="mobile-navigation">
         <p className="eyebrow" id="mobile-menu-title">YOUR UNIVERSE, AT A GLANCE</p>
         <nav aria-label="Mobile navigation"><ContextLink href="/" onClick={() => setMobileOpen(false)}>Home <span>01</span></ContextLink><button onClick={() => navigate("constellation")}>Explore <ArrowUpRight aria-hidden="true" /></button><button onClick={() => navigate("ecosystem")}>Ecosystem <ArrowUpRight aria-hidden="true" /></button><button onClick={() => navigate("about")}>About <ArrowUpRight aria-hidden="true" /></button></nav>
-        <p className="eyebrow mobile-audience-title">FIND YOUR PLACE</p>
-        <div className="mobile-audiences">{audiences.map(({ label, destination }) => <button key={label} onClick={() => navigate(destination)}>{label}<ArrowUpRight size={16} aria-hidden="true" /></button>)}</div>
+        <p className="eyebrow mobile-audience-title">QUICK HOMEPAGE PATH / FULL GUIDE</p>
+        <div className="mobile-audiences">{audiences.map(({ label, destination }) => <div key={label} className="mobile-audience-route"><button onClick={() => navigate(destination)}>{label}</button><ContextLink href={audienceRoutes[destination as AudienceId]} onClick={() => setMobileOpen(false)} label={`Open ${label.toLowerCase()} guide`}>Guide <ArrowUpRight size={16} aria-hidden="true" /></ContextLink></div>)}</div>
         <p className="popover-note">Explore here. Confirm participation on the official site.</p>
       </div>
     </Modal>

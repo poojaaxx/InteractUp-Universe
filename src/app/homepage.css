@@ -486,3 +486,12 @@
 .ecosystem-detail .constellation-entrance { display: flex; width: fit-content; max-width: 100%; font-size: 15px; margin-top: 12px; }
 .opportunity-row:first-child { align-items: start; }
 @media (min-width: 768px) { .opportunity-row:first-child { align-items: center; } }
+/* Dedicated audience guides keep the original quick homepage paths available. */
+.audience-popover > a { display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px;min-height:44px; }
+.audience-popover > a[aria-current=page] { color:var(--color-lime);text-decoration:underline; }
+.mobile-audience-route { display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px; }
+.mobile-audience-route > a { display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:underline;font-size:13px; }
+.audience-guide-entrance { display:flex;width:fit-content;margin-top:14px;font-size:15px; }
+.desktop-audience-route { display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center; }
+.desktop-audience-route > a { display:flex;align-items:center;gap:5px;font-size:13px;text-decoration:underline;min-height:44px; }
+.desktop-audience-route > a[aria-current=page],.mobile-audience-route > a[aria-current=page] { color:var(--color-lime); }

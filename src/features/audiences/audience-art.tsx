@@ -1,0 +1,12 @@
+import type { AudienceId } from "@/features/discovery/content";
+
+export function AudienceArt({ audience, step }: { audience: AudienceId; step: number }) {
+  return <svg viewBox="0 0 520 340" fill="none" className="audience-editorial-art" aria-hidden="true">
+    {audience === "students" ? <><path d="M30 290C140 310 30 65 185 125S330 310 490 55" stroke="currentColor" strokeWidth="35"/><path d="M30 310C230 320 80 50 290 70S390 265 510 125" stroke="#7957ff" strokeWidth="3"/><path d="M150 38H355V145H228L192 181V145H150Z" fill="#f4f2eb"/><path d="M180 72H320M180 97H285" stroke="#0b0d10" strokeWidth="4"/></> :
+    audience === "professionals" ? <><path d="M20 290H500M20 200H500M20 110H500" stroke="currentColor" strokeWidth="2"/>{[80,210,340].map((x,i)=><g key={x} transform={`translate(${x} ${220-i*60})`}><path d="M0 60V-45H100V60Z" fill={i===step?"#c4f82a":"#d9cfe8"}/><path d="M20 25L50-5L80 25M50-5V40" stroke="#0b0d10" strokeWidth="4"/></g>)}</> :
+    audience === "institutions" ? <><path d="M50 240L250 320L475 200L275 120Z" fill="#d9cfe8"/><path d="M50 205L250 285L475 165L275 85Z" fill="#b8accc"/><path d="M50 170L250 250L475 130L275 50Z" fill="#5b21b6"/><path d="M50 170V205L250 285V250M475 130V165L250 285" stroke="#0b0d10" strokeWidth="2"/><path d="M140 135L265 181L390 112M205 111L325 155" stroke="#f4f2eb" strokeWidth="4"/><circle cx={140+step*65} cy={80+step*22} r="20" fill="#c4f82a"/></> :
+    audience === "companies" ? <><path d="M45 130L265 35L475 130L255 225Z" fill="#ff7857"/><path d="M100 154V285M420 154V285M255 225V325" stroke="#f4f2eb" strokeWidth="6"/><path d="M145 125L265 75L375 125L255 175Z" stroke="#0b0d10" strokeWidth="2"/><path d="M10 65C160-5 130 290 300 220S420 25 515 80" stroke="#c4f82a" strokeWidth="16"/></> :
+    audience === "participants" ? <><path d="M25 90H255V210H125L70 265V210H25Z" fill="#5b21b6"/><path d="M255 50H490V175H445V220L390 175H255Z" fill="#ff7857"/><path d="M60 130H215M60 160H160M290 95H450M290 125H405" stroke="#f4f2eb" strokeWidth="4"/><path d="M110 310C205 210 320 360 440 250" stroke="#5b21b6" strokeWidth="16"/></> :
+    <><path d="M85 35L430 55L410 310L65 285Z" fill="#e5dfd1"/><path d="M115 100L365 115M110 150L305 165M105 200L340 215M100 250L250 262" stroke="#817887" strokeWidth="2"/><path d="M265 300C120 230 365 50 450 75S460 235 340 185" stroke="#5b21b6" strokeWidth="22"/><path d="M335 28V68M460 35L435 65M490 110H455" stroke="#0b0d10" strokeWidth="5"/></>}
+  </svg>;
+}

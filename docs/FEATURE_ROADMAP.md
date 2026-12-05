@@ -1,5 +1,7 @@
 # Feature roadmap, validation and submission
 
+Current implementation: Phase 6 audience guides and existing homepage/Constellation. See [PHASE_6_VERIFICATION.md](PHASE_6_VERIFICATION.md); stop for review before Phase 7. Earlier status/phase estimates below are historical.
+
 Status: Phases 1–4A.1 are complete and approved; Phase 4B implements the complete homepage and functional local interactions. Await Pooja's visual and functional review before dedicated product routes, backend, authentication or deployment. See [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md).
 
 The original estimates below describe a broader roadmap, not automatic authorization or the user's current phase numbering. Phase 2 delivered the foundation without detail routes, test auth or durable saves; see [PHASE_2_VERIFICATION.md](PHASE_2_VERIFICATION.md). Phase 3 defined the now-approved visual/experience package; Phase 4A implements its hero/navigation subset. Approval for later work remains explicit, not implied by the broader roadmap.
@@ -146,3 +148,7 @@ The complete homepage and its functional local discovery/practice/Passport-previ
 The user-approved Phase 5 is the dedicated Community Constellation and source-linked discovery experience at `/constellation`. It delivers immersive SVG/HTML and directory parity, search/filter/deep-link state, selected/related initiative detail, organization alternatives and continued practice/local-progress journeys. It does not implement the older table's backend/authentication/registration/audience-page proposals. Those phase estimates remain historical planning, not completion claims.
 
 Review the rendered experience and [PHASE_5_VERIFICATION.md](PHASE_5_VERIFICATION.md) before authorizing Phase 6. No production deployment, full authenticated Passport, real enquiry/registration delivery, social messaging or AI Navigator is included. Verify meaningful catalogue additions and owner-approved content rather than expanding graph size for appearance. Physical-device/cross-browser/screen-reader audits and current availability/rights remain future gates.
+
+## Phase 6 gate - 5 December 2026
+
+User-approved scope: six dedicated audience experiences, distinctive lightweight interactions and integration with existing discovery/practice/local progress. This phase does not implement the historical roadmap's release/backend proposals. Preserve homepage and Constellation compositions, all original regression assertions and the shared catalogue. Review [PHASE_6_VERIFICATION.md](PHASE_6_VERIFICATION.md) before approval of Phase 7. Authentication, live Supabase, actual registration/enquiry delivery, payments, messaging, full Navigator/Passport, AI and deployment remain out of scope.

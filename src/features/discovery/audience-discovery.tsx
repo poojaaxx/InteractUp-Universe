@@ -1,4 +1,6 @@
 "use client";
+import { ContextLink } from "@/components/navigation/context-link";
+import { audienceRoutes } from "./audience-routes";
 import { useSyncExternalStore } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { useAudience } from "@/hooks/use-audience";
@@ -23,7 +25,7 @@ export function AudienceDiscovery() {
         </div>
         <div className="audience-panel" data-audience={audience}>
           <svg className="audience-lines" viewBox="0 0 600 500" fill="none" aria-hidden="true"><path d="M-40 460C180 380 60 0 300 100S370 530 660 200" stroke="currentColor" strokeWidth="50"/><path d="M-30 500C250 460 160 170 450 240S610 390 680 20" stroke="currentColor" strokeWidth="2"/></svg>
-          <TransitionPanel identity={audience}><p className="section-kicker">{current ? current.label : "NO SINGLE WAY TO GROW"}</p><h3>{current?.line || "There’s room for your kind of curious."}</h3><p>{current?.description || "Speaking, learning, exchanging ideas. Explore different ways to take part without choosing a profile first."}</p><p className="audience-goal">Your current direction <strong>{goals.find(item => item.id === goal)?.title}</strong></p><button className="editorial-link" onClick={() => navigate(audience === "companies" ? "companies" : audience === "institutions" ? "institutions" : "explore")}>{current?.action || "See the possibilities"}<ArrowUpRight size={21} aria-hidden="true"/></button></TransitionPanel>
+          <TransitionPanel identity={audience}><p className="section-kicker">{current ? current.label : "NO SINGLE WAY TO GROW"}</p><h3>{current?.line || "There’s room for your kind of curious."}</h3><p>{current?.description || "Speaking, learning, exchanging ideas. Explore different ways to take part without choosing a profile first."}</p><p className="audience-goal">Your current direction <strong>{goals.find(item => item.id === goal)?.title}</strong></p><button className="editorial-link" onClick={() => navigate(audience === "companies" ? "companies" : audience === "institutions" ? "institutions" : "explore")}>{current?.action || "See the possibilities"}<ArrowUpRight size={21} aria-hidden="true"/></button>{current && <ContextLink className="editorial-link audience-guide-entrance" href={audienceRoutes[current.id]}>Open the full {current.label.toLowerCase()} guide<ArrowUpRight size={18} aria-hidden="true"/></ContextLink>}</TransitionPanel>
         </div>
       </div>
       <div className="preference-note"><p>{available ? "Your preferences stay in this browser. No account needed." : "Storage is unavailable. Your choices still work for this visit."} Recommendations are editorial suggestions, not eligibility rules.</p><button onClick={clearPreferences}>Clear preferences</button></div>

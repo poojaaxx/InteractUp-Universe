@@ -1,6 +1,8 @@
 # InteractUp Universe
 
-A competition redesign project for InteractUp. Phase 5 adds the Community Constellation: a woven SVG/HTML landscape and accessible directory at `/constellation`, with shared source-linked initiatives, search/filters, contextual details and continued homepage journeys. The approved Living Weave homepage, optional practice and local Passport demo remain. This is an independent redesign preview, not the official platform or a registration service. Phase 5 stops for visual and functional review; backend work and deployment remain deferred.
+A competition redesign project for InteractUp. Phase 5 adds the Community Constellation: a woven SVG/HTML landscape and accessible directory at `/constellation`, with shared source-linked initiatives, search/filters, contextual details and continued homepage journeys. The approved Living Weave homepage, optional practice and local Passport demo remain. This is an independent redesign preview, not the official platform or a registration service. Phases 1-5 are approved; backend work and deployment remain deferred.
+
+Phase 6 adds six connected participation guides: [students](http://127.0.0.1:3000/for/students), [professionals](http://127.0.0.1:3000/for/professionals), [institutions](http://127.0.0.1:3000/for/institutions), [companies](http://127.0.0.1:3000/for/companies), [communities](http://127.0.0.1:3000/for/communities) and [founders](http://127.0.0.1:3000/for/founders). Shared preferences, source-linked discovery and existing local practice/progress remain connected. No live submissions or deployment. [Phase 6 verification](docs/PHASE_6_VERIFICATION.md); stop for review before Phase 7.
 
 ## Prerequisites and installation
 
