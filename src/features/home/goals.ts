@@ -27,6 +27,6 @@ export const goals = [
 
 export type GoalId = (typeof goals)[number]["id"];
 
-export function isGoal(value: string | null): value is GoalId {
+export function isGoal(value: unknown): value is GoalId {
   return goals.some((goal) => goal.id === value);
 }

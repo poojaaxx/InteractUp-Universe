@@ -1,3 +1,4 @@
+import { recordPreferenceChoices } from "@/features/growth/store";
 import { isGoal, type GoalId } from "@/features/home/goals";
 import { isAudience, isInitiative, type InitiativeId, type AudiencePreference } from "./content";
 
@@ -38,6 +39,7 @@ export function persistPreferences(input: Preferences) {
 }
 
 export function updatePreferences(patch: Partial<Preferences>) {
+  recordPreferenceChoices(patch);
   const value = { ...readPreferences(), ...patch };
   persistPreferences(value);
   const url = new URL(window.location.href);

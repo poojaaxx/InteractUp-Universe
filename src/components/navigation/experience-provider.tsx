@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import { initializeGrowth } from "@/features/growth/store";
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { persistPreferences, readPreferences, updatePreferences } from "@/features/discovery/preferences";
 import type { AudienceId } from "@/features/discovery/content";
@@ -42,7 +43,7 @@ export function useDestination() {
 export function ExperienceProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  useEffect(() => { persistPreferences(readPreferences()); window.dispatchEvent(new Event("interactup:preferences")); }, []);
+  useEffect(() => { initializeGrowth(); persistPreferences(readPreferences()); window.dispatchEvent(new Event("interactup:preferences")); }, []);
   useEffect(() => {
     let id: string;
     try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }

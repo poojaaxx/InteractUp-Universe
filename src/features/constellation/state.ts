@@ -1,4 +1,5 @@
 "use client";
+import { recordPreferenceChoices } from "@/features/growth/store";
 import { useSyncExternalStore } from "react";
 import { persistPreferences, readPreferences, subscribePreferences } from "@/features/discovery/preferences";
 import { fields, parseQuery, constellationQuery, type ConstellationState } from "./model";
@@ -15,6 +16,7 @@ export function readConstellationState(): ConstellationState {
   return { ...safe, ...readPreferences() };
 }
 export function updateConstellation(patch: Partial<ConstellationState>, replace = false) {
+  recordPreferenceChoices(patch);
   const value = { ...readConstellationState(), ...patch };
   persistPreferences(value);
   visitExtras = { q: value.q, type: value.type, view: value.view };

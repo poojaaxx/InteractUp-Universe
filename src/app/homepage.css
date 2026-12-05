@@ -495,3 +495,17 @@
 .desktop-audience-route { display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center; }
 .desktop-audience-route > a { display:flex;align-items:center;gap:5px;font-size:13px;text-decoration:underline;min-height:44px; }
 .desktop-audience-route > a[aria-current=page],.mobile-audience-route > a[aria-current=page] { color:var(--color-lime); }
+/* Local development actions integrate without replacing approved discovery. */
+.growth-save-control { display:inline-block; }
+.growth-save-button,.growth-review-button { display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:9px 0;font-size:14px;background:transparent;text-decoration:underline;text-underline-offset:4px; }
+.growth-save-button[aria-pressed=true],.growth-review-button[aria-pressed=true] { font-weight:600; }
+.initiative-growth-actions { border-block:1px solid #b5b2a8;padding-block:14px;margin-block:20px; }
+.initiative-growth-actions .growth-review-button { display:flex; }
+.initiative-growth-actions>p { font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px; }
+.initiative-growth-actions>a { display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:underline;font-size:14px;margin-top:8px; }
+.product-navigation { margin-top:16px;border-top:1px solid var(--rule);padding-top:8px; }
+.product-navigation>a { display:flex;align-items:center;min-height:44px;text-decoration:underline;font-size:15px; }
+.audience-product-links { display:flex;flex-wrap:wrap;gap:10px 28px;margin-block:24px; }
+.audience-product-links>a { display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:underline; }
+.growth-inline-warning { display:block;max-width:500px;font-size:13px;line-height:1.5;color:var(--muted); }
+.demo-clear-note { font-size:13px;line-height:1.5;color:var(--muted);margin-top:14px; }

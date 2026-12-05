@@ -232,3 +232,4 @@
 .constellation-node--spark { border-radius: 0 24px 0 0; }
 .constellation-node--window { border-radius: 0 0 8px 8px; }
 @media (max-width: 599px) { .constellation-intro h1 { font-size: clamp(48px,13vw,68px); } .constellation-intro { padding-block: 24px; } .constellation-direction { gap: 12px; } }
+.constellation-interaction-layer { border:0;padding:0;margin:0;min-width:0; }

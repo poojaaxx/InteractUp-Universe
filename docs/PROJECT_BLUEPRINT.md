@@ -1,6 +1,6 @@
 # InteractUp Universe — product blueprint
 
-Current implementation: Phase 6 audience guides and existing homepage/Constellation. See [PHASE_6_VERIFICATION.md](PHASE_6_VERIFICATION.md); stop for review before Phase 7. Earlier status/phase estimates below are historical.
+Current implementation: Phase 7 browser-local Passport/Navigator, audience guides and existing homepage/Constellation. See [PHASE_7_VERIFICATION.md](PHASE_7_VERIFICATION.md); stop for review before Phase 8. Earlier status/phase estimates below are historical.
 
 Status: Phase 4B complete homepage is implemented after Pooja's approval of the creative package and refined Confluence hero. Working homepage anchors replace availability dialogs; discovery, practice and labeled local Passport activity run without a backend. Dedicated routes, authentication, real registration/enquiry delivery and deployment remain future scope. [Current verification](PHASE_4B_VERIFICATION.md); [original-site evidence](WEBSITE_AUDIT.md).
 
@@ -111,3 +111,9 @@ Pooja approved `/constellation` for the dedicated Community Constellation. It su
 Approved 5 December 2026. Canonical routes are `/for/students`, `/for/professionals`, `/for/institutions`, `/for/companies`, `/for/communities` (shared participant ID) and `/for/founders` (retains the original sitemap convention). No duplicate entrepreneurs/participants aliases. One dynamic App Router page loads only the selected typed content record; the shared client foundation reuses Constellation matching. Six original editorial compositions support different practical decisions. No backend, full Navigator/Passport, delivery or deployment is included. [Current verification](PHASE_6_VERIFICATION.md).
 
 Route audience is an editorial viewing context, not a saved identity. Opening a guide preserves explicit shared choices. Applying page audience or following a labeled audience discovery link explicitly changes discovery context. General return links retain saved choices. Shared goals/filters/entity, URL precedence, local activity and Back/Forward remain intact.
+
+## Phase 7 local development product
+
+Pooja approved `/passport` and `/navigator` on 5 December 2026. Passport is now a complete browser-local journal for explicit actions, saved catalogue references, informed-save reflections and one editable development plan. Navigator is a deterministic planner over the existing catalogue/matching logic, not an AI chat interface. No account or service delivery is implied. Existing approved compositions remain; only navigation, save/review controls, timer integration and product entrances are added. [Verification](PHASE_7_VERIFICATION.md).
+
+Public preference URLs remain separate from private local records. Saved plans snapshot their context; changing browsing choices preserves them and history. Replacement is explicit. Individuals receive discovery/practice/reflection/continue steps; institutions and companies receive information/preparation/decision paths with self-report labels, never student-practice requirements. Phase 8 remains unauthorized.

@@ -148,3 +148,9 @@ The dedicated Constellation extends the palette/fonts with a compact field-guide
 ## Phase 6 audience compositions
 
 Shared tokens/fonts and navigation remain. Students use an expression ribbon and horizontal roadmap; professionals use perspective steps, objective rows and an ink planner; institutions use layered programme sheets and a ruled cycle; companies use an ink/coral opening, shared-table drawing and preparation brief; communities use offset conversational forms and interest rows; founders use an open notebook and page-local reflection. Mobile prioritizes action and compact stage choices, omits large decorative art and progressively discloses secondary references. Long company choices use full-width rows. These are lightweight vector/HTML interactions, with existing finite Motion panel transitions and no new WebGL/scroll engine. [Rendered verification](PHASE_6_VERIFICATION.md).
+
+## Phase 7 local journal and planner
+
+Lightweight studies compared an open folio, horizontal ledger and continuous thread. The open folio supplies the Passport's asymmetric journal/cover composition; the continuous thread informs its actual activity timeline. A horizontal parallel-module layout was rejected as generic. Navigator uses an ink/lime decision opening and a connected semantic roadmap, not chat bubbles or an analytics dashboard. Stable milestone markers disclose actual requirements/dates without XP, fictional charts or official credentials.
+
+Mobile omits the decorative cover, keeps direct section links, compacts roadmap stops and discloses optional journal sections. Saved plan steps remain readable with explicit local/self-reported wording. Motion mini owns finite generated-plan/reset transitions; no WebGL, chart dependency, continuous rendering or new scroll system. [Rendered evidence](PHASE_7_VERIFICATION.md).

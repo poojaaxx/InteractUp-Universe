@@ -1,6 +1,6 @@
 # Feature roadmap, validation and submission
 
-Current implementation: Phase 6 audience guides and existing homepage/Constellation. See [PHASE_6_VERIFICATION.md](PHASE_6_VERIFICATION.md); stop for review before Phase 7. Earlier status/phase estimates below are historical.
+Current implementation: Phase 7 browser-local Passport/Navigator, audience guides and existing homepage/Constellation. See [PHASE_7_VERIFICATION.md](PHASE_7_VERIFICATION.md); stop for review before Phase 8. Earlier status/phase estimates below are historical.
 
 Status: Phases 1–4A.1 are complete and approved; Phase 4B implements the complete homepage and functional local interactions. Await Pooja's visual and functional review before dedicated product routes, backend, authentication or deployment. See [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md).
 
@@ -152,3 +152,7 @@ Review the rendered experience and [PHASE_5_VERIFICATION.md](PHASE_5_VERIFICATIO
 ## Phase 6 gate - 5 December 2026
 
 User-approved scope: six dedicated audience experiences, distinctive lightweight interactions and integration with existing discovery/practice/local progress. This phase does not implement the historical roadmap's release/backend proposals. Preserve homepage and Constellation compositions, all original regression assertions and the shared catalogue. Review [PHASE_6_VERIFICATION.md](PHASE_6_VERIFICATION.md) before approval of Phase 7. Authentication, live Supabase, actual registration/enquiry delivery, payments, messaging, full Navigator/Passport, AI and deployment remain out of scope.
+
+## Phase 7 local-product gate
+
+The authorized phase delivers complete browser-local Passport/Navigator routes and connected development journeys, preserving Phases 1-6. Validate [PHASE_7_VERIFICATION.md](PHASE_7_VERIFICATION.md) before approving Phase 8. Authentication, live Supabase, real registration/enquiry delivery, payment, external AI, speech recording/evaluation, official certificates, social networking and deployment remain deferred. Phase 8 must first define ownership/RLS, consented local import, conflict resolution, idempotency, privacy/retention/deletion and service verification; a local completion marker is never independently verified skill or participation.

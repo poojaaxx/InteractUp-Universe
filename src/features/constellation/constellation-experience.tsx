@@ -1,4 +1,5 @@
 "use client";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { useEffect } from "react";
 import { ArrowUpRight, Search, X, List, Waypoints } from "lucide-react";
 import { audiences, initiatives, programmeTypes, type AudiencePreference, type InitiativeId } from "@/features/discovery/content";
@@ -15,6 +16,7 @@ import type { ConstellationState } from "./model";
 
 export function ConstellationExperience({ initial }: { initial: ConstellationState }) {
   const state = useConstellation(initial);
+  const hydrated = useHydrated();
   const wide = useMediaQuery("(min-width: 900px)");
   const immersive = state.view === "immersive" || state.view === "auto" && wide;
   const matching = matchingInitiatives(state);
@@ -46,7 +48,7 @@ export function ConstellationExperience({ initial }: { initial: ConstellationSta
     <div className="container">
       <div className="constellation-breadcrumb"><ContextLink href="/">Home</ContextLink><span aria-hidden="true">/</span><span>Community Constellation</span><span className="catalogue-edition">FIELD GUIDE / 001</span></div>
       <header className="constellation-intro"><div><p className="section-kicker">INDIVIDUAL AMBITIONS. CONNECTED POSSIBILITIES.</p><h1>Find where<br/><em>you connect.</em></h1></div><div className="constellation-intro-copy"><p>Speaking. Sharing. Starting something.<br/>Follow an interest into a real possibility.</p><p className="catalogue-scope">{initiatives.length} source-linked references, thoughtfully connected. Current participation is unverified.</p></div></header>
-      <div className="constellation-direction"><div><span className="section-kicker">YOUR STARTING DIRECTION</span><p>Highlighted for {direction.short.toLowerCase()}. Filters decide which paths appear.</p></div><div role="group" aria-label="Recommendation direction">{goals.map(item => <button key={item.id} aria-pressed={state.goal === item.id} onClick={() => updateConstellation({ goal: item.id })}>{item.short}<span aria-hidden="true">{state.goal === item.id ? "↗" : "·"}</span></button>)}</div></div>
+      <fieldset disabled={!hydrated} className="constellation-interaction-layer"><legend className="sr-only">Community Constellation discovery</legend><div className="constellation-direction"><div><span className="section-kicker">YOUR STARTING DIRECTION</span><p>Highlighted for {direction.short.toLowerCase()}. Filters decide which paths appear.</p></div><div role="group" aria-label="Recommendation direction">{goals.map(item => <button key={item.id} aria-pressed={state.goal === item.id} onClick={() => updateConstellation({ goal: item.id })}>{item.short}<span aria-hidden="true">{state.goal === item.id ? "↗" : "·"}</span></button>)}</div></div>
       <section className="constellation-search-section" aria-label="Find initiatives">
         <label className="constellation-search"><span>Search initiatives</span><div><Search size={21} aria-hidden="true"/><input type="search" name="q" placeholder="A name, a skill, a possibility…" value={state.q} maxLength={80} onChange={event => updateConstellation({ q: event.target.value },true)}/></div></label>
         <label>Goal filter<select aria-label="Constellation goal filter" value={state.filter} onChange={event => updateConstellation({ filter: event.target.value as GoalId | "all" })}><option value="all">Any direction</option>{goals.map(item => <option key={item.id} value={item.id}>{item.short}</option>)}</select></label>
@@ -66,7 +68,7 @@ export function ConstellationExperience({ initial }: { initial: ConstellationSta
         </div>
         <InitiativeDetail item={selected} state={state} outside={outside} onSelect={choose}/>
       </div>
-      <footer className="constellation-footer"><p>Editorial connections, real sources.<br/><span>Programme types, audience tags and recommendations are our curation, not official eligibility. This is an independent redesign concept.</span><span>Search, filters and view choices may stay in this browser. Clear all filters resets search and filtering; your view choice is kept. No account or application is created.</span></p><ContextLink className="editorial-link" href="/">Back to your homepage<ArrowUpRight size={18} aria-hidden="true"/></ContextLink></footer>
+      </fieldset><footer className="constellation-footer"><p>Editorial connections, real sources.<br/><span>Programme types, audience tags and recommendations are our curation, not official eligibility. This is an independent redesign concept.</span><span>Search, filters and view choices may stay in this browser. Clear all filters resets search and filtering; your view choice is kept. No account or application is created.</span></p><ContextLink className="editorial-link" href="/">Back to your homepage<ArrowUpRight size={18} aria-hidden="true"/></ContextLink></footer>
     </div>
   </div>;
 }

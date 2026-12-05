@@ -17,6 +17,7 @@ export default function PracticeControls() {
     const [state, setState] = useState<TimerState>("ready");
     const [remaining, setRemaining] = useState(30000);
     const deadline = useRef(0);
+    const session = useRef("");
     const practiceContext = useRef<PracticeContext | undefined>(undefined);
     const current = practicePrompts.find(item => item.id === prompt)!;
     useEffect(() => {
@@ -27,7 +28,7 @@ export default function PracticeControls() {
             setRemaining(value);
             if (value === 0) {
                 setState("complete");
-                finishLocalPractice(practiceContext.current);
+                finishLocalPractice(practiceContext.current, session.current);
             }
         }
         function visibility() {
@@ -43,6 +44,7 @@ export default function PracticeControls() {
     function start() {
         if (state !== "paused") {
             setPrompt(prompt);
+            session.current = crypto.randomUUID();
             practiceContext.current = { ...readPreferences(), prompt };
         }
         const duration = state === "complete" ? 30000 : remaining;

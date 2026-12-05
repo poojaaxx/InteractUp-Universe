@@ -2,11 +2,11 @@
 
 ## Current authorization
 
-Phase 6: Dedicated Audience Experiences and Personalized Participation Journeys, explicitly authorized by Pooja on 5 December 2026 (Asia/Kolkata). Phases 1-5 are approved. Implement six distinctive audience guides with shared catalogue matching, local interactions and context-preserving navigation. Preserve the approved homepage, Constellation, hero and all prior regressions. Verify actual visuals, performance and complete tests; document, commit/push normally, then stop for review. Do not start Phase 7 without approval. Historical audits remain unchanged.
+Phase 7: Browser-local Growth Passport, deterministic Growth Navigator and connected development journeys, explicitly authorized by Pooja on 5 December 2026 (Asia/Kolkata). Phases 1-6 are approved. Implement the two dedicated routes, one validated local activity/saved/reflection/plan model, honest milestones and existing timer integration. Preserve approved pages and regression assertions; make integration changes only. Verify rendered visuals, performance and the complete suite, document, commit/push normally, then stop for review. Do not start Phase 8 without approval. Historical audits remain unchanged.
 
 Git is configured on `main` with repository-local `Pooja <poojaavijayakumar@gmail.com>` and `https://github.com/poojaaxx/InteractUp-Universe.git`. The private remote and matching initial planning commit were verified in the preceding phase.
 
-- The six dedicated audience experiences and their integration are authorized. Do not implement production authentication, live Supabase, real registrations/enquiry delivery, messaging, an AI Navigator or AI APIs. No deployment. Use source-linked content, honest unavailable schedules and explicitly labeled local demonstration activity. Do not fabricate relationships or expand the catalogue merely to populate a graph.
+- The browser-local Passport and deterministic Navigator plus their integration are authorized. Do not implement production authentication, live Supabase, real registrations/enquiry delivery, messaging, external AI or LLM APIs. No deployment. Use source-linked content, honest unavailable schedules and explicitly labeled local demonstration activity. Do not fabricate relationships or expand the catalogue merely to populate a graph.
 - The Phase 2 foundation and approved dependencies are installed. No Lenis or LLM SDKs are to be introduced. Record future options without implementing them; never bypass peer conflicts with force/legacy-peer-deps.
 - Preserve planning documents. A credential-free build and run are required. `.env.example` may contain blank public configuration fields only; real environment files must remain ignored.
 - Review the full diff and staged paths, verify identity/remote, and push normally only after successful checks. Report authentication or remote blockers; do not guess another repository or rewrite history.
@@ -27,7 +27,7 @@ Serve students, young professionals, institutions, companies/brands/partners, ev
 4. `docs/TECH_ARCHITECTURE.md`: proposed stack, boundaries, data model, services.
 5. `docs/FEATURE_ROADMAP.md`: phases, acceptance gates, testing, submission plan.
 6. `docs/AI_USAGE_LOG.md`: actual AI assistance and future disclosure process.
-7. Approved Phase 3 design: `docs/DESIGN_SYSTEM.md`, `docs/HOMEPAGE_BLUEPRINT.md`, `docs/INTERACTION_STORYBOARD.md`, `docs/CONTENT_ASSET_PLAN.md` and `docs/WIREFRAMES.md`. These supersede archived exploration. The homepage, Constellation and Phase 6 audience guides are authorized; other dedicated product routes and backend features still require new approval. Current implementation evidence is in `docs/PHASE_6_VERIFICATION.md`.
+7. Approved Phase 3 design: `docs/DESIGN_SYSTEM.md`, `docs/HOMEPAGE_BLUEPRINT.md`, `docs/INTERACTION_STORYBOARD.md`, `docs/CONTENT_ASSET_PLAN.md` and `docs/WIREFRAMES.md`. These supersede archived exploration. The homepage, Constellation, audience guides and Phase 7 local product routes are authorized; other dedicated product routes and backend features still require new approval. Current implementation evidence is in `docs/PHASE_7_VERIFICATION.md`.
 
 ## Evidence and content standards
 
@@ -64,6 +64,6 @@ Follow the roadmap gate by gate. A roadmap estimate is not a deadline commitment
 - Keep the repository private during development. Verify the intended remote and its visibility before pushing; do not choose a remote by a similar repository name.
 - Do not create unnecessary branches, force-push, amend/rebase published commits, or rewrite history without explicit approval.
 - Never commit API keys, passwords, credentials, environment secrets, private participant data or authentication state. Review the entire intended diff and staged paths before committing; `.gitignore` does not remove already tracked secrets.
-- Use concise, natural, meaningful commit messages without AI co-author trailers. The authorized Phase 6 commit message is exactly: `Build dedicated audience experiences and participation journeys`. Previous messages and work remain in Git history; do not rewrite them.
+- Use concise, natural, meaningful commit messages without AI co-author trailers. The authorized Phase 7 commit message is exactly: `Build Growth Passport and personalized development navigator`. Previous messages and work remain in Git history; do not rewrite them.
 - Record AI-assisted work accurately in `docs/AI_USAGE_LOG.md`; do not use commit trailers as a substitute for disclosure.
 - For this task, push only to the configured remote's `main` after the required checks pass. Stop and report exact authentication, remote or identity blockers instead of trying a different identity, repository or history rewrite.

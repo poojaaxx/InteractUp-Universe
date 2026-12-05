@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import { SaveOpportunity } from "@/features/growth/opportunity-actions";
 import { useState } from "react";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { useGoal } from "@/hooks/use-goal";
@@ -14,7 +15,7 @@ function Opportunity({ item, selected }: { item: Initiative; selected: boolean }
   return <article data-initiative={item.id} data-selected={selected} className={`opportunity-row opportunity-${item.art}`}>
     <div className="opportunity-art-wrap"><InitiativeArt kind={item.art}/><span className="art-edition">INTERACTUP / A WAY TO BEGIN</span></div>
     <div className="opportunity-copy"><p className="section-kicker">{selected ? "YOUR SELECTED PATH / " : ""}{item.category}</p><h3>{item.name}</h3><p>{item.summary}</p>
-      <div className="opportunity-tags">{item.discovery.goals.map(id => <span key={id}>{goals.find(goal => goal.id === id)?.short}</span>)}</div>
+      <SaveOpportunity initiative={item.id}/><div className="opportunity-tags">{item.discovery.goals.map(id => <span key={id}>{goals.find(goal => goal.id === id)?.short}</span>)}</div>
       <details className="initiative-details" open={expanded} onToggle={event => setExpanded(event.currentTarget.open)}><summary>Explore {item.name} <span aria-hidden="true">+</span></summary><div><p>{item.detail}</p><p className="source-note">{item.source.caveat}</p><a className="editorial-link" href={item.source.url} target="_blank" rel="noreferrer">Official information <ArrowUpRight size={18} aria-hidden="true"/><span className="sr-only"> — {item.name}, opens a new tab</span></a><p className="source-reviewed">Source reviewed {item.source.reviewed} · Tags are editorial suggestions.</p></div></details>
       {selected && <button className="editorial-link selected-practice" onClick={() => focusSection(item.id === "immersion" ? "institutions" : "practice")}>{item.id === "immersion" ? "Explore the institutional pathway" : "Try a related 30-second prompt"}<ArrowUpRight size={18} aria-hidden="true"/></button>}
     </div>
