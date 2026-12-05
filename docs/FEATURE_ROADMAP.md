@@ -1,6 +1,6 @@
 # Feature roadmap, validation and submission
 
-Current implementation: Phase 8A account/backend preparation, with guest mode preserved. Supabase configuration is missing; Phase 8B live integration is blocked and not claimed. See [PHASE_8_VERIFICATION.md](PHASE_8_VERIFICATION.md) and [SUPABASE_SETUP.md](SUPABASE_SETUP.md). No Phase 9 or deployment. Earlier phase/status notes below remain historical.
+Phase 8B live development integration and the recorded database/browser workflows are verified, with email and natural-expiry gates outstanding. The owner applied the corrected migration once; real hosted Auth, owner persistence and two-account REST/RPC isolation have passed. Owner-reported SQL results confirm all four tables have RLS, validator checks pass and private RPC execution is authenticated-only. Browser/import/submission evidence and remaining email limitations are recorded in [PHASE_8_VERIFICATION.md](PHASE_8_VERIFICATION.md). Email delivery is not verified. No Phase 9 or deployment. Earlier phase/status notes below are historical.
 
 Status: Phases 1–4A.1 are complete and approved; Phase 4B implements the complete homepage and functional local interactions. Await Pooja's visual and functional review before dedicated product routes, backend, authentication or deployment. See [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md).
 

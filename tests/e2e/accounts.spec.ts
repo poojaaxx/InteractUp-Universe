@@ -8,8 +8,8 @@ test("private endpoints fail closed and reject cross-origin mutations without ex
  const read=await request.get("/api/account/state");expect(read.status()).toBe(503);expect(read.headers()["cache-control"]).toContain("no-store");expect(await read.text()).not.toMatch(/stack|supabaseKey|password/i);
  for(const route of ["state","import","requests","profile","data","sign-out"]){const method=route==="state"||route==="profile"?"put":route==="data"?"delete":"post";const blocked=await request.fetch(`/api/account/${route}`,{method:method.toUpperCase(),headers:{Origin:"https://external.invalid"},data:{user_id:"another-owner"}});expect(blocked.status(),route).toBe(403);const unavailable=await request.fetch(`/api/account/${route}`,{method:method.toUpperCase(),headers:{Origin:baseURL!},data:{}});expect(unavailable.status(),route).toBe(503);}
 });
-test("invalid authentication links never redirect externally or expose supplied tokens",async({page})=>{
- for(const route of ["callback?code=synthetic-invalid&next=https://external.invalid","confirm?token_hash=synthetic-invalid&type=recovery"]){await page.goto(`/auth/${route}`);await expect(page).toHaveURL(/\/sign-in\?link=expired$/);await expect(page.locator("body")).not.toContainText("synthetic-invalid");}
+test("invalid authentication links never redirect externally or expose supplied tokens",async({page,baseURL})=>{
+ for(const route of ["callback?code=synthetic-invalid&next=https://external.invalid","confirm?token_hash=synthetic-invalid&type=recovery","recovery?code=synthetic-invalid&next=https://external.invalid"]){await page.goto(`/auth/${route}`);await expect(page).toHaveURL(/\/sign-in\?link=expired$/);expect(new URL(page.url()).origin).toBe(new URL(baseURL!).origin);await expect(page.locator("body")).not.toContainText("synthetic-invalid");}
 });
 test("new account forms fit all widths with reduced motion, labels and keyboard access",async({page})=>{
  await page.emulateMedia({reducedMotion:"reduce"});

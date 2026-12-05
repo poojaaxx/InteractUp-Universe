@@ -1,6 +1,6 @@
-﻿# Security and privacy - Phase 8A
+﻿# Security and privacy - Phase 8B
 
-Status: implementation preparation, not a live security certification. No Supabase project, SQL execution, real authentication, email delivery or two-account RLS test has been verified. See [setup gate](SUPABASE_SETUP.md), [schema](DATABASE_SCHEMA.md) and [executed checks](PHASE_8_VERIFICATION.md). This independent competition prototype is not an official InteractUp service.
+Status: live development verification, not a security certification. Real hosted authentication, database CRUD and two-account isolation have passed their recorded workflows. Owner-reported SQL checks confirm RLS/grants/validators; browser workflows are recorded in [verification](PHASE_8_VERIFICATION.md). Email delivery and genuine emailed signup/recovery links remain unverified. This independent competition prototype is not an official InteractUp service.
 
 ## Trust boundaries
 
@@ -36,3 +36,11 @@ Participation/institution/company requests require sign-in, minimal contact cont
 Users can remove saved items/reflections, reverse reviews/self-reports, clear growth, withdraw/delete requests and explicitly clear all account application data. Wider clearing uses a typed confirmation and revision check; it retains the login identity and short-lived abuse counters, not guest originals or downloads. RLS/database ownership applies even if someone skips the confirmation UI. There is no self-service Supabase Auth identity deletion or trusted external deletion-request delivery channel: in this private development prototype Pooja must verify identity and delete the Auth user through Supabase dashboard, which cascades application records. Before accepting real public users, establish a reachable deletion process, owner responsibility, backup retention and inactive-counter cleanup. No regulatory compliance, confidentiality, backup erasure or end-to-end encryption claim is made.
 
 Before release: execute the complete Phase 8B two-account/browser/REST/RPC checklist; test schema extension compatibility, callback cookies, replay/expiry, email verification/recovery and password/session policies; review Auth email quotas/SMTP/CAPTCHA; establish durable IP/edge abuse protection where necessary; inspect provider logs/backups/retention and CSP/cookie/hosting policies; review accessibility on physical devices, Safari/Firefox and screen readers; assess payload/query scale and independent security review. No payment, social messaging, certificates, AI API, paid service or deployment is implemented.
+
+## Live-integration corrections, 5 December 2026
+
+Before first SQL execution, review corrected invalid function dollar quoting, NULL revision bypass, changed-content mutation UUID reuse and deletion/request lock coordination. The owner then applied that corrected foundation once. Actual direct RPC tests reject the NULL/stale/reused-content cases. Callback redirects use validated canonical SITE_URL, with fixed signup/recovery/confirm paths. Browser tests found and corrected host normalization that otherwise changed the cookie origin.
+
+Authentication/token refresh run on the server, and client components use private application APIs rather than the unused browser Supabase factory. Cookies now explicitly use HttpOnly and SameSite=Lax, with Secure when canonical SITE_URL is HTTPS; local HTTP deliberately leaves Secure off. Actual browser sign-in/sign-out confirmed these flags and cookie removal. If browser SDK authentication is introduced later, revisit this server-only contract rather than silently sharing tokens. See [Supabase SSR guidance](https://supabase.com/docs/guides/auth/server-side/advanced-guide).
+
+Anonymous discovery uses a private no-store bootstrap response with authenticated=false; protected CRUD remains unauthorized. Sequence/revision and pending-write checks prevent a late refresh from replacing newer tab work. No session state, test passwords, plaintext exports or private record contents are saved as committed artifacts. Test users are dashboard-confirmed synthetic identities, not proof of email delivery.

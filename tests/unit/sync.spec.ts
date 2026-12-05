@@ -22,3 +22,16 @@ test("mock adapter clears private records on expired sessions instead of leaking
  globalThis.fetch=async(_input,init)=>init?.method==="PUT"?Response.json({error:"Session expired"},{status:401}):Response.json({user:{id:owner},record:{...emptyRecord,reflections:[{id:"note",text:"Synthetic private note",createdAt:"2026-12-01T00:00:00Z",updatedAt:"2026-12-01T00:00:00Z",goal:"ideas",audience:"all"}]},preferences,revision:0});
  const dispose=connectAccount();try{await expect.poll(()=>accountSnapshot().mode).toBe("account");writeAccountRecord(emptyRecord);await expect.poll(()=>accountSnapshot().mode).toBe("expired");expect(accountRecord()).toBeNull();expect(accountSnapshot().userId).toBe("");}finally{clearAccountMemory();dispose();Object.assign(globalThis,original);}
 });
+
+test("guest bootstrap discovers a missing session without calling a protected endpoint",async()=>{
+ const original={window:globalThis.window,document:globalThis.document,fetch:globalThis.fetch,BroadcastChannel:globalThis.BroadcastChannel};Object.assign(globalThis,{window:new EventTarget(),document:Object.assign(new EventTarget(),{hidden:false}),BroadcastChannel:undefined});
+ const paths:string[]=[];globalThis.fetch=async input=>{paths.push(String(input));return Response.json({authenticated:false});};
+ const dispose=connectAccount();try{await expect.poll(()=>accountSnapshot().mode).toBe("guest");expect(paths).toEqual(["/api/account/bootstrap"]);expect(accountRecord()).toBeNull();}finally{dispose();Object.assign(globalThis,original);}
+});
+
+test("a late refresh response cannot overwrite newly confirmed account work",async()=>{
+ const original={window:globalThis.window,document:globalThis.document,fetch:globalThis.fetch,BroadcastChannel:globalThis.BroadcastChannel};const target=new EventTarget();Object.assign(globalThis,{window:target,document:Object.assign(new EventTarget(),{hidden:false}),BroadcastChannel:undefined});
+ let reads=0,finishRead:((response:Response)=>void)|undefined;
+ globalThis.fetch=async(_input,init)=>{if(init?.method==="PUT")return Response.json({revision:5});reads++;if(reads===1)return Response.json({authenticated:true,user:{id:owner},record:emptyRecord,preferences,revision:4});return new Promise<Response>(resolve=>{finishRead=resolve;});};
+ const dispose=connectAccount();try{await expect.poll(()=>accountSnapshot().mode).toBe("account");target.dispatchEvent(new Event("focus"));await expect.poll(()=>reads).toBe(2);writeAccountRecord({...emptyRecord,saved:[{initiative:"fluency",at:"2026-12-01T00:00:00Z"}]});await expect.poll(()=>accountSnapshot().revision).toBe(5);finishRead!(Response.json({authenticated:true,user:{id:owner},record:emptyRecord,preferences,revision:4}));await new Promise(resolve=>setTimeout(resolve,20));expect(accountSnapshot().revision).toBe(5);expect(accountRecord()?.saved).toHaveLength(1);}finally{dispose();Object.assign(globalThis,original);}
+});

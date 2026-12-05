@@ -2,10 +2,10 @@
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { safeDestination } from "@/lib/security/redirect";
+import { siteOrigin } from "@/lib/security/site-origin";
 
 export type AuthResult = { message: string; ok?: boolean; destination?: string };
 const credentials = z.object({ email: z.email().max(254), password: z.string().min(12).max(128) });
-function siteUrl() { const raw = process.env.SITE_URL || "http://127.0.0.1:3000"; const url = new URL(raw); if (url.protocol !== "https:" && !["127.0.0.1", "localhost"].includes(url.hostname)) throw new Error("Invalid site configuration"); return url.origin; }
 export async function authenticate(previous: AuthResult, form: FormData): Promise<AuthResult> {
   const mode = form.get("mode"), next = safeDestination(form.get("next"));
   const email = z.email().max(254).safeParse(form.get("email"));
@@ -17,7 +17,7 @@ export async function authenticate(previous: AuthResult, form: FormData): Promis
     const client = await createSupabaseServerClient();
     if (!client) return { message: "Account services are not configured. Continue exploring as a guest; your local progress remains available." };
     if (mode === "forgot") {
-      await client.auth.resetPasswordForEmail(email.data!, { redirectTo: `${siteUrl()}/auth/callback?next=/reset-password` });
+      await client.auth.resetPasswordForEmail(email.data!, { redirectTo: `${siteOrigin()}/auth/recovery` });
       return { ok: true, message: "If this address can receive a recovery message, check its inbox. Delivery is not confirmed here." };
     }
     if (mode === "reset") {
@@ -32,7 +32,7 @@ export async function authenticate(previous: AuthResult, form: FormData): Promis
       if (!input.success) return { message: "Check your email and password." };
       if (mode === "sign-up") {
         if (form.get("acknowledged") !== "on") return { message: "Acknowledge this competition prototype before creating an account." };
-        await client.auth.signUp({ ...input.data, options: { emailRedirectTo: `${siteUrl()}/auth/callback?next=${encodeURIComponent(next)}` } });
+        await client.auth.signUp({ ...input.data, options: { emailRedirectTo: `${siteOrigin()}/auth/callback` } });
         return { ok: true, message: "If account creation is available for this address, follow the verification instructions in your inbox. Otherwise try signing in. No delivery is confirmed here." };
       }
       const { data, error } = await client.auth.signInWithPassword(input.data);

@@ -2,7 +2,80 @@
 
 Date: 5 December 2026, Asia/Kolkata. Starting point: clean `main` at `79aa9ba166460a7032c3d75ffc10e5d093cdd122`. Phases 1-7 approved. This report distinguishes prepared implementation from tested local behavior and live services.
 
-## Stage status and exact boundary
+## Phase 8B development verification - 5 December 2026
+
+Starting point: clean main at d83f7bf07b9007275025a539fe40bb4b26ec6021. The configured development project is connected and the application/database workflows below passed. **Full Phase 8B sign-off remains pending genuine email confirmation/recovery and natural session-expiry verification.** No Phase 9 or deployment. Dashboard-created, individually confirmed synthetic users are not email-delivery evidence.
+
+### Configuration and database evidence
+
+Ignored .env.local and .env.test.local contain owner-provided configuration and two dedicated synthetic users; values never enter this report, screenshots, storage snapshots or Git. Auth settings returned HTTP 200: email enabled, signup enabled, project-wide automatic confirmation disabled. Both updated test passwords satisfy the existing 12-character application minimum. No administrative/service key, database password or CLI database connection was used.
+
+Owner-reported SQL Editor evidence: clean preflight (four tables absent; no application functions), corrected foundation migration executed once, all three validator booleans true, all four tables have RLS enabled, six private account RPCs deny anon execution and allow authenticated execution, transactional ownership test completed without reported errors. These metadata results were read by the owner; the agent independently exercised actual hosted Auth/REST/RPC behavior. The applied foundation is frozen; subsequent schema edits require forward migrations.
+
+Tables: account_profiles, account_growth, prototype_requests and request_limits. Identity is derived from auth.uid(); direct state/profile/request creation is revoked, owner reads/deletes are policy-bound and private functions have fixed empty search paths. Private handlers validate auth.getUser(), expected account identity, strict bounded input and browser origin before mutation. All personal responses are private/no-store.
+
+Owner confirmed Site URL and exact /auth/callback, /auth/recovery and /auth/confirm redirect paths on the local preview origin, no wildcards, and default Supabase mail (no custom SMTP).
+
+### Actual hosted integration workflows
+
+| Layer | Executed evidence | Result |
+| --- | --- | --- |
+| Hosted SDK/REST/RPC | Two real sign-ins/getUser; profile, growth, saved IDs, reflections, practice, plans and reversible reports; null legacy date preservation; retry/content deduplication; stale/NULL revision rejection; cross-owner reads/updates/deletes and forged ownership; anonymous denial; own cleanup | One workflow, 71 checks passed |
+| Actual application APIs | Real SSR-cookie session obtained through normal hosted Auth; strict consent/import selections, no duplicate activity, collision preservation, stale imports/profile, owner mismatch, cross-origin and oversized requests, typed clear, login retention and sign-out | One workflow, 27 checks passed; this driver does not exercise the sign-in form |
+| Actual browser UI | Two real form sign-ins, HttpOnly cookies, reload persistence, explicit import/decline, unchecked reflection text absent from actual transmitted payload, separate reflection consent, Navigator save, reflection save/edit, actual elapsed 30-second timer, concurrent browser 409, retained draft/export/discard, three request forms, fourth-request quota, withdrawal/deletion, owner clear and same-browser account switch | One resumed workflow, 51 checks including repeated setup/state reads; zero uncaught page errors |
+| Privileged SQL | Metadata, validator and transactional ownership scripts in intended project | Owner-reported success as described above |
+| Pure/mocked validation/adapter | Strict schemas, import merge limits, safe redirect rules, SQL schema literals/quoting, serialized writes, expired mocked session removal, normal guest bootstrap, late refresh preservation | 11 tests passed; these are not live backend evidence |
+| Complete guest production regression | Original frontend assertions retained; credential-free production build and desktop/mobile browser suite | 167 passed, 1 intentional mobile WebGL skip; final Chrome run 6.9 minutes |
+| Static/build | ESLint, TypeScript, credential-free build and configured production build | Passed |
+
+Browser workflow was resumed at forms after correcting test locators: the account navigation is inside a closed desktop disclosure, and participation pages expose readiness through their submit button rather than a storage-mode aside. Before the corrected full growth attempt, only known synthetic A fixtures were cleared through A's own RPC; no owner data, history or rate counters were reset. The final resumed report preserves preceding successful growth/conflict checks and adds the form/deletion checks. Counts are assertions within workflows, not independent test cases and not to be added to the regression test count.
+
+All three submitted forms store prototype intentions only: participation, institutional enquiry and company enquiry. Stored records are neither external delivery nor real registrations/partnerships. Database duplicate retries were tested independently, and the fourth distinct A submission returned HTTP 429 after the three allowed creations. Withdrawal and deletion work. Clearing application data leaves the login identity and abuse counters intact and does not affect B. Tests finish with both users' synthetic application data cleared; credentials remain private for owner cleanup/retesting. A consumed three request slots and B consumed one; rerunning workflows can hit quotas. Never reset counters to bypass limits.
+
+### Findings corrected
+
+- Before first application: invalid SQL function dollar quoting, NULL revision comparison bypass, changed-content reuse of the current mutation UUID and missing request/clear lock coordination. Actual direct RPC checks now reject NULL, stale and changed-content reuse; SQL quoting is covered by the schema test.
+- Actual redirect probes found Next normalizes the loopback host. Auth success/failure redirects now use validated canonical SITE_URL; fixed recovery/signup endpoints need no wildcard allowlists. Invalid-link redirects omit supplied codes, use no-referrer/no-store and stay on the configured origin.
+- Routine configured guests were producing protected-endpoint errors. A no-store bootstrap now returns normal guest state without weakening private CRUD. Eight actual configured guest routes produced zero browser errors and one bootstrap request per page.
+- Auth browser checks found JavaScript-readable default session cookies. This app uses server-only Auth/refresh and private APIs; server/proxy cookie options now explicitly set HttpOnly and SameSite=Lax, with Secure for HTTPS and off for local HTTP. Real browser sign-in/sign-out confirmed flags and removal. The unused browser factory must not be introduced without reviewing this contract.
+- A late state read could replace newly confirmed/unsaved changes. Sequence, revision and pending-write guards preserve newer tab work. Mocked timing tests and an actual two-context conflict verify their respective layers.
+- Redundant initial account reload was removed, private account panel reads wait for authenticated mode, and loading copy is explicit. Account still reads its own state and request list after bootstrap; no claim of globally minimal query count.
+
+### Local production performance
+
+Installed desktop Chrome, 1440 x 900, reduced motion, no CPU/network throttling, localhost production server plus actual hosted Auth/database. Three fresh page samples per row. Encoded JS is browser resource encodedBodySize, not a real-network guarantee. Deferred hero 3D was not activated by these reduced-motion measurements.
+
+| Route/mode | Median LCP | Median CLS | Loaded encoded JS | Script requests |
+| --- | --- | --- | --- | --- |
+| Homepage, configured guest | 372 ms | 0 | 175,359 B | 10 |
+| Passport, configured guest | 308 ms | 0 | 171,256 B | 10 |
+| Passport, authenticated | 316 ms | 0.00263 | 176,283 B | 11 |
+
+Each sample made one bootstrap request, with no repeats over the roughly 4.7-second idle observation. Median bootstrap duration: guest homepage 13 ms, guest Passport 11 ms, account Passport 1,033 ms. Median real application API round trip across the earlier 27-check development workflow was 541 ms. These measure different server modes/sample sets; they do not establish an SLA. No client Supabase SDK was loaded for public discovery. Slow/offline/real mobile networks, Safari/Firefox, physical devices and full screen-reader audits remain outstanding.
+
+The Windows guest runner passes explicit blank environment strings in a Node child so Next cannot reload live settings. Initial attempts exposed PowerShell's removal of empty environment variables and overlapping unit artifact output; both were corrected. A final installed-Chrome suite completed all assertions but its production web-server teardown stalled; stopping only that known test server let Playwright finish with exit 0 and 167 passes. The development preview was preserved. Browser binaries were unavailable in this process environment, so installed Chrome was selected; only a small Playwright video tool was downloaded under ignored tmp, with no dependency/lockfile change.
+
+### Visual and recording review
+
+Actual desktop/mobile captures were viewed. The first account-mobile capture was still loading and was replaced after waiting for authenticated controls; the replacement has no horizontal overflow. Screenshots mask account email, input values and reflection text. The walkthrough inserts redaction CSS before rendering and performs actual form sign-in/sign-out with synthetic B; generating a Navigator draft in that recording does not save growth data. No traces, cookie snapshots, exported plaintext notes or raw network bodies were retained as review artifacts.
+
+Local ignored artifacts under tmp/phase-8b:
+
+- account-desktop.png, account-mobile.png: actual account controls, private fields masked; desktop includes synthetic requests before cleanup, mobile is a later empty B account.
+- passport-desktop.png, passport-mobile.png: actual persisted synthetic plan, practice and reflections; note text hidden/collapsed.
+- signin-masked.png and empty-account-passport.png: masked form and genuine empty account state.
+- live-account-walkthrough.webm: masked actual browser walkthrough.
+- live-api-results.json, live-application-api-results.json, live-browser-results.json and performance.json: sanitized detailed checks/timings.
+
+### Remaining gates and exact owner actions
+
+Email delivery, first-time emailed signup confirmation, genuine recovery callback/password update and one-time-link reuse/expiry are **not verified**. No external mail was sent by these workflows. Invalid synthetic-link handling is tested but does not prove genuine token expiry. Real sign-out/private access denial is tested; natural JWT expiry followed by server refresh was not awaited. The mocked expired-session test must not be reported as real expiry verification.
+
+Keep project-wide email confirmation enabled. Default Supabase mail currently sends only to organization team-member addresses and permits very limited volume; see [official SMTP guidance](https://supabase.com/docs/guides/auth/auth-smtp) and [hosted Auth testing](https://supabase.com/docs/guides/auth/testing-auth-flows), reviewed 5 December 2026. For the remaining owner-controlled tests, use an eligible controlled development mailbox, or configure a suitable existing SMTP service in Authentication > Emails > SMTP Settings without sharing secrets or purchasing service through this task. Preserve the already-confirmed exact callback allowlist. From the local app, complete a genuinely emailed signup confirmation and recovery in the initiating browser, verify the changed password and rejected link reuse, then report only sanitized outcomes. Never paste links/tokens/passwords. Update private test configuration only if those dedicated users' passwords change. Do not rerun the foundation migration.
+
+Deployment-origin/HTTPS, production SMTP/rate limits, abuse/CAPTCHA controls and hosting cookie/cache policies remain future configuration, not authorization to deploy. The application intentionally has no administrative login-account deletion API: login-account removal requires the documented owner process; app-data deletion does not erase guest originals, exports, provider logs or backups. No external enquiry delivery, AI API or Phase 9 work occurred.
+
+## Stage status at the Phase 8A handoff (historical)
 
 **Phase 8A: implementation preparation completed, subject to the executed checks below. Phase 8B: blocked by absent owner-provided Supabase project configuration.** Only the blank `.env.example` exists; the public URL/publishable-key process variables are unset. No connected project, PostgreSQL/Docker/Supabase CLI, database password or administrative credential was found/used. No paid service/project, external email, submission forwarding or deployment was created. No migration has been applied anywhere.
 

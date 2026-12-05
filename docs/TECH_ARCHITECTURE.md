@@ -1,6 +1,6 @@
 # Technical architecture
 
-Current implementation: Phase 8A account/backend preparation, with guest mode preserved. Supabase configuration is missing; Phase 8B live integration is blocked and not claimed. See [PHASE_8_VERIFICATION.md](PHASE_8_VERIFICATION.md) and [SUPABASE_SETUP.md](SUPABASE_SETUP.md). No Phase 9 or deployment. Earlier phase/status notes below remain historical.
+Phase 8B live development integration and the recorded database/browser workflows are verified, with email and natural-expiry gates outstanding. The owner applied the corrected migration once; real hosted Auth, owner persistence and two-account REST/RPC isolation have passed. Owner-reported SQL results confirm all four tables have RLS, validator checks pass and private RPC execution is authenticated-only. Browser/import/submission evidence and remaining email limitations are recorded in [PHASE_8_VERIFICATION.md](PHASE_8_VERIFICATION.md). Email delivery is not verified. No Phase 9 or deployment. Earlier phase/status notes below are historical.
 
 Status: Phase 4B complete homepage is implemented on the approved Next.js foundation, retaining the Confluence renderer and adding typed source references, shared local preferences, discovery/practice/Passport-preview islands and deferred animation. No new dependency, live Supabase, authentication, real registration/enquiry delivery or deployment. See [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md) for current evidence; earlier foundation notes below remain historical.
 

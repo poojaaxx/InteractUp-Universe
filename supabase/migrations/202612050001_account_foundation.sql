@@ -13,9 +13,9 @@ language sql immutable set search_path = '' as $$
 $$;
 
 create function public.valid_request_shape(value jsonb) returns boolean
-language sql immutable set search_path = '' as $
+language sql immutable set search_path = '' as $$
  select coalesce(octet_length(value::text) <= 250000 and extensions.jsonb_matches_schema('{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"clientId":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},"kind":{"type":"string","enum":["participation","institution","company"]},"initiative":{"anyOf":[{"type":"string","enum":["fluency","connect","nutrients","launchpad","immersion"]},{"type":"null"}]},"name":{"type":"string","minLength":1,"maxLength":80},"email":{"type":"string","maxLength":254,"format":"email","pattern":"^(?:[A-Za-z0-9_''+\\-]+\\.)*[A-Za-z0-9_''+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"},"organization":{"type":"string","maxLength":120},"interest":{"type":"string","enum":["participation","peer-learning","educational-collaboration","community-conversation","other"]},"message":{"type":"string","maxLength":1000},"acknowledged":{"type":"boolean","const":true},"website":{"type":"string","const":""}},"required":["clientId","kind","initiative","name","email","organization","interest","message","acknowledged","website"],"additionalProperties":false}'::json, value), false);
-$;
+$$;
 
 -- Semantic checks also run in PostgreSQL: direct RPC calls cannot skip them.
 create function public.valid_growth(value jsonb) returns boolean
@@ -119,12 +119,15 @@ language plpgsql security definer set search_path = '' as $$
 declare who uuid := auth.uid(); current_row public.account_growth;
 begin
  if who is null then raise insufficient_privilege; end if;
- if mutation_id is null or not public.valid_growth(next_record) or not public.valid_preferences(next_preferences) then raise check_violation; end if;
+ if expected_revision is null or expected_revision < 0 or mutation_id is null or not public.valid_growth(next_record) or not public.valid_preferences(next_preferences) then raise check_violation; end if;
  perform public.read_account_state();
  select * into current_row from public.account_growth where user_id = who for update;
  -- Identical retry is safe; reusing an ID for a different payload is not.
- if current_row.last_mutation = mutation_id and current_row.record = next_record and current_row.preferences = next_preferences then return public.read_account_state(); end if;
- if current_row.revision <> expected_revision then raise serialization_failure; end if;
+ if current_row.last_mutation = mutation_id then
+  if current_row.record = next_record and current_row.preferences = next_preferences then return public.read_account_state(); end if;
+  raise check_violation;
+ end if;
+ if current_row.revision is distinct from expected_revision then raise serialization_failure; end if;
  update public.account_growth set record = next_record, preferences = next_preferences, revision = revision + 1, last_mutation = mutation_id, updated_at = now() where user_id = who;
  return public.read_account_state();
 end $$;
@@ -134,11 +137,11 @@ language plpgsql security definer set search_path = '' as $$
 declare current_row public.account_growth; current_name text;
 begin
  if auth.uid() is null then raise insufficient_privilege; end if;
- if new_name is null or char_length(new_name)>80 then raise check_violation; end if;
+ if expected_revision is null or expected_revision < 0 or new_name is null or char_length(new_name)>80 then raise check_violation; end if;
  perform public.read_account_state();
  select * into current_row from public.account_growth where user_id=auth.uid() for update;
  select display_name into current_name from public.account_profiles where user_id=auth.uid() for update;
- if current_row.revision<>expected_revision or current_name is distinct from expected_name then raise serialization_failure;end if;
+ if current_row.revision is distinct from expected_revision or current_name is distinct from expected_name then raise serialization_failure;end if;
  update public.account_profiles set display_name=btrim(new_name) where user_id=auth.uid();
  update public.account_growth set revision=revision+1,last_mutation=null,updated_at=now() where user_id=auth.uid();
  return public.read_account_state();
@@ -178,9 +181,12 @@ language plpgsql security definer set search_path = '' as $$
 declare current_row public.account_growth;
 begin
  if auth.uid() is null then raise insufficient_privilege; end if;
+ if expected_revision is null or expected_revision < 0 then raise check_violation; end if;
+ -- Coordinate data clearing with request creation for the same owner.
+ perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(auth.uid()::text,0));
  perform public.read_account_state();
  select * into current_row from public.account_growth where user_id = auth.uid() for update;
- if current_row.revision <> expected_revision then raise serialization_failure; end if;
+ if current_row.revision is distinct from expected_revision then raise serialization_failure; end if;
  update public.account_growth set record = '{"version":1,"legacyImported":true,"events":[],"saved":[],"reflections":[],"plan":null}', preferences = '{"goal":"confidence","audience":"all","filter":"all","initiative":null}', revision = revision + 1, last_mutation = null, updated_at = now() where user_id = auth.uid();
  update public.account_profiles set display_name = '' where user_id = auth.uid();
  delete from public.prototype_requests where user_id = auth.uid();

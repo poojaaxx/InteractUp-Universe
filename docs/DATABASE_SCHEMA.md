@@ -1,6 +1,6 @@
-# Database schema - Phase 8A preparation
+# Database schema - Phase 8B development integration
 
-Reviewed 5 December 2026 (Asia/Kolkata). Migration: `supabase/migrations/202612050001_account_foundation.sql`. **Not applied to a database.** No PostgreSQL, Docker or Supabase CLI was available in this workspace, and no project configuration was supplied. SQL execution and actual RLS remain Phase 8B gates.
+Reviewed 5 December 2026 (Asia/Kolkata). The owner reports executing the corrected `supabase/migrations/202612050001_account_foundation.sql` once after clean preflight. Actual authenticated RPC/CRUD tests confirm operational storage. SQL Editor metadata results reported by the owner confirm three validator booleans true, four tables with RLS enabled, and six private account RPCs deny anonymous execution while allowing authenticated execution. The transactional ownership script completed without reported errors. This applied foundation is frozen; use forward migrations for any later changes.
 
 ## Storage decision and relationships
 
@@ -21,7 +21,7 @@ The aggregate contains unique event IDs, kinds, source dates/context, unique sav
 
 The existing five-entry TypeScript catalogue remains the only description/source/availability authority. No descriptions, fictional initiatives or schedules are seeded into the database. A versioned ID whitelist is in server Zod and the migration's JSON schema. A unit test compares it with the actual catalogue and supported programme types and compares generated JSON schemas with SQL literals. Changes require a new reviewed migration plus source/test update; never rewrite an applied migration.
 
-`pg_jsonschema` validates strict objects, arrays, enums, limits and date formats in PostgreSQL. `valid_growth` additionally checks duplicate IDs, kind-to-ID correspondence, required context, null-only legacy dates, future event dates (five-minute allowance), reference-to-note integrity, allowed self-report identifiers and reflection date ordering. The server uses the same structural Zod source plus equivalent semantic refinements before invoking SQL. Direct RPC requests cannot bypass database checks. SQL preparation has not been executed; extension/schema compatibility must be verified in the actual project.
+`pg_jsonschema` validates strict objects, arrays, enums, limits and date formats in PostgreSQL. `valid_growth` additionally checks duplicate IDs, kind-to-ID correspondence, required context, null-only legacy dates, future event dates (five-minute allowance), reference-to-note integrity, allowed self-report identifiers and reflection date ordering. The server uses the same structural Zod source plus equivalent semantic refinements before invoking SQL. Direct RPC requests cannot bypass database checks. The owner-reported validator checks and actual live writes now verify extension/schema compatibility for the tested payloads.
 
 ## Operations
 
@@ -35,4 +35,4 @@ The existing five-entry TypeScript catalogue remains the only description/source
 
 Security-definer RPCs have an empty search path, explicit schema-qualified application tables and fixed `auth.uid()` ownership. PUBLIC/anon execution is revoked; only authenticated execution is granted. Direct growth/request/limit mutations are revoked. RLS supplies own-row SELECT/profile UPDATE/request DELETE policies (profile direct UPDATE is additionally revoked) as a second boundary. No service-role key, admin flag, admin dashboard or realtime infrastructure is introduced.
 
-Prepared transactional test: `supabase/tests/ownership.sql`, with two synthetic identities, cross-owner reads/mutations, stale-write rejection, direct-write rejection and anonymous rejection; it rolls back. This is **not executed evidence**. Live JWT/cookie, email, two-browser isolation and direct REST/RPC negative tests remain mandatory in Phase 8B.
+Prepared transactional test: `supabase/tests/ownership.sql`, with two synthetic identities, cross-owner reads/mutations, stale-write rejection, direct-write rejection and anonymous rejection; it rolls back. The owner reports it completed without errors in SQL Editor. Actual two-account hosted REST/RPC denial checks and SSR-cookie application tests are documented separately in the Phase 8 report. Email delivery remains unverified.

@@ -19,6 +19,13 @@ do $$ begin
  if found then raise exception 'RLS allowed B request deletion'; end if;
  begin update public.account_growth set record='{}';raise exception 'Direct growth mutation was allowed';exception when insufficient_privilege then null;end;
  begin perform public.write_account_state('{"version":1,"legacyImported":true,"events":[],"saved":[],"reflections":[],"plan":null}','{"goal":"ideas","audience":"all","filter":"all","initiative":null}',999,'00000000-0000-4000-8000-000000000003');raise exception 'Stale revision accepted';exception when serialization_failure then null;end;
+ begin perform public.write_account_state('{"version":1,"legacyImported":true,"events":[],"saved":[],"reflections":[],"plan":null}','{"goal":"ideas","audience":"all","filter":"all","initiative":null}',null,'00000000-0000-4000-8000-000000000004');raise exception 'NULL growth revision accepted';exception when check_violation then null;end;
+ begin perform public.write_account_profile(null,'','Unwanted');raise exception 'NULL profile revision accepted';exception when check_violation then null;end;
+ begin perform public.clear_account_data(null);raise exception 'NULL deletion revision accepted';exception when check_violation then null;end;
+end $$;
+select public.write_account_state('{"version":1,"legacyImported":true,"events":[],"saved":[],"reflections":[],"plan":null}','{"goal":"ideas","audience":"all","filter":"all","initiative":null}',0,'00000000-0000-4000-8000-000000000005');
+do $$ begin
+ begin perform public.write_account_state('{"version":1,"legacyImported":true,"events":[],"saved":[],"reflections":[],"plan":null}','{"goal":"confidence","audience":"all","filter":"all","initiative":null}',1,'00000000-0000-4000-8000-000000000005');raise exception 'Mutation ID reused for different content';exception when check_violation then null;end;
 end $$;
 set local role anon;
 do $$ begin

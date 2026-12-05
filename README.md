@@ -6,7 +6,7 @@ Phase 6 adds six connected participation guides: [students](http://127.0.0.1:300
 
 Phase 7 adds the [browser-local Growth Passport](http://127.0.0.1:3000/passport) and [deterministic Growth Navigator](http://127.0.0.1:3000/navigator): actual local actions, explained editorial plans, saved opportunities and explicitly saved local reflections. No account, backend sync, AI, real participation delivery or deployment. [Phase 7 verification](docs/PHASE_7_VERIFICATION.md). Phases 1-7 are approved; earlier phase notes remain historical.
 
-Phase 8A prepares Supabase authentication, account-owned growth storage, explicit guest import and prototype participation/institution/company requests. **No Supabase project is connected: live authentication, database synchronization and request storage are not yet verified.** Guest discovery and the local Passport remain available. Start with [Supabase setup](docs/SUPABASE_SETUP.md), [schema](docs/DATABASE_SCHEMA.md), [privacy/security](docs/SECURITY_AND_PRIVACY.md) and [Phase 8 verification](docs/PHASE_8_VERIFICATION.md). New preview routes: `/sign-in`, `/sign-up`, `/account`, `/participate` and `/privacy`. Stop at Phase 8B configuration; no Phase 9/deployment.
+Phase 8B connects the owner-configured development Supabase project for authentication, account-owned growth storage, explicit local import and prototype participation/institution/company requests. Live checks and remaining email limitations are in [Phase 8 verification](docs/PHASE_8_VERIFICATION.md). Guest discovery remains available without credentials. See [setup](docs/SUPABASE_SETUP.md), [schema](docs/DATABASE_SCHEMA.md) and [security/privacy](docs/SECURITY_AND_PRIVACY.md). No Phase 9 or deployment.
 
 ## Prerequisites and installation
 
