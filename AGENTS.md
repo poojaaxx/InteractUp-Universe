@@ -2,6 +2,8 @@
 
 ## Current authorization
 
+Phase 8B development verification is complete as recorded in `docs/PHASE_8_VERIFICATION.md`: genuine signup/recovery are owner-confirmed, and the independent natural-expiry/refresh workflow passed after real wall-clock expiry. Stop at Phase 8B sign-off. Phase 9 and deployment require new explicit approval. The earlier authorization and preparation rules below remain part of the project record.
+
 Phase 8: Supabase backend, authentication, secure persistence and prototype participation/enquiry workflows, explicitly authorized by Pooja on 5 December 2026 (Asia/Kolkata). Phases 1-7 are approved. Phase 8A prepares reviewed migrations, auth/account interfaces, validated ownership-bound persistence, consented local import and clearly labeled prototype requests. Phase 8B may proceed only with valid owner-provided Supabase configuration and actual migration/auth/RLS verification. If configuration is missing, complete and verify preparation, preserve local mode, document exact dashboard steps and stop at that external boundary. Preserve approved pages and all previous regressions. No Phase 9 or deployment. Historical audits remain unchanged.
 
 Git is configured on `main` with repository-local `Pooja <poojaavijayakumar@gmail.com>` and `https://github.com/poojaaxx/InteractUp-Universe.git`. The private remote and matching initial planning commit were verified in the preceding phase.
