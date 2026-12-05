@@ -1,5 +1,7 @@
 # InteractUp Universe
 
+Project owner and author: **Poojaa**. Historical Git identities are explained in [the name-correction record](docs/AUTHOR_NAME_CORRECTION.md).
+
 A competition redesign project for InteractUp. Phase 5 adds the Community Constellation: a woven SVG/HTML landscape and accessible directory at `/constellation`, with shared source-linked initiatives, search/filters, contextual details and continued homepage journeys. The approved Living Weave homepage, optional practice and local Passport demo remain. This is an independent redesign preview, not the official platform or a registration service. The following phase notes describe the progression; Phase 8B records backend verification and Phase 9 records current audit results. Deployment remains deferred.
 
 Phase 6 adds six connected participation guides: [students](http://127.0.0.1:3000/for/students), [professionals](http://127.0.0.1:3000/for/professionals), [institutions](http://127.0.0.1:3000/for/institutions), [companies](http://127.0.0.1:3000/for/companies), [communities](http://127.0.0.1:3000/for/communities) and [founders](http://127.0.0.1:3000/for/founders). Shared preferences, source-linked discovery and existing local practice/progress remain connected. No live submissions or deployment. [Phase 6 verification](docs/PHASE_6_VERIFICATION.md); Phases 1-6 are approved.

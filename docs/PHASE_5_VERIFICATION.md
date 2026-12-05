@@ -1,5 +1,7 @@
 # Phase 5 — Community Constellation verification
 
+Name correction: the owner is **Poojaa**. Historical Git identity/configuration excerpts retain their original spelling as evidence; they are not current instructions. See [correction record](AUTHOR_NAME_CORRECTION.md).
+
 Date: 5 December 2026, Asia/Kolkata. Starting point: clean `main` at `5dee37affb9163a67566a9963c3b3178dda942c9`, with Phases 1–4B.2 explicitly approved. This phase implements dedicated public discovery; it does not authorize Phase 6 or deployment.
 
 ## Delivered experience
@@ -131,4 +133,4 @@ Physical devices, Safari/Firefox, actual-browser zoom, full screen-reader announ
 
 Repository-local author/committer is verified before committing as Pooja `<poojaavijayakumar@gmail.com>`, on `main` with the configured private `poojaaxx/InteractUp-Universe` origin. Authorized message: `Build interactive Community Constellation and personalized discovery`. Final normal push/hash equality and working-tree status are verified after commit and reported in the handoff. No global configuration, co-author trailer, history rewrite, secret or generated artifact is included.
 
-Development URLs: http://127.0.0.1:3000/ and http://127.0.0.1:3000/constellation. Leave the development server running. **Stop after Phase 5 for Pooja's visual and functional review; do not proceed to Phase 6 without approval.**
+Development URLs: http://127.0.0.1:3000/ and http://127.0.0.1:3000/constellation. Leave the development server running. **Stop after Phase 5 for Poojaa's visual and functional review; do not proceed to Phase 6 without approval.**

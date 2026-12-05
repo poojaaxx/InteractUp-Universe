@@ -1,6 +1,8 @@
 # Phase 7 - Browser-local Passport, Navigator and connected development journeys
 
-Date: 5 December 2026, Asia/Kolkata. Starting point: clean `main` at `e13141db70a3432fed4d434251ce6e433d615f3e`. Pooja approved Phases 1-6 and authorized this phase's two local product routes, integration, verification and normal private Git push. Stop for review before Phase 8.
+Name correction: the owner is **Poojaa**. Historical Git identity/configuration excerpts retain their original spelling as evidence; they are not current instructions. See [correction record](AUTHOR_NAME_CORRECTION.md).
+
+Date: 5 December 2026, Asia/Kolkata. Starting point: clean `main` at `e13141db70a3432fed4d434251ce6e433d615f3e`. Poojaa approved Phases 1-6 and authorized this phase's two local product routes, integration, verification and normal private Git push. Stop for review before Phase 8.
 
 ## Delivered product and composition
 
@@ -156,4 +158,4 @@ The five-reference catalogue and unknown schedules/terms/availability remain. Cu
 
 Repository-local author/committer: Pooja `<poojaavijayakumar@gmail.com>`, intended private `origin/main`, authorized message `Build Growth Passport and personalized development navigator`. Review full staged contents for secrets/artifacts, push normally and verify matching local/remote hashes and a clean tree at handoff. No global Git change, AI trailer, force push, history rewrite or deployment.
 
-Local URLs: http://127.0.0.1:3000/passport and http://127.0.0.1:3000/navigator; existing homepage, Constellation and audience routes remain. Leave development preview running. **Stop after Phase 7 for Pooja's visual and functional review. Do not start Phase 8 without approval.**
+Local URLs: http://127.0.0.1:3000/passport and http://127.0.0.1:3000/navigator; existing homepage, Constellation and audience routes remain. Leave development preview running. **Stop after Phase 7 for Poojaa's visual and functional review. Do not start Phase 8 without approval.**

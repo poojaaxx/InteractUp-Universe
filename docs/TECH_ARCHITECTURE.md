@@ -1,5 +1,7 @@
 # Technical architecture
 
+Name correction: the owner is **Poojaa**. Historical Git identity/configuration excerpts retain their original spelling as evidence; they are not current instructions. See [correction record](AUTHOR_NAME_CORRECTION.md).
+
 Current stage: authorized Phase 9 competition-readiness audit/refinement and production preparation. See [final audit](PHASE_9_FINAL_AUDIT.md), [deployment checklist](PRODUCTION_DEPLOYMENT_CHECKLIST.md), [demo script](COMPETITION_DEMO_SCRIPT.md) and [submission checklist](SUBMISSION_CHECKLIST.md). No deployment, repository visibility change, final Word submission or Phase 10. Earlier stage notes below are historical.
 
 Phase 8B live development integration and the recorded database/browser workflows are verified, with the Phase 8B development verification gate complete. The owner applied the corrected migration once; real hosted Auth, owner persistence and two-account REST/RPC isolation have passed. Owner-reported SQL results confirm all four tables have RLS, validator checks pass and private RPC execution is authenticated-only. Browser/import/submission evidence and remaining email limitations are recorded in [PHASE_8_VERIFICATION.md](PHASE_8_VERIFICATION.md). Signup email delivery, confirmation and authenticated account access are owner-confirmed; genuine password recovery and rejection of its used link are also owner-confirmed. No Phase 9 or deployment. Natural access-token expiry, server refresh/rotation and denial with a revoked refresh grant passed independently; see the updated verification report. Earlier phase/status notes below are historical.
@@ -61,7 +63,7 @@ The Phase 2 implementation summary above and README are the current installation
 | Playwright + axe integration | Adopt in implementation | Behavioral browser tests and automated accessibility checks |
 | Vitest | Conditional dev dependency | Useful for ranking/validation logic; avoid tests that merely repeat implementation |
 | ESLint + TypeScript checks | Adopt | Explicit scripts for lint and type checking alongside production build |
-| Git/GitHub + Vercel | Git planning push authorized conditionally; website deployment remains future work | Private repository, verified Pooja identity and configured `main` remote required; CI/hosting after implementation authorization |
+| Git/GitHub + Vercel | Git planning push authorized conditionally; website deployment remains future work | Private repository, verified Poojaa identity and configured `main` remote required; CI/hosting after implementation authorization |
 | LLM / vector search | Defer until core website experience is complete | Rules-based Navigator first; no AI service needed for the core |
 
 Primary references reviewed: [Next.js setup](https://nextjs.org/docs/app/getting-started/installation), [Tailwind Next.js integration](https://tailwindcss.com/docs/installation/framework-guides/nextjs), [shadcn Next.js integration](https://ui.shadcn.com/docs/installation/next), [Motion React](https://motion.dev/docs/react), [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/).
@@ -214,7 +216,7 @@ Keep business logic out of route files and shared UI; avoid a generic dumping-gr
 | Supabase project | User-owned account/project, region, Auth URL allowlists, credentials supplied privately | Do not claim persistent registration if unavailable; explicitly label a nonpersistent demo |
 | Auth email | Configure production-capable email delivery/SMTP and test link expiry/redirects | Provider development defaults are not a production delivery guarantee |
 | Vercel project | Authorized repository connection, compatible runtime and environment variables | Preview only until publication authorization; verify plan quotas at setup |
-| GitHub repository | Pooja-owned/approved private remote; configured author and committer identity; no global configuration changes | Git initialized on `main`; supplied `poojaaxx/InteractUp-Universe` origin verified private; local Pooja identity configured. Initial commit/push verification is reported after execution. See AI usage log. |
+| GitHub repository | Poojaa-owned/approved private remote; configured author and committer identity; no global configuration changes | Git initialized on `main`; supplied `poojaaxx/InteractUp-Universe` origin verified private; local Pooja identity configured. Initial commit/push verification is reported after execution. See AI usage log. |
 | Form abuse protection | Shared rate-limit store/provider or equivalent durable mechanism | Add challenge service only if abuse warrants it; accessible alternative required |
 | Content/assets | Approved roster, current offers, logo/photo licenses and contact destination | Typography/abstract design plus clearly labeled demo data if approved |
 | Google Drive / recording / Word export | Final submission destination and permissions; future document/video tooling | Plan only; no upload or sharing performed |

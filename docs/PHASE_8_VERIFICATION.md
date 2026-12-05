@@ -1,5 +1,7 @@
 # Phase 8 - Backend, authentication and prototype workflows
 
+Name correction: the owner is **Poojaa**. Historical Git identity/configuration excerpts retain their original spelling as evidence; they are not current instructions. See [correction record](AUTHOR_NAME_CORRECTION.md).
+
 Date: 5 December 2026, Asia/Kolkata. Starting point: clean `main` at `79aa9ba166460a7032c3d75ffc10e5d093cdd122`. Phases 1-7 approved. This report distinguishes prepared implementation from tested local behavior and live services.
 
 ## Phase 8B development verification - 5 December 2026
@@ -9,7 +11,7 @@ Starting point: clean main at d83f7bf07b9007275025a539fe40bb4b26ec6021. The conf
 
 ### Owner-confirmed email and completed session verification
 
-Pooja confirms genuine signup email receipt, completed email verification and successful /account access with ACCOUNT MODE, her authenticated email displayed and account data loaded. She also confirms signing out, receiving a genuine recovery email in the same browser, reaching /reset-password, setting a password meeting the minimum, rejection of the old password, acceptance of the new password and rejection of the already-used recovery link. These are owner-confirmed results, not an independently recorded mailbox audit. No personal email address, link, token or password was collected. Earlier statements of unverified delivery describe the preceding checkpoint.
+Poojaa confirms genuine signup email receipt, completed email verification and successful /account access with ACCOUNT MODE, her authenticated email displayed and account data loaded. She also confirms signing out, receiving a genuine recovery email in the same browser, reaching /reset-password, setting a password meeting the minimum, rejection of the old password, acceptance of the new password and rejection of the already-used recovery link. These are owner-confirmed results, not an independently recorded mailbox audit. No personal email address, link, token or password was collected. Earlier statements of unverified delivery describe the preceding checkpoint.
 
 The natural-expiry integration workflow passed 17 checks after 3602 seconds of actual wall-clock waiting. The original issued access tokens expired without token/clock/project-setting changes or early refresh requests. A real request through the application proxy refreshed A, rotated both token values, returned a later expiry in updated response cookies, preserved owner identity and private/no-store caching, and succeeded on a following request. B's genuinely revoked refresh grant was denied with HTTP 401 after access expiry, followed by normal guest bootstrap with no private records. Refreshed A then signed out through the application and lost private access. Tokens/cookies stayed in memory; no personal account data was edited. This is a real hosted-service and local-handler workflow using API cookie clients, not an additional browser-UI test.
 

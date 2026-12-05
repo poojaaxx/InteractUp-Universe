@@ -4,7 +4,7 @@ Phase 9 preparation only. No deployment, public-signup certification, repository
 
 ## Decision before any deployment
 
-- [ ] Pooja explicitly approves deployment and the intended Vercel project/account, GitHub integration and final HTTPS origin. Keep GitHub private unless reviewer visibility is separately approved.
+- [ ] Poojaa explicitly approves deployment and the intended Vercel project/account, GitHub integration and final HTTPS origin. Keep GitHub private unless reviewer visibility is separately approved.
 - [ ] Decide whether judges receive guest-only access, owner-managed synthetic demonstration access, or verified public signup. Guest discovery/practice/Passport remain available without account creation.
 - [ ] Confirm the organizer's actual rubric, deadline, video length/format, source visibility and AI disclosure requirements. Internal scores are not organizer approval.
 

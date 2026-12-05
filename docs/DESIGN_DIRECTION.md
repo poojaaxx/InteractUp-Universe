@@ -4,7 +4,7 @@
 
 Date: 3 December 2026. **InteractUp Universe — Your potential. Beyond limits.** Combine the Connected Universe's discoverable relationships with the Human Network's warmth and real participation. The recommended expression is **The Living Weave**: distinct paths becoming useful connections, presented through strong editorial typography, human photography and a purposeful sculptural interface. No planets, starfields, fictional members, cryptocurrency motifs or game interface.
 
-Pooja approved the Living Weave, palette, typography, conditional sections and documented asset strategy for Phase 4A. This supersedes the historical exploration retained later in this file. [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) defines the visual system. Phase 4A now implements the root/navigation and signature hero with native goal controls, procedural matte paths, local fonts and static fallbacks; remaining homepage sections and feature pages are not built. Actual optical refinements, screenshots and measurements are recorded in [PHASE_4A_VERIFICATION.md](PHASE_4A_VERIFICATION.md). This is still a redesign concept, not a claim of official brand ownership or verified operational services.
+Poojaa approved the Living Weave, palette, typography, conditional sections and documented asset strategy for Phase 4A. This supersedes the historical exploration retained later in this file. [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) defines the visual system. Phase 4A now implements the root/navigation and signature hero with native goal controls, procedural matte paths, local fonts and static fallbacks; remaining homepage sections and feature pages are not built. Actual optical refinements, screenshots and measurements are recorded in [PHASE_4A_VERIFICATION.md](PHASE_4A_VERIFICATION.md). This is still a redesign concept, not a claim of official brand ownership or verified operational services.
 
 ## Research: observed identity versus creative proposal
 
@@ -70,7 +70,7 @@ Wireframes: [WIREFRAMES.md](WIREFRAMES.md). Asset/content ownership and fallback
 
 The following text is the earlier exploratory proposal, preserved rather than erased. Its paper/ink/coral/sage tokens and future-deliverable statements are historical. Use the Phase 3 recommendation and linked design system for the current proposal; do not combine the old/new palettes.
 
-Planning refined with Pooja's approved decisions on 3 December 2026. Architecture and core scope are approved; detailed tokens below remain proposed design choices, not measured existing brand tokens. No mockup, page or image asset has been created in this phase.
+Planning refined with Poojaa's approved decisions on 3 December 2026. Architecture and core scope are approved; detailed tokens below remain proposed design choices, not measured existing brand tokens. No mockup, page or image asset has been created in this phase.
 
 ## Creative thesis: connected people, visible possibilities
 

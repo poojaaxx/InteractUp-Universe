@@ -1,6 +1,8 @@
 # Phase 6 — Dedicated audience experiences and participation journeys
 
-Reviewed 5 December 2026, Asia/Kolkata. Starting point: clean `main` at `1c19d9054469f4d96a4b34429bd65a2976dbf87e`. Pooja approved Phases 1–5 and authorized this phase's six audience guides, local interactions, tests, documentation and normal private push. No Phase 7 or deployment is authorized.
+Name correction: the owner is **Poojaa**. Historical Git identity/configuration excerpts retain their original spelling as evidence; they are not current instructions. See [correction record](AUTHOR_NAME_CORRECTION.md).
+
+Reviewed 5 December 2026, Asia/Kolkata. Starting point: clean `main` at `1c19d9054469f4d96a4b34429bd65a2976dbf87e`. Poojaa approved Phases 1–5 and authorized this phase's six audience guides, local interactions, tests, documentation and normal private push. No Phase 7 or deployment is authorized.
 
 ## Delivered routes and visual decisions
 
@@ -119,4 +121,4 @@ Physical devices, Safari/Firefox, actual-browser zoom, comprehensive screen-read
 
 Repository-local author/committer must remain Pooja `<poojaavijayakumar@gmail.com>`, private configured `origin/main`, exact commit message `Build dedicated audience experiences and participation journeys`. Final normal push, local/remote hash equality and clean-tree status are checked after commit and reported in the handoff. No global configuration, co-author trailer, history rewrite, secret or generated artifact is committed.
 
-Running local entry: http://127.0.0.1:3000/ and all six `/for/...` routes; Constellation remains http://127.0.0.1:3000/constellation. Leave development preview running. **Stop after Phase 6 for Pooja's visual and functional review. Do not start Phase 7 without approval.**
+Running local entry: http://127.0.0.1:3000/ and all six `/for/...` routes; Constellation remains http://127.0.0.1:3000/constellation. Leave development preview running. **Stop after Phase 6 for Poojaa's visual and functional review. Do not start Phase 7 without approval.**

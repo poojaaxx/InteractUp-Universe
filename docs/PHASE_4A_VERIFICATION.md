@@ -1,5 +1,7 @@
 # Phase 4A — visual foundation and Living Weave hero
 
+Name correction: the owner is **Poojaa**. Historical Git identity/configuration excerpts retain their original spelling as evidence; they are not current instructions. See [correction record](AUTHOR_NAME_CORRECTION.md).
+
 Date: 3 December 2026, Asia/Kolkata. Scope: approved design system/root layout, responsive navigation, H01 signature hero and three goal choices only. No additional homepage sections, product workflows, live Supabase or deployment.
 
 ## Starting state and authorization
@@ -81,7 +83,7 @@ All paths are local and ignored by Git. Relative to repository root:
 | Reduced motion | `test-results/phase-4a/reduced-motion.png` |
 | Unavailable WebGL | `test-results/phase-4a/webgl-unavailable.png` |
 
-Reviewed actual images for typography, word separation, clipping, gaps, alignment, path distinction and visible selected states. The endpoint seam, tablet overflow and tiny overlapping mobile art caption were corrected. The final captures show a readable two-line heading, three distinct broad paths, a clear single action and vertically arranged mobile goal controls. The mobile menu is an opaque panel with a separate backdrop, not a glass navigation layer. Subjective competition quality remains for Pooja's review; no awards or conversion validation is implied.
+Reviewed actual images for typography, word separation, clipping, gaps, alignment, path distinction and visible selected states. The endpoint seam, tablet overflow and tiny overlapping mobile art caption were corrected. The final captures show a readable two-line heading, three distinct broad paths, a clear single action and vertically arranged mobile goal controls. The mobile menu is an opaque panel with a separate backdrop, not a glass navigation layer. Subjective competition quality remains for Poojaa's review; no awards or conversion validation is implied.
 
 ## Limits and handoff
 
@@ -94,4 +96,4 @@ Reviewed actual images for typography, word separation, clipping, gaps, alignmen
 
 ## Subsequent visual refinement
 
-This report preserves the Phase 4A baseline and its measured results. Pooja approved the technical foundation and requested visual refinement after manual review; it did not constitute final visual approval. Phase 4A.1 replaces the ring-like geometry and refines composition, interaction and mobile density. See [PHASE_4A1_VERIFICATION.md](PHASE_4A1_VERIFICATION.md) for current evidence, comparisons and remaining limits.
+This report preserves the Phase 4A baseline and its measured results. Poojaa approved the technical foundation and requested visual refinement after manual review; it did not constitute final visual approval. Phase 4A.1 replaces the ring-like geometry and refines composition, interaction and mobile density. See [PHASE_4A1_VERIFICATION.md](PHASE_4A1_VERIFICATION.md) for current evidence, comparisons and remaining limits.

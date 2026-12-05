@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("homepage sections, footer and every internal anchor have real destinations", async ({ page }) => {
   await page.goto("/");
   for (const id of ["audience", "ecosystem", "opportunities", "practice", "passport", "about", "institutions", "companies"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
-  await expect(page.getByRole("contentinfo")).toContainText("independent competition redesign by Pooja");
+  await expect(page.getByRole("contentinfo")).toContainText("independent competition redesign by Poojaa");
   const broken = await page.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.getAttribute("href")!).filter(href => !document.getElementById(href.slice(1))));
   expect(broken).toEqual([]);
   const mobileTrigger = page.getByRole("button", { name: "Open navigation" });

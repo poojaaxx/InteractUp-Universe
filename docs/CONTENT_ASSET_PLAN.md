@@ -1,6 +1,6 @@
 # Content and asset plan
 
-Phase 3 asset inventory, reviewed 3 December 2026 and retained below for provenance. The research phase acquired no production media/fonts; its ignored original-site screenshot is not a licensed redesign asset. Pooja subsequently approved this strategy for Phase 4A. Current acquisitions/creations are listed here; pending photo/content/partner permissions below remain unresolved rather than assumed approved.
+Phase 3 asset inventory, reviewed 3 December 2026 and retained below for provenance. The research phase acquired no production media/fonts; its ignored original-site screenshot is not a licensed redesign asset. Poojaa subsequently approved this strategy for Phase 4A. Current acquisitions/creations are listed here; pending photo/content/partner permissions below remain unresolved rather than assumed approved.
 
 ## Phase 4A acquisition and creation record
 

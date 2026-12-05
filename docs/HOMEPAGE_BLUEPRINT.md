@@ -179,7 +179,7 @@ The earlier H01 layout table is a design starting point. The implemented hero no
 
 ## Phase 4B implementation reconciliation
 
-Pooja approved Phases 4A/4A.1 and authorized the complete homepage. The current order is the retained hero, audience index/panel, separate ecosystem preview, illustrated initiative journal, usable practice, illustrative/local-demo Passport, editorial human invitation, institutional/company split, closing/footer. Audience and ecosystem are distinct compositions for readability, superseding the initial merged-module count. No unsupported testimonial/photo/impact section was filled with invented evidence.
+Poojaa approved Phases 4A/4A.1 and authorized the complete homepage. The current order is the retained hero, audience index/panel, separate ecosystem preview, illustrated initiative journal, usable practice, illustrative/local-demo Passport, editorial human invitation, institutional/company split, closing/footer. Audience and ecosystem are distinct compositions for readability, superseding the initial merged-module count. No unsupported testimonial/photo/impact section was filled with invented evidence.
 
 Actions now reach functional homepage anchors. Five observed source references carry provenance/caveats and proposed goal/audience tags; there is no invented upcoming schedule. The speaking timer and one local demo milestone are implemented, superseding their earlier future-only specification. The full authenticated Passport, dedicated map/audience pages and live workflows remain deferred. [Actual Phase 4B behavior, screenshots, tests and performance](PHASE_4B_VERIFICATION.md).
 

@@ -64,7 +64,7 @@ Use the inventory above as the factual baseline. The following are **proposed im
 
 ## Research still needed
 
-Planning refinement: Pooja has approved the architecture and core scope, with premium original visuals, meaningful immersive interactions and accessible/mobile/performance parity as joint priorities. This approval does not resolve the evidence limits above. Use verified InteractUp content wherever available; label demo content and never present a demo submission as an actual registration confirmation. Begin with one signature 3D experience and add further interactions only when they provide meaningful value. No new live-site audit was conducted during this refinement.
+Planning refinement: Poojaa has approved the architecture and core scope, with premium original visuals, meaningful immersive interactions and accessible/mobile/performance parity as joint priorities. This approval does not resolve the evidence limits above. Use verified InteractUp content wherever available; label demo content and never present a demo submission as an actual registration confirmation. Begin with one signature 3D experience and add further interactions only when they provide meaningful value. No new live-site audit was conducted during this refinement.
 
 - Obtain official challenge rubric, deadline, video/file requirements, judging criteria and AI policy.
 - Ask the owner for the approved initiative roster, active event data, brand assets and reuse permissions.

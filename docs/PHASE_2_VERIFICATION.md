@@ -1,5 +1,7 @@
 # Phase 2 — implementation and verification
 
+Name correction: the owner is **Poojaa**. Historical Git identity/configuration excerpts retain their original spelling as evidence; they are not current instructions. See [correction record](AUTHOR_NAME_CORRECTION.md).
+
 Date: 3 December 2026, Asia/Kolkata. Scope: project initialization and frontend foundation only. This report records executed local checks; it does not claim deployed, functional community features or hosted CI success.
 
 ## Starting state

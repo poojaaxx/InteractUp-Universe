@@ -1,5 +1,7 @@
 # Phase 4B.2 — focused homepage refinement
 
+Name correction: the owner is **Poojaa**. Historical Git identity/configuration excerpts retain their original spelling as evidence; they are not current instructions. See [correction record](AUTHOR_NAME_CORRECTION.md).
+
 Date: 3 December 2026, Asia/Kolkata. Starting application commit: `5f66cab4dfefbf569eb7dbbbff15fe07f94292bb`. The pending Phase 4B.1 audit and log were explicitly approved for inclusion. The [original audit](PHASE_4B_VISUAL_AUDIT.md) is preserved as a historical record.
 
 ## Outcome and boundaries
@@ -164,7 +166,7 @@ Mobile is still a substantial long page; inline wayfinding is not persistent. So
 
 Physical devices, Safari/Firefox, full screen-reader behavior, actual-browser zoom, field responsiveness and production service/security audits remain outstanding. No completion claim is made for those environments or future backend features.
 
-**Ready to propose Phase 5 after Pooja's review.** The specific refinement blockers are resolved. Build the Full Community Constellation as progressive enhancement of the same accessible, verified catalogue and preserve the new state/handoff contract. Confirm meaningful catalogue relationships before expanding the graph. No Phase 5 implementation is authorized by this report.
+**Ready to propose Phase 5 after Poojaa's review.** The specific refinement blockers are resolved. Build the Full Community Constellation as progressive enhancement of the same accessible, verified catalogue and preserve the new state/handoff contract. Confirm meaningful catalogue relationships before expanding the graph. No Phase 5 implementation is authorized by this report.
 
 ## Git handoff
 

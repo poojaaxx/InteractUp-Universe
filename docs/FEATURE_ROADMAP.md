@@ -4,7 +4,7 @@ Current stage: authorized Phase 9 competition-readiness audit/refinement and pro
 
 Phase 8B live development integration and the recorded database/browser workflows are verified, with the Phase 8B development verification gate complete. The owner applied the corrected migration once; real hosted Auth, owner persistence and two-account REST/RPC isolation have passed. Owner-reported SQL results confirm all four tables have RLS, validator checks pass and private RPC execution is authenticated-only. Browser/import/submission evidence and remaining email limitations are recorded in [PHASE_8_VERIFICATION.md](PHASE_8_VERIFICATION.md). Signup email delivery, confirmation and authenticated account access are owner-confirmed; genuine password recovery and rejection of its used link are also owner-confirmed. No Phase 9 or deployment. Natural access-token expiry, server refresh/rotation and denial with a revoked refresh grant passed independently; see the updated verification report. Earlier phase/status notes below are historical.
 
-Status: Phases 1–4A.1 are complete and approved; Phase 4B implements the complete homepage and functional local interactions. Await Pooja's visual and functional review before dedicated product routes, backend, authentication or deployment. See [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md).
+Status: Phases 1–4A.1 are complete and approved; Phase 4B implements the complete homepage and functional local interactions. Await Poojaa's visual and functional review before dedicated product routes, backend, authentication or deployment. See [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md).
 
 The original estimates below describe a broader roadmap, not automatic authorization or the user's current phase numbering. Phase 2 delivered the foundation without detail routes, test auth or durable saves; see [PHASE_2_VERIFICATION.md](PHASE_2_VERIFICATION.md). Phase 3 defined the now-approved visual/experience package; Phase 4A implements its hero/navigation subset. Approval for later work remains explicit, not implied by the broader roadmap.
 
@@ -126,7 +126,7 @@ The following deliverables come from the user's supplied checklist. Organizer-sp
 | Required artifact | Future contents | Validation before delivery |
 | --- | --- | --- |
 | Live website link | Authorized Vercel deployment; demo/official status clear | Test incognito, mobile, deep links and real auth redirects |
-| GitHub source | README, reproducible setup, lockfile, environment-variable names only, license/credits, tests | Keep private during development; verify any later reviewer-access requirement with Pooja; clean setup/build, no credentials or real data |
+| GitHub source | README, reproducible setup, lockfile, environment-variable names only, license/credits, tests | Keep private during development; verify any later reviewer-access requirement with Poojaa; clean setup/build, no credentials or real data |
 | Walkthrough video | Problem → design → student journey → institution/company journey → list/3D parity → limitations | Clear audio/captions; hide credentials and personal data; confirm organizer duration/format |
 | Project documentation | Overview, audit, architecture, schema/API outline, setup, test evidence, limitations and operations handoff | Distinguish implemented/tested/proposed features; working links |
 | Technologies and AI disclosure | Actual dependency versions, services, asset licenses and human/AI contributions | Reconcile with source, lockfile, asset records and AI log |
@@ -143,7 +143,7 @@ Planning/foundation/design commits are pushed. Phase 4A adds only the root/visua
 
 ## Current Phase 4B gate
 
-The complete homepage and its functional local discovery/practice/Passport-preview interactions are implemented after explicit approval of 4A/4A.1. Source-linked references and honest schedule states replace placeholders; actual registration/authenticated Passport/dedicated map and audience pages remain deferred. Stop for Pooja's visual and functional review, using [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md). No deployment or backend phase is authorized by completion of this gate.
+The complete homepage and its functional local discovery/practice/Passport-preview interactions are implemented after explicit approval of 4A/4A.1. Source-linked references and honest schedule states replace placeholders; actual registration/authenticated Passport/dedicated map and audience pages remain deferred. Stop for Poojaa's visual and functional review, using [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md). No deployment or backend phase is authorized by completion of this gate.
 
 ## Phase 5 status — 5 December 2026
 

@@ -1,6 +1,8 @@
 # Phase 4B — complete homepage verification
 
-Date: 3 December 2026, Asia/Kolkata. Starting point: clean main at `b0958ce1e37d090c372ff55c11c86e8e2db0f2ca`, after Pooja's explicit visual approval of Phases 4A/4A.1. Scope is the complete homepage with functional local interactions. No dedicated discovery/audience pages, production accounts, backend, registration/enquiry delivery, AI API or deployment.
+Name correction: the owner is **Poojaa**. Historical Git identity/configuration excerpts retain their original spelling as evidence; they are not current instructions. See [correction record](AUTHOR_NAME_CORRECTION.md).
+
+Date: 3 December 2026, Asia/Kolkata. Starting point: clean main at `b0958ce1e37d090c372ff55c11c86e8e2db0f2ca`, after Poojaa's explicit visual approval of Phases 4A/4A.1. Scope is the complete homepage with functional local interactions. No dedicated discovery/audience pages, production accounts, backend, registration/enquiry delivery, AI API or deployment.
 
 ## Implemented journey and art direction
 
@@ -15,7 +17,7 @@ The homepage continues through these distinct compositions:
 5. Passport: a paper-like illustrative preview with three selectable explanatory steps, selected-goal context and one genuine local timer-completion demonstration milestone.
 6. Human context: original coral conversation artwork and an editorial invitation about listening/sharing, rather than an invented person or testimonial.
 7. Collaboration: separate institutional and company/brand articles, published programme information and verified external contact actions.
-8. Closing and footer: lime typography, lightweight path continuity, useful anchor navigation, official links, Pooja's project attribution and local-data/accessibility information.
+8. Closing and footer: lime typography, lightweight path continuity, useful anchor navigation, official links, Poojaa's project attribution and local-data/accessibility information.
 
 Audience and ecosystem were separated from the early merged H02 sketch to keep six audience choices and a labeled network readable. The user-approved Phase 4B brief explicitly requests both. The original wireframes remain historical design references, not screenshots of the implemented page. No filler social-proof, counters, photos or testimonials were added.
 
@@ -106,4 +108,4 @@ The helper visually exercises controls and records page/console errors. Screensh
 
 No independently audited programme operations, confirmed schedule, media permissions, event registrations, real enquiries or full Passport exists. Content-owner roster/recommendation review and official media rights remain future requirements before public production use. SVG illustrations are original abstractions, not photographs. LocalStorage can be cleared/blocked and the demo has no cross-device account or trusted achievement enforcement. Preference changes are explicit, not profiling.
 
-Current verification uses desktop/mobile Chromium emulation and SwiftShader software WebGL; physical devices, Safari, full screen-reader/WCAG audit and field Core Web Vitals remain unverified. Known dependency/capture warnings are documented with the measurements; zero errors is not a claim of zero warnings. No deployment, new dependency, lockfile or Supabase service change. Git author/committer must remain Pooja; final commit/push/hash/clean-tree checks are reported after the exact authorized commit. Leave `http://127.0.0.1:3000` running and stop after Phase 4B for Pooja's visual and functional review.
+Current verification uses desktop/mobile Chromium emulation and SwiftShader software WebGL; physical devices, Safari, full screen-reader/WCAG audit and field Core Web Vitals remain unverified. Known dependency/capture warnings are documented with the measurements; zero errors is not a claim of zero warnings. No deployment, new dependency, lockfile or Supabase service change. Git author/committer must remain Pooja; final commit/push/hash/clean-tree checks are reported after the exact authorized commit. Leave `http://127.0.0.1:3000` running and stop after Phase 4B for Poojaa's visual and functional review.

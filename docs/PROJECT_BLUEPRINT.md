@@ -2,7 +2,7 @@
 
 Current implementation: Phase 8A account/backend preparation, with guest mode preserved. Supabase configuration is missing; Phase 8B live integration is blocked and not claimed. See [PHASE_8_VERIFICATION.md](PHASE_8_VERIFICATION.md) and [SUPABASE_SETUP.md](SUPABASE_SETUP.md). No Phase 9 or deployment. Earlier phase/status notes below remain historical.
 
-Status: Phase 4B complete homepage is implemented after Pooja's approval of the creative package and refined Confluence hero. Working homepage anchors replace availability dialogs; discovery, practice and labeled local Passport activity run without a backend. Dedicated routes, authentication, real registration/enquiry delivery and deployment remain future scope. [Current verification](PHASE_4B_VERIFICATION.md); [original-site evidence](WEBSITE_AUDIT.md).
+Status: Phase 4B complete homepage is implemented after Poojaa's approval of the creative package and refined Confluence hero. Working homepage anchors replace availability dialogs; discovery, practice and labeled local Passport activity run without a backend. Dedicated routes, authentication, real registration/enquiry delivery and deployment remain future scope. [Current verification](PHASE_4B_VERIFICATION.md); [original-site evidence](WEBSITE_AUDIT.md).
 
 Approved Phase 3 design: [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) and its linked system/homepage/storyboard/assets/wireframes preserve this sitemap and data-integrity contract. It merges overlapping homepage modules into eight purposeful sections, defines six optional audience choices and separates goal-level hero art from a future full discovery map. Phase 4B completes the homepage subset; the wider product plan does not authorize live data collection or imply dedicated routes and authenticated workflows exist.
 
@@ -104,7 +104,7 @@ The approved hero now leads into a complete homepage: optional six-audience disc
 
 ## Phase 5 canonical discovery route
 
-Pooja approved `/constellation` for the dedicated Community Constellation. It supersedes the proposed `/explore` pathname for the implemented map/directory feature; no duplicate route is introduced. Public discovery now combines one shared source-linked catalogue, explicit search/filter/selection URLs, sculptural SVG/HTML and directory parity, detail/related references and contextual homepage practice/organization actions. Existing approved homepage journeys are retained. Dedicated audience pages, authentication, live participation and deployment remain outside Phase 5. See [verification](PHASE_5_VERIFICATION.md) and [catalogue provenance](INITIATIVE_CATALOGUE.md).
+Poojaa approved `/constellation` for the dedicated Community Constellation. It supersedes the proposed `/explore` pathname for the implemented map/directory feature; no duplicate route is introduced. Public discovery now combines one shared source-linked catalogue, explicit search/filter/selection URLs, sculptural SVG/HTML and directory parity, detail/related references and contextual homepage practice/organization actions. Existing approved homepage journeys are retained. Dedicated audience pages, authentication, live participation and deployment remain outside Phase 5. See [verification](PHASE_5_VERIFICATION.md) and [catalogue provenance](INITIATIVE_CATALOGUE.md).
 
 ## Phase 6 dedicated audience journeys
 
@@ -114,13 +114,13 @@ Route audience is an editorial viewing context, not a saved identity. Opening a 
 
 ## Phase 7 local development product
 
-Pooja approved `/passport` and `/navigator` on 5 December 2026. Passport is now a complete browser-local journal for explicit actions, saved catalogue references, informed-save reflections and one editable development plan. Navigator is a deterministic planner over the existing catalogue/matching logic, not an AI chat interface. No account or service delivery is implied. Existing approved compositions remain; only navigation, save/review controls, timer integration and product entrances are added. [Verification](PHASE_7_VERIFICATION.md).
+Poojaa approved `/passport` and `/navigator` on 5 December 2026. Passport is now a complete browser-local journal for explicit actions, saved catalogue references, informed-save reflections and one editable development plan. Navigator is a deterministic planner over the existing catalogue/matching logic, not an AI chat interface. No account or service delivery is implied. Existing approved compositions remain; only navigation, save/review controls, timer integration and product entrances are added. [Verification](PHASE_7_VERIFICATION.md).
 
 Public preference URLs remain separate from private local records. Saved plans snapshot their context; changing browsing choices preserves them and history. Replacement is explicit. Individuals receive discovery/practice/reflection/continue steps; institutions and companies receive information/preparation/decision paths with self-report labels, never student-practice requirements. Phase 8 remains unauthorized.
 
 
 ## Phase 8A - account and prototype participation preparation
 
-Pooja authorized the staged backend phase on 5 December 2026. New routes: `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password`, `/account`, `/privacy` and `/participate` with distinct participation/institution/company forms. Approved pages gain only account/prototype entrances, mode disclosures and storage integration. Discovery never requires registration. No live service is configured; forms explain their unavailable status and the existing local product remains functional.
+Poojaa authorized the staged backend phase on 5 December 2026. New routes: `/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password`, `/account`, `/privacy` and `/participate` with distinct participation/institution/company forms. Approved pages gain only account/prototype entrances, mode disclosures and storage integration. Discovery never requires registration. No live service is configured; forms explain their unavailable status and the existing local product remains functional.
 
 Signed-in account storage is prepared for future actions; guest originals remain separate until consented import, with a separate note-upload decision. Existing IDs win import collisions; plan/preferences replacement is explicit. Prototype requests are stored only within this competition app, not delivered to InteractUp, and never imply availability/registration/partnership/review. Account controls prepare own-request withdrawal/deletion, confirmed application-data clearing and clear login-identity deletion limitations. [Phase 8A evidence and Phase 8B blocker](PHASE_8_VERIFICATION.md). No Phase 9/deployment.
