@@ -1,6 +1,6 @@
 # Submission checklist ? preparation, not submission
 
-Phase 9 ends before deployment, final Word creation, final walkthrough or external submission/sharing.
+Phase 9 ended before deployment. Phase 10A now authorizes the restricted guest release described below; final Word/video creation and external submission/sharing remain deferred.
 
 ## Owner/organizer decisions still required
 
@@ -23,3 +23,7 @@ Phase 9 ends before deployment, final Word creation, final walkthrough or extern
 - [ ] Create the mandatory Word document only after final hosted URL and walkthrough are available; render/review every page. Include problem/research, concept, audiences, original-versus-existing features, architecture/schema, actual validation, limitations, asset/source credits and accurate AI disclosure.
 - [ ] Prepare any required Drive folder/index; obtain explicit destination/sharing approval and verify reviewer access. No external folder, sharing or submission is authorized by Phase 9.
 - [ ] Verify final links, commit hash, privacy, document/video availability and organizer-specific checklist before an explicit submission action.
+
+## Phase 10A selected release, 6 December 2026
+
+Poojaa approved a free Vercel Hobby guest demonstration with an assigned vercel.app domain and private authenticated testing. SMTP, an owned sender domain and public account/privacy operations are not configured. Keep both Supabase variables absent in hosted environments, new Supabase signups disabled, and existing local integration/confirmation/password protections intact. Verify actual anonymous access to the assigned Production domain before placing it in submission materials; a generated protected preview URL is unsuitable for judges. See [current deployment verification](PHASE_10_DEPLOYMENT_VERIFICATION.md) and [the runbook](PRODUCTION_DEPLOYMENT_CHECKLIST.md#phase-10a-restricted-free-release-runbook). No hosted URL or hosted test result is yet available. The final Word document, final competition video, external submission/sharing and repository visibility change remain unauthorized. All new attribution and Git work use Poojaa.

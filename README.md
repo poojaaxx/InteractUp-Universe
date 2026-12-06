@@ -1,5 +1,7 @@
 # InteractUp Universe
 
+Current stage: Phase 10A restricted free Vercel guest-release preparation, authorized by **Poojaa** on 6 December 2026. No hosted URL is verified yet. Public hosted environments omit both Supabase variables; the existing authenticated integration stays private/local. See [deployment status](docs/PHASE_10_DEPLOYMENT_VERIFICATION.md) and [step-by-step dashboard runbook](docs/PRODUCTION_DEPLOYMENT_CHECKLIST.md#phase-10a-restricted-free-release-runbook). Final Word/video and submission remain deferred; earlier phase notes below are historical.
+
 Project owner and author: **Poojaa**. Historical Git identities are explained in [the name-correction record](docs/AUTHOR_NAME_CORRECTION.md).
 
 A competition redesign project for InteractUp. Phase 5 adds the Community Constellation: a woven SVG/HTML landscape and accessible directory at `/constellation`, with shared source-linked initiatives, search/filters, contextual details and continued homepage journeys. The approved Living Weave homepage, optional practice and local Passport demo remain. This is an independent redesign preview, not the official platform or a registration service. The following phase notes describe the progression; Phase 8B records backend verification and Phase 9 records current audit results. Deployment remains deferred.
@@ -45,16 +47,11 @@ No new dependencies were introduced in Phase 4A. No Lenis, LLM SDK, shadcn gener
 
 ## Environment configuration
 
-No environment file is needed to run the app. If preparing a future integration, copy `.env.example` to `.env.local` and later set both:
+Guest exploration runs without credentials. The existing private local integration uses the three blank configuration fields documented in .env.example; real values belong only in ignored .env.local. Preserve that file rather than overwriting it. Account authentication, consented import, owner persistence and prototype requests were verified in [Phase 8](docs/PHASE_8_VERIFICATION.md); these are prototype storage workflows, not official registration or external enquiry delivery.
 
-```dotenv
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-```
+The selected public Vercel guest release must omit BOTH NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in hosted environments. Set Production SITE_URL to the actual assigned approved HTTPS origin after Vercel assigns it. Do not guess a hostname or upload local/test environment files. The server rejects Vercel configuration with missing/local/non-HTTPS SITE_URL; local credential-free use still defaults to http://127.0.0.1:3000.
 
-These are public browser configuration values. Never use a service-role/secret key here. Both blank means disabled; partially configured or invalid values produce a clear configuration error only when a Supabase factory is invoked. No client is constructed or request made at module import or by the hero/navigation.
-
-Supabase helpers return `null` when disabled, so future callers must explicitly handle missing configuration. They are not an authentication implementation. The server helper's cookie writes require a Route Handler or Server Action context; session refresh in Server Components requires the future approved auth/proxy integration. Do not assume these factories authorize access or enforce database policies. No schema, RLS rules, live credentials or generated database types exist yet.
+Local authenticated testing retains the existing project URL/publishable key and exact local SITE_URL. Supabase new signups are now disabled; existing users, email confirmation, password requirements and RLS remain. No service-role key, database password, synthetic user password or SMTP secret belongs in frontend/Vercel configuration. Partial Supabase configuration fails validation. Public guest hosting needs no new Supabase redirect URLs; preserve the existing local allowlist. See [exact environment scopes and dashboard steps](docs/PRODUCTION_DEPLOYMENT_CHECKLIST.md#phase-10a-restricted-free-release-runbook).
 
 ## Quality commands
 

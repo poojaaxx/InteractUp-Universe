@@ -2,6 +2,8 @@
 
 ## Current authorization
 
+Phase 10A is explicitly authorized by Poojaa on 6 December 2026 (Asia/Kolkata). Prepare a free Vercel Hobby release from private origin/main using its assigned vercel.app origin. The owner selected restricted public guest exploration with private authenticated testing: public Production must omit both Supabase variables; retain the existing local integration and keep signup confirmation/password/RLS controls intact. Guide owner-only account/dashboard actions; stop at missing Vercel access/origin or unverified protection gates. No paid services, domain purchase, repository visibility change, final Word/video or external submission. Preserve the corrected Poojaa author and committer name; older brief identity/hash references do not undo the name-correction commit. Earlier phase authorizations below are historical.
+
 Current task: owner-name correction only, explicitly authorized by Poojaa. Correct current attribution, preserve identifiers and historical technical evidence, use repository-local Poojaa author/committer with the existing email, commit `Correct project author name and attribution`, push normally to private origin/main, then stop. No Phase 10 or deployment is authorized.
 
 Phase 9 is explicitly authorized by Poojaa on 5 December 2026 (Asia/Kolkata): audit the complete rendered application, refine existing UX/account navigation, preserve approved features and security, verify browsers/accessibility/responsiveness/live workflows/performance, prepare production and competition documentation, then commit/push normally to private origin/main and stop. Do not deploy, change repository visibility, create the final Word submission or start Phase 10. Earlier authorization/preparation notes below are historical records.

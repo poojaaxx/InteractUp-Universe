@@ -1,6 +1,6 @@
 # Production deployment checklist
 
-Phase 9 preparation only. No deployment, public-signup certification, repository visibility change or unknown-domain redirect update has been performed. Keep the local preview working. Reviewed 5 December 2026, Asia/Kolkata.
+Current status, 6 December 2026: Phase 10A free restricted guest deployment is authorized; Vercel Hobby account is owner-confirmed ready; project import/origin configuration is pending. Use the Phase 10A runbook below. No deployment, public-signup certification or repository visibility change has been performed. Earlier Phase 9 checklist gates remain context and are superseded where the selected guest-only release explicitly differs.
 
 ## Decision before any deployment
 
@@ -55,3 +55,34 @@ Sources reviewed 5 December 2026: [Supabase SMTP restrictions](https://supabase.
 - [ ] Obtain content/brand permissions and confirm current programme availability before presenting any official offering. Existing original SVGs/procedural 3D and licensed local fonts are the permission-safe art strategy; no claimed member photos, partnerships or testimonials.
 - [ ] Run deployed deep links, forms, mobile/landscape, keyboard/reduced-motion, errors, public cache behavior, private isolation and measured performance. Test actual Safari/physical devices and screen readers where practical; Playwright WebKit is not that evidence.
 - [ ] After separate deployment approval and remote verification, proceed to the final Phase 10 walkthrough and submission artifacts. No final Word document is created in Phase 9.
+
+## Phase 10A restricted free release runbook
+
+Current authorization, 6 December 2026: Poojaa approved free Vercel Hobby deployment with an assigned vercel.app domain, **public guest mode and private authenticated testing**. This supersedes the earlier no-deployment phase boundary above. The existing Vercel Hobby account is owner-confirmed ready and linked to GitHub poojaaxx; project import/deployment has not occurred. [Current verification](PHASE_10_DEPLOYMENT_VERIFICATION.md).
+
+1. Use the existing owner-confirmed Vercel Hobby account connected to GitHub poojaaxx, which owns InteractUp-Universe. Retain personal/Hobby use for this independent noncommercial competition prototype. Do not start a Pro trial, enter a paid plan or buy a domain. Hobby eligibility is subject to Vercel's current terms/quotas; this is not an official commercial InteractUp launch.
+2. Dashboard > Add New > Project > Import Git Repository. If the private repository is absent, configure/install the Vercel GitHub App for the owner with access to **only** InteractUp-Universe. Keep GitHub private. Do not create another repository or application.
+3. Project name interactup-universe; Next.js preset; root ./; Node 24.x; install npm ci (including build-time devDependencies), build npm run build, default framework output. The root package engines/lockfile are authoritative; do not upgrade libraries or use static export. Production branch is main (confirm Settings > Git / Environments after import). Keep Automatically expose System Environment Variables enabled so Vercel supplies its VERCEL marker to the build/runtime.
+4. For the public guest release, leave NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY **absent in every hosted environment**, including inherited/shared variables. Do not upload/import environment files. Do not add synthetic user passwords, SMTP secrets, service-role keys or database passwords. Their existing local values remain untouched.
+5. SITE_URL must be the **actual assigned and owner-approved HTTPS Production origin**. If Vercel displays the assigned domain before deployment, copy that origin exactly. If it is unavailable until import, attempt the initial build without SITE_URL: this app deliberately rejects a Vercel build without it, leaving a created project with no successful public application. Open that project's Settings > Domains, copy the assigned production domain, and set Settings > Environment Variables > SITE_URL for **Production**. No path, trailing route, query/hash/userinfo or localhost. Do not invent the hostname or use an unrelated example domain.
+6. Redeploy main at the prepared release commit after saving SITE_URL (environment changes require a rebuild). If project-name availability changes the assigned domain, use the one Vercel actually lists. Do not change local .env.local or Supabase Site URL for this guest-only deployment. Supabase's existing local /auth/callback, /auth/recovery and /auth/confirm allowlist remains unchanged.
+7. Settings > Deployment Protection: retain free Vercel Authentication / Standard Protection for preview/generated deployment URLs. The Production domain is public under this setting. Do not enable paid Password Protection, a trial/add-on, bypass tokens or a shared public test login. Keep Preview Supabase variables absent; private authenticated testing remains local. Any later authenticated Preview requires independent protection verification and exact SITE_URL/callbacks for that private origin; it must never be promoted/aliased onto the public guest domain.
+8. Open the **Production domain** anonymously/incognito. Confirm no Vercel account is required, all guest features work, signup is explicitly unavailable, request actions are disabled, and no private records/session appear. Send only the public HTTPS domain, deployed Git hash and sanitized build outcome back for independent hosted verification. Never share dashboard cookies, access tokens, environment screenshots or actual Auth email links.
+
+### Environment scope for the selected release
+
+| Variable | Production guest deployment | Existing private local testing |
+| --- | --- | --- |
+| NEXT_PUBLIC_SUPABASE_URL | Unset | Preserve existing private local configuration |
+| NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY | Unset | Preserve existing private local configuration |
+| SITE_URL | Actual approved assigned HTTPS Production origin | Preserve http://127.0.0.1:3000 |
+
+Both Supabase variables must be absent together; partial configuration fails validation. No new application environment variable is required. The VERCEL platform marker used by the guard is supplied by Vercel, not a credential to configure. Do not expose NEXT_PUBLIC values as confidential secrets: if later enabled, publishable configuration is intentionally public and must be protected by RLS. For this release it is omitted altogether.
+
+### Signup and future authenticated hosting
+
+Owner disabled Allow new users to sign up in the existing Supabase project; the public Auth settings independently confirmed disabled signup while email/password and confirmation remain enabled. Existing users still sign in privately. SMTP is not needed for the guest demonstration. Do not add judges to the Supabase organization or disable email confirmation to bypass mail restrictions.
+
+Before a future public account release, resolve approved SMTP/sender and privacy/deletion/contact/retention requirements, then re-enable signup deliberately and test a controlled external mailbox. Brevo Free offers 300/day but its unverified/free-sender rewriting is temporary; official transactional setup calls for domain authentication. Resend's test domain cannot establish arbitrary-recipient delivery; use an owned verified domain if that option becomes available. No paid service or domain is required/purchased for the current guest release. Full comparison and sources are in the verification report.
+
+Only after a real authenticated hosting origin is approved: set that origin as Supabase Site URL, add its exact /auth/callback, /auth/recovery and /auth/confirm URLs, retain local entries, avoid wildcards, set the matching environment SITE_URL and rebuild. Verify HTTPS Secure/HttpOnly/SameSite cookies, no-store/private caching, getUser/RLS isolation, recovery and sign-out. These hosted account checks do not apply to the intentionally disconnected guest deployment and are not marked passed.
