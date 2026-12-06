@@ -37,3 +37,11 @@ Hosted evidence is recorded: 213 Chromium tests passed with one intentional mobi
 ## Phase 10B focused follow-up
 
 Compatibility and self-canonical corrections are implemented for verification. Earlier hosted failures remain in the historical report; only executed post-fix checks may close those gates. The live restricted guest origin remains https://interact-up-universe.vercel.app. Owner has a physical Windows laptop/Chrome; tablet/mobile/Safari checks remain emulated/unavailable hardware unless explicitly reported otherwise. Final Word/video/folder/sharing/submission and repository visibility changes remain unauthorized. All new attribution and Git work use Poojaa.
+
+### Current technical release decision - Phase 10B
+
+The historical Phase 10A follow-ups above are superseded by the verified application release **4d9edb0709cfd1d26358025067dfd8c36ef7e917** at **https://interact-up-universe.vercel.app**. WebKit background-prefetch and Communities canonical defects are resolved and hosted regression-verified. Independent Vercel success and Poojaa's Ready/Production/main/source/domain confirmation establish deployment binding. Hosted: 29 passed/one intentional skip; 285 three-engine route-width views clean; actual guest timer/persistence and WebKit link navigation passed. Physical Windows/Chrome Incognito checks passed according to Poojaa. Local: 217 passed/one intentional skip, 18 unit contracts and static/build checks. Counts are separate scopes.
+
+Technical guest demonstration is ready with declared limits: physical mobile/actual Safari and full screen-reader/field performance are unverified. Fresh interactive LCP median 624 ms and constrained sample 2,516 ms do not erase earlier slow-DNS measurements; complete conditions/limits are in the deployment report. Public auth/recovery/prototype submissions remain unavailable; private local integration is preserved. No official admission, opportunity availability, delivery or qualification is promised.
+
+Final Word, final video, submission folder, permission/organizer-rule completion, sharing and organizer submission still require subsequent approval/work. No final materials were prepared by Phase 10B and repository visibility remains private. Use Poojaa for all attribution and distinguish implemented public guest behavior from privately tested account functionality.

@@ -90,3 +90,15 @@ Only after a real authenticated hosting origin is approved: set that origin as S
 ## Phase 10B release gate
 
 Poojaa authorized a focused compatibility/canonical fix and normal private main push with exact message Resolve hosted compatibility and finalize release verification. Verify Vercel success for the resulting SHA and confirm the existing Production domain actually serves the corrected /for/communities canonical and zero-speculative utility navigation. Run Chromium/Firefox/Playwright WebKit representative widths, real guest persistence/practice and isolated cold/warm network measurements after deployment. Preserve all guest restrictions and private local credentials; no SMTP/signup/paid service. Record owner-confirmed physical Windows/Chrome separately from browser emulation; actual Safari/mobile hardware is not available. See [Phase 10B ledger](PHASE_10_DEPLOYMENT_VERIFICATION.md).
+
+### Phase 10B gate outcome
+
+- [x] Focused fix commit 4d9edb0709cfd1d26358025067dfd8c36ef7e917 pushed normally to private main with Poojaa author/committer; exact requested message used.
+- [x] Independent Vercel success for that SHA; owner confirms Ready/Production/main/source/domain. Existing URL: https://interact-up-universe.vercel.app.
+- [x] Hosted corrected self-canonicals and utility navigation; 29 regressions passed/one intentional skip; 285 three-engine representative route-width views passed with zero errors/overflow.
+- [x] Actual guest timer/save/plan/reflection/reload/cleanup and WebKit link-driven persistence/restrictions passed. Eleven security probes and 47 scoped public-resource credential comparisons passed.
+- [x] Cache-empty and resource-cache-disabled warm-DNS performance recorded separately, including constrained runs and retained earlier slow-DNS evidence.
+- [x] Owner-confirmed physical Windows/Chrome Incognito guest checks passed; loading impression fast and smooth. This does not cover physical mobile or actual Safari.
+- [ ] Physical mobile/actual Safari, complete screen-reader and real-user performance coverage remain unavailable/outstanding; no blanket compatibility guarantee.
+
+Restricted guest demonstration is technically ready within these limits. Private local Supabase remains preserved; public account services/signup remain unavailable, email confirmation/RLS unchanged. No SMTP, purchase, final Word/video/submission folder, external submission or repository visibility change. A documentation-only follow-up records post-deployment results without amending the published fix commit; verify its normal push and automatic Vercel status before reporting completion.
