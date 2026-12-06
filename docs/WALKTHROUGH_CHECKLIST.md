@@ -1,6 +1,6 @@
 # Walkthrough checklist — Phase 11A preparation / Phase 11B produced
 
-Current status: Phase 11B automated video is produced and technically verified; see [actual video verification](PHASE_11B_VIDEO_VERIFICATION.md). Poojaa does not need to manually capture, narrate or edit it. Earlier unchecked preparation steps below remain the historical Phase 11A manual plan, not new owner tasks.
+Current status: the separate Phase 11B.1 refined video is produced and technically verified; see [cinematic refinement verification](PHASE_11B_1_VIDEO_REFINEMENT.md). The original Phase 11B video and [original verification](PHASE_11B_VIDEO_VERIFICATION.md) are preserved. Poojaa does not need to manually capture, narrate or edit it. Earlier unchecked preparation steps below remain the historical Phase 11A manual plan, not new owner tasks.
 
 Owner/presenter: **Poojaa**. Prepared 6 December 2026. Proposed film: **6:45**. Complete script: [narration](WALKTHROUGH_NARRATION.md). Exact routes, shots, clicks and captions: [recording plan](WALKTHROUGH_RECORDING_PLAN.md). These checkboxes are future owner actions, not claims that a final recording exists.
 
@@ -93,3 +93,13 @@ Confirm organizer rules and narration/timing, then approve recording separately.
 - [x] Actual stream/full-decode, audio-level, subtitle and representative-frame verification; exact results/hash in the Phase 11B report. No media committed to Git.
 - [ ] Owner reviews/approves the playable export, synthetic voice and organizer rules before upload. No manual recording/narration/editing is requested.
 - [ ] External upload/submission/access decision and final Word submission remain separately authorized future actions.
+
+## Phase 11B.1 cinematic refinement
+
+- [x] Separate `_Final.mp4`, updated Final SRT/thumbnail/narration and refinement report exist in ignored `tmp/competition-submission/`.
+- [x] Twelve-second launch montage; Constellation at 0:35; six audience purpose captions timed to narration; larger desktop/mobile presentation and 38 px captions.
+- [x] Genuine full speaking timer and Passport before/after, save and reload retained; private recorded workflow and mobile-emulation boundaries remain explicit.
+- [x] Required media streams, uniform frame intervals, full decode, audio alignment/levels, subtitle timing, representative visual review and actual Chrome playback checked; exact hash/results in the new report.
+- [x] Original five deliverable hashes unchanged; media remains untracked; no application/deployment/database changes or external media upload.
+- [ ] Owner headphone/visual approval and organizer size/duration/AI-narration/asset rules remain before submission. Automated ASR is not human listening certification.
+- [ ] Final Word, sharing and organizer submission remain separate, unperformed work.

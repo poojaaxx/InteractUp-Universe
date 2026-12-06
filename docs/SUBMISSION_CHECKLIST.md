@@ -57,3 +57,12 @@ Poojaa authorized complete automated video production. The actual captioned MP4 
 - [ ] Final consolidated Word document remains uncreated and requires separate authorization.
 
 The Phase 11A/earlier prohibitions on creating a video are historical and superseded only for this explicitly approved Phase 11B local production. They do not authorize Word creation, repository publication or external submission.
+
+## Phase 11B.1 cinematic refinement
+
+The newer local review candidate is `tmp/competition-submission/InteractUp_Universe_Walkthrough_Poojaa_Final.mp4` (6:12, 1080p, constant 30 FPS, H.264/AAC). The original 6:45 video and its four sidecars remain byte-identical. See [refinement verification and comparison](PHASE_11B_1_VIDEO_REFINEMENT.md) for all five new artifact names, exact final hash, actual checks and limitations.
+
+- [x] Separate refined video and matching Final SRT, thumbnail, narration and refinement report produced and technically checked; only documentation is committed.
+- [x] Synthetic Neerja narration, public guest/private recorded backend separation and browser-emulated mobile disclosure preserved. No public account/official registration or skill-evaluation claim.
+- [ ] Poojaa's final audiovisual review and official competition/AI/asset requirements still need confirmation before any submission.
+- [ ] No media upload, external sharing, repository publication, final Word or organizer submission performed.
