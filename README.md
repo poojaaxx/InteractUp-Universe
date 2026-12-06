@@ -1,6 +1,8 @@
 # InteractUp Universe
 
-Current stage: Phase 10A restricted free Vercel guest-release preparation, authorized by **Poojaa** on 6 December 2026. No hosted URL is verified yet. Public hosted environments omit both Supabase variables; the existing authenticated integration stays private/local. See [deployment status](docs/PHASE_10_DEPLOYMENT_VERIFICATION.md) and [step-by-step dashboard runbook](docs/PRODUCTION_DEPLOYMENT_CHECKLIST.md#phase-10a-restricted-free-release-runbook). Final Word/video and submission remain deferred; earlier phase notes below are historical.
+Live restricted guest demonstration: **https://interact-up-universe.vercel.app** on Vercel Hobby, Production/main. Hosted verification is authorized by **Poojaa** on 6 December 2026. Public hosting omits both Supabase variables; the existing authenticated integration stays private/local. See [deployment status](docs/PHASE_10_DEPLOYMENT_VERIFICATION.md) and [step-by-step dashboard runbook](docs/PRODUCTION_DEPLOYMENT_CHECKLIST.md#phase-10a-restricted-free-release-runbook). Final Word/video and submission remain deferred; earlier phase notes below are historical.
+
+Hosted checks passed 213 Chromium guest cases with one additional intentional mobile WebGL skip and Chromium/Firefox responsive sweeps. The report retains WebKit background-prefetch errors, a Communities canonical follow-up and cold-network/device limitations; final competition sign-off remains pending.
 
 Project owner and author: **Poojaa**. Historical Git identities are explained in [the name-correction record](docs/AUTHOR_NAME_CORRECTION.md).
 

@@ -1,6 +1,6 @@
 # Phase 10A deployment preparation and verification
 
-6 December 2026, Asia/Kolkata. Owner: **Poojaa**. Status: preparation verified locally; deployment requires the owner's project import/origin configuration. No hosted URL exists in the verified record. Do not infer deployment from a local build.
+6 December 2026, Asia/Kolkata. Owner: **Poojaa**. Status: deployed restricted guest Production at **https://interact-up-universe.vercel.app**; independent hosted verification is recorded in the follow-up below. Earlier preparation checkpoints remain historical.
 
 ## Approved release and baseline
 
@@ -73,7 +73,7 @@ Deferred 3D remains 246,062 B. All interactive/constrained samples stopped rende
 Compared with Phase 9's single constrained sample (3,720 ms LCP / 10,434 ms scene), this is not a measured slow-network improvement; sample/system/environment differences prevent a causal speed claim. The retained 350 ms deferred capability check is a small part of the roughly 11 s constrained scene time. Eager-loading the 246 KB scene or lowering geometry/material quality was rejected: the initial semantic experience and meaningful static artwork already work while deferred initialization completes. No low-risk evidence justified changing the approved sculpture. Hosted CDN/cache/CPU measurements on the actual origin remain necessary. Evidence: tmp/phase-10a/performance.json, browser-results.json, auth-public-settings.json and private-auth-smoke.json.
 
 
-Hosted URL: **not assigned/verified**. Vercel Hobby/GitHub account: **owner-confirmed ready**. Project import/origin: **owner action required**. Hosted functionality, headers, Secure cookies, cross-browser/mobile, normal/constrained performance and any external-recipient email: **not run**. The intended deployment commit and final Git verification are reported at handoff; no self-referential release hash is fabricated here.
+Historical pre-deployment checkpoint: URL/project import and all hosted checks were pending at preparation handoff. The actual live URL and executed hosted follow-up below supersede this checkpoint. The intended deployment commit and final Git verification are reported at handoff; no self-referential release hash is fabricated here.
 
 ## Hosted acceptance gate after URL handoff
 
@@ -88,4 +88,65 @@ Repeat the same normal/constrained lab method on HTTPS for LCP/CLS/scene readine
 - [Brevo free limits](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan), [SMTP setup](https://help.brevo.com/hc/en-us/articles/7924908994450-Send-transactional-emails-using-Brevo-SMTP), [sender rewriting limits](https://help.brevo.com/hc/en-us/articles/14925263522578-Comply-with-Gmail-Yahoo-and-Microsoft-s-requirements-for-email-senders).
 - [Resend pricing](https://resend.com/pricing), [Supabase SMTP integration](https://resend.com/docs/send-with-supabase-smtp), [Google app-password requirements](https://support.google.com/mail/answer/185833).
 
-Stop at owner Vercel configuration/URL handoff. No paid service/domain, repository visibility change, final Word/video or external competition submission.
+The preparation stopped at the owner Vercel configuration/URL handoff. The owner subsequently deployed and authorized hosted verification below. No paid service/domain, repository visibility change, final Word/video or external competition submission.
+
+## Hosted verification follow-up - 6 December 2026
+
+Live HTTPS origin: **https://interact-up-universe.vercel.app**. Owner reports Ready, Production, main, Hobby and 47-second deployment duration. SITE_URL uses the assigned origin; Supabase variables remain absent. Ready/environment/plan/duration are owner-confirmed dashboard facts; HTTP availability and the checks below are independently exercised. Expected application release: ef70bac303a2c16ad7f74443de733002724c9a72. GitHub's commit-status API independently returned Vercel/success for that exact SHA and the matching Vercel project; binding to the production alias is being confirmed with the owner. The deployed temporary-signup notice and corrected Poojaa attribution also match this release.
+
+### Executed hosted results
+
+All checks below target the actual HTTPS Production domain, using fresh guest profiles and synthetic browser-local data. No Vercel authentication bypass, account credentials, real participant record or Supabase key is used in hosted workflows.
+
+| Layer | Actual hosted result | Evidence / limit |
+| --- | --- | --- |
+| Public access and routes | Anonymous HTTPS 200 on all 19 requested page contexts, including all six audience routes, Passport, Navigator, auth/account/privacy and three prototype form contexts | 17 distinct page paths; no Vercel login gate on Production |
+| Full guest browser regressions | **213 passed, one intentional mobile WebGL skip**, 214 cases, 10.9 minutes; zero failed/flaky cases | Hosted-only ignored test copy changes six loopback-origin request-prefix checks to the actual HTTPS origin and increases remote timeouts; product assertions retained |
+| Accessibility | Zero axe A/AA violations in 38 hosted route/viewport states and the guest account panels | Automated visible-state checks, not a complete screen-reader or WCAG-conformance audit |
+| Genuine guest journey | Reference save/review, generated-and-deliberately-saved plan, real pause/reset and **30,159 ms** actual timer completion, Passport/reflection persistence across reload and another tab, cancel/confirm deletion all passed | Seven concluding checks in one real workflow; no clock simulation or seeded achievement; zero uncaught errors/account API/external requests; only synthetic local data cleared |
+| Hero | Actual hosted Chromium WebGL scene responds to goal changes, rests after transitions and toggles to static view; reduced motion and injected unavailable/throwing WebGL preserve SVG/HTML tasks | Software GPU/emulation. The mobile skip is intentional; mobile uses static art |
+| Constellation and audiences | Search, filters/reset, graph/directory parity, related references, history/URL/local context, all six audience interactions and organization pathways passed existing hosted regressions | Published references remain five source-linked entries with unverified current availability |
+| Chromium / Firefox sweep | Each passed 133 page/width views across 320/375/390/768/1024/1440/1920; visible main content, no document overflow, account menu/Escape, unavailable signup and guest Passport | 266 combined rendered views, zero uncaught/console errors, external/account API requests or Auth cookies |
+| WebKit sweep | All 133 page/width layouts completed without overflow and guest isolation remained intact, **but the sweep failed its uncaught-error check**; a diagnostic full rerun recorded 10 page errors | Separate two-width diagnostic identified same-origin Next RSC prefetch fetch/access-control errors, not private data calls; no clean WebKit sign-off |
+| Link-driven mobile WebKit | Mobile Explore menu, Constellation save, Navigator plan save, Passport reload, disabled request and signup flows completed | Three background RSC prefetch page errors also occurred during this genuine interaction sequence. Functional completion does not erase the console/error limitation |
+| HTTP/security | 18 read-only responses passed 121 header/origin/reflection assertions; normal TLS validation and HSTS present, no sampled response sets an Auth cookie | Assertion count is not 121 independent tests. Explicit framework/API probes include expected unavailable/404 responses |
+| Private boundary | Bootstrap returns guest 200 with private/no-store and Vary Cookie; protected state returns 503. Existing hosted regression probes confirm same-origin private mutations unavailable and cross-origin mutations rejected with 403 | No account persistence, import or backend requests are exposed by ordinary guest UI; 503 means disconnected, not authenticated |
+| Callback safety | Invalid signup/recovery/confirm links return 307 to the actual HTTPS /sign-in?link=expired, private/no-store and no-referrer, omitting supplied probes | Fixed invalid inputs only; no genuine email token, mail delivery or authenticated HTTPS-cookie claim |
+| Static/private files | robots/icon/social image return 200; unknown route and /.env.local, /.env.test.local, /.git/config return 404 | No private file contents exposed or retained |
+| Metadata and links | Titles/descriptions present, 17 distinct titles across 19 contexts (three form-kind queries share their page title); 17 discovered internal paths and all collected fragments work; 28 linked static assets return 200; correct HTTPS metadata origin, independent attribution and noindex/robots retained | Nine of ten canonical targets work; the Communities canonical defect below remains. Sharing PNG fetched and visually reviewed with Poojaa credit |
+
+### Security observations and boundaries
+
+The deployed responses retain CSP frame-ancestors none / object-src none / base-uri self, MIME nosniff, strict-origin-when-cross-origin on public pages and stronger no-referrer on callbacks. Vercel supplies HTTPS HSTS max-age=63072000 with includeSubDomains/preload. Private APIs/callbacks remain no-store; private API responses vary on Cookie. No tested response redirects to localhost or reflects supplied invalid callback codes. Guest snapshots have no Supabase session cookie and normal page traversal makes no account API or external service requests.
+
+This demonstrates the selected disconnected guest boundary, not a penetration-test certification, public Auth/RLS/deletion-operation sign-off or administrative inspection of Vercel environment values. Supabase variables being absent, Hobby/environment/Ready/duration and unchanged local redirects are owner-reported dashboard configuration; observed unavailable endpoints and zero guest account traffic corroborate the selected mode. SMTP/arbitrary-recipient email remains unverified and public account operation stays unavailable. Do not enable public accounts to make these intentionally unavailable workflows appear passed.
+
+### Hosted synthetic performance
+
+Measurements use installed desktop Chrome, 1440x900, software GPU and fresh contexts against a CDN already warmed by verification. The constrained profile adds 4x CPU slowdown, 150 ms latency, 1.6 Mbps down and 0.75 Mbps up. These are hosted synthetic observations on this execution network, not physical-device or field Core Web Vitals.
+
+| Connection/profile | Samples | Median text LCP | Median CLS | Scene readiness | Encoded JavaScript |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fresh context, static/reduced motion | 3 | 10,780 ms | 0.00058 | Not initialized | 180,920 B |
+| Fresh context, interactive | 3 | 10,020 ms | 0 | 11,722 ms median | 433,688 B |
+| Fresh context, constrained interactive | 1 | 13,324 ms | 0.00418 | 21,837 ms | 433,688 B |
+| Warm DNS/connection, browser resource cache disabled, interactive | 3 | 636 ms | 0 | 2,413 ms median | 433,688 B |
+| Warm DNS/connection, browser resource cache disabled, constrained | 1 | 5,712 ms | 0 | 12,923 ms | 433,688 B |
+
+All sampled interactive scenes stopped rendering at rest; normal guest samples made zero account API/external requests. The observed enabled-3D script increment is 252,768 B over the hosted static profile. This is the measured hosted transfer/build split, not a claim that geometry or dependencies changed. Prior local byte/timing figures are retained as their own environment, not reused as hosted proof. Response HTML reported CDN HIT in the sampled runs.
+
+The poor fresh-context timings were investigated rather than omitted. A navigation timing trace measured **9,192 ms DNS lookup**, approximately 130 ms connection/TLS, and **67 ms from request start to first response byte**; scripts/CSS then took roughly 129-243 ms each in that sample. The next same-context route received its first byte at 57 ms; a homepage revisit received it at 62 ms. Warm measurement samples had zero DNS duration and normal request-to-first-byte intervals of about 60-76 ms. This points to a major cold browser DNS condition on this execution network, rather than proving nine seconds of server processing. It does not establish every judge's DNS behavior. Both cold and warm results remain reported, and warm constrained rendering is still materially slow. Verify fresh incognito visits on the owner's and representative real-device networks before final performance sign-off; do not advertise the best warm sample as a universal guarantee.
+
+### Browser failures, evidence and remaining acceptance gates
+
+The main hosted Chromium suite completed without retries or failed assertions. Its practice regressions include explicitly clock-controlled browser tests; the separate genuine workflow above supplies actual elapsed-timer evidence. Root canonical serialization without a trailing slash was normalized by URL origin when checking metadata; its target works. A diagnostic WebKit journey first stopped on an incorrect Explore/footer locator, then completed with actual controls; that harness mistake is not a product failure. WebKit prefetch page errors remain a genuine observed limitation and were not filtered out. Direct read-only HTTP probes of the corresponding RSC endpoints returned 200 text/x-component without cross-origin redirects, so the underlying WebKit cancellation/prefetch/access-control cause is not conclusively established by the error text alone.
+
+Ignored evidence root: tmp/phase-10-hosted/. Reports include regression-results.json, browser-initial-results.json, webkit-results.json, webkit-diagnostic.json, webkit-interactions.json, genuine-journey.json, http-results.json, header-assertions.json, metadata-links.json, performance.json, performance-diagnostic.json, connection-diagnostic.json and warm-performance.json. Captures include --1440.png / --390.png, all six -for-*-1440/390.png route compositions, -constellation-1440.png, -navigator-390.png, genuine-guest-passport.png, signup-chromium.png, hero-interactive.png and social-card.png. Actual live captures of these major experiences were reviewed; no large artifacts or synthetic progress are committed. No final submission video was created.
+
+Recommendation: the restricted guest demonstration is publicly usable and its core hosted Chromium/Firefox journeys pass. **Hold full cross-browser/final competition sign-off** for the WebKit prefetch-error investigation, the small Communities canonical correction and representative cold-network/device checks. The production-alias Source commit binding remains pending the requested owner dashboard confirmation; GitHub's successful deployment status for the approved SHA is independently verified. This is a documentation-only follow-up: no application code, credentials, data, security setting or deployment configuration was changed. A normal documentation push may trigger an automatic Vercel build of the same application source; the verification release SHA above remains the application baseline.
+
+### Confirmed metadata follow-up
+
+The working Communities route /for/communities advertises /for/participants as canonical; that target returns 404. The audience metadata generator uses content.id where the public pathname uses content.slug. Record a future one-line canonical correction and deployed recheck. All pages currently retain noindex/nofollow and robots disallows crawling, so this does not prevent guest use; metadata is not marked wholly defect-free. This verification/documentation task does not silently alter deployed application code.
+
+No live account, import, actual registration, submission forwarding, email delivery or database-write verification is claimed for this deliberately disconnected public guest environment. Existing private local/hosted-service Phase 8B/9 evidence remains distinct. Do not enter real account credentials or private reflections into this public demonstration for testing. Final submission materials and repository visibility remain unchanged.
