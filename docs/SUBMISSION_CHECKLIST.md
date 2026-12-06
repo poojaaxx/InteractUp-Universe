@@ -66,3 +66,14 @@ The newer local review candidate is `tmp/competition-submission/InteractUp_Unive
 - [x] Synthetic Neerja narration, public guest/private recorded backend separation and browser-emulated mobile disclosure preserved. No public account/official registration or skill-evaluation claim.
 - [ ] Poojaa's final audiovisual review and official competition/AI/asset requirements still need confirmation before any submission.
 - [ ] No media upload, external sharing, repository publication, final Word or organizer submission performed.
+
+## Phase 11C professional documentation
+
+Poojaa authorized and received two separate actual Word documents, locally prepared and verified in ignored `tmp/competition-submission/`. See [document production verification](PHASE_11C_DOCUMENTATION_VERIFICATION.md) for exact names, 18/6 page counts, sizes/hashes, sections, real screenshots/diagrams, tools and checks. The owner confirms visual approval of the refined film; its final audio review remains pending. Earlier prohibitions on these two documents are historical; they do not authorize a consolidated submission or external upload.
+
+- [x] Project documentation DOCX: complete research/design/features/architecture/four-table security/methodology/testing/performance/deployment/limits, with honest public/private boundaries.
+- [x] Technologies, Development Tools & AI Usage Disclosure DOCX: actual tools and contributions, synthetic narration, deterministic Navigator and owner verification separated.
+- [x] Both opened in Word 16; all 24 rendered pages inspected after fixes; hyperlinks, headings, tables, margins, images, page numbers, Poojaa metadata and credential screening passed.
+- [x] Original/refined videos and all prior sidecars remain byte-identical; no generated binary is committed. Local report included.
+- [ ] Owner final audio approval, organizer/file/AI policies and content permissions remain before submission.
+- [ ] Final consolidated competition document, Drive/video sharing, access decisions and organizer submission remain separate, unperformed work. No links are fabricated.
