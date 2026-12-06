@@ -1,4 +1,6 @@
-# Walkthrough preparation checklist — Phase 11A
+# Walkthrough checklist — Phase 11A preparation / Phase 11B produced
+
+Current status: Phase 11B automated video is produced and technically verified; see [actual video verification](PHASE_11B_VIDEO_VERIFICATION.md). Poojaa does not need to manually capture, narrate or edit it. Earlier unchecked preparation steps below remain the historical Phase 11A manual plan, not new owner tasks.
 
 Owner/presenter: **Poojaa**. Prepared 6 December 2026. Proposed film: **6:45**. Complete script: [narration](WALKTHROUGH_NARRATION.md). Exact routes, shots, clicks and captions: [recording plan](WALKTHROUGH_RECORDING_PLAN.md). These checkboxes are future owner actions, not claims that a final recording exists.
 
@@ -79,3 +81,15 @@ Do this preparation off camera. Existing private credentials remain in ignored l
 ## Remaining owner actions
 
 Confirm organizer rules and narration/timing, then approve recording separately. Verify OBS/Shotcut availability and laptop capture performance, prepare safe synthetic account access off camera, perform the future rehearsal/capture, inspect all sensitive regions, approve the edited export and later authorize submission materials/access/sharing. No final video, title media, architecture image, Word document or consolidated submission package has been created by this preparation.
+
+
+## Phase 11B automated production outcome
+
+- [x] Actual captioned 6:45 MP4, H.264/AAC, 1920 × 1080 and constant 30 FPS produced under ignored `tmp/competition-submission/`.
+- [x] Genuine public 3D/static, personalized discovery, six audiences, Constellation, Navigator, complete real timer and Passport/reload footage.
+- [x] Real separate private authenticated save/plan/reload/prototype storage; off-camera sign-in; explicit private label; only the newly created synthetic request deleted afterward.
+- [x] Clearly labeled mobile browser emulation; no physical-mobile/Safari claim.
+- [x] Segmented Neerja neural narration, burned captions plus SRT, genuine thumbnail, final narration TXT and production report.
+- [x] Actual stream/full-decode, audio-level, subtitle and representative-frame verification; exact results/hash in the Phase 11B report. No media committed to Git.
+- [ ] Owner reviews/approves the playable export, synthetic voice and organizer rules before upload. No manual recording/narration/editing is requested.
+- [ ] External upload/submission/access decision and final Word submission remain separately authorized future actions.

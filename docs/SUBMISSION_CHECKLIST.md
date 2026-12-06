@@ -45,3 +45,15 @@ The historical Phase 10A follow-ups above are superseded by the verified applica
 Technical guest demonstration is ready with declared limits: physical mobile/actual Safari and full screen-reader/field performance are unverified. Fresh interactive LCP median 624 ms and constrained sample 2,516 ms do not erase earlier slow-DNS measurements; complete conditions/limits are in the deployment report. Public auth/recovery/prototype submissions remain unavailable; private local integration is preserved. No official admission, opportunity availability, delivery or qualification is promised.
 
 Final Word, final video, submission folder, permission/organizer-rule completion, sharing and organizer submission still require subsequent approval/work. No final materials were prepared by Phase 10B and repository visibility remains private. Use Poojaa for all attribution and distinguish implemented public guest behavior from privately tested account functionality.
+
+
+## Phase 11B actual video deliverable — 6 December 2026
+
+Poojaa authorized complete automated video production. The actual captioned MP4 and four requested sidecars now exist locally in ignored `tmp/competition-submission/`; see [full verification](PHASE_11B_VIDEO_VERIFICATION.md) for exact duration, size, codecs, hash, tools and limits. It is a genuine 6:45 public-guest/private-backend/mobile-emulation presentation, not the old test rehearsal. Capture, neural narration and editing were automated; do not describe it as manually recorded or narrated by Poojaa. Technical safeguards and private repository visibility are preserved.
+
+- [x] Final local video, SRT, genuine thumbnail, actual narration TXT and production report prepared and verified.
+- [ ] Poojaa's final visual/audio review and official competition duration/size/AI-narration/asset rules confirmed.
+- [ ] Upload/sharing and organizer submission remain unperformed; do not publish `intermediate/` or private environment files.
+- [ ] Final consolidated Word document remains uncreated and requires separate authorization.
+
+The Phase 11A/earlier prohibitions on creating a video are historical and superseded only for this explicitly approved Phase 11B local production. They do not authorize Word creation, repository publication or external submission.
