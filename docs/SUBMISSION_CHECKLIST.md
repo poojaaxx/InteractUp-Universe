@@ -77,3 +77,25 @@ Poojaa authorized and received two separate actual Word documents, locally prepa
 - [x] Original/refined videos and all prior sidecars remain byte-identical; no generated binary is committed. Local report included.
 - [ ] Owner final audio approval, organizer/file/AI policies and content permissions remain before submission.
 - [ ] Final consolidated competition document, Drive/video sharing, access decisions and organizer submission remain separate, unperformed work. No links are fabricated.
+
+## Phase 11D — complete local package, external links pending
+
+On 6 December 2026, Poojaa authorized final local packaging, sanitized source delivery, an actual consolidated Word document and the three-document verification push. This supersedes earlier historical prohibitions on creating these materials; it does not authorize portal submission or repository publication.
+
+The actual 25-file folder is `tmp/competition-submission/final-release/InteractUp_Universe_Poojaa_Round_1/`. The complete inventory, hashes, newly executed checks, historical evidence scope and remaining gates are in [Phase 11D verification](PHASE_11D_FINAL_SUBMISSION_VERIFICATION.md). Owner-only bulk-upload instructions are beside that folder at `final-release/UPLOAD_INSTRUCTIONS_Poojaa.md`.
+
+- [x] Actual seven-page `01_Final_Submission_Poojaa.docx`, rendered in Word and visually reviewed; live URL and private repository reference clickable.
+- [x] Approved 6:12 refined movie, 18-page project report and six-page tools/AI report copied byte-identically to numbered delivery names. Original 6:45 backup remains outside the package. All 13 prior root artifacts unchanged.
+- [x] Actual 437,515-byte source ZIP from reviewed allowlist; no sensitive screening findings; CRC and extracted hashes passed.
+- [x] Fresh extracted source passed npm ci, ESLint, TypeScript, guest production build, 18 unit contracts and five-route browser smoke. Zero reported install vulnerabilities; existing ESLint deprecation warning retained.
+- [x] Two-page testing DOCX, eight labeled genuine screenshots, four diagrams, subtitles, thumbnail, narration disclosure, source quick start/security summary and integrity manifest included.
+- [x] Live HTTPS origin opens without Vercel login; copied film fully decoded and played in Chrome at beginning/middle/end. Automated playback is not owner audio approval.
+- [x] Poojaa attribution, public/private distinction, synthetic narration and actual testing limitations preserved; private repository verified through GitHub CLI.
+- [ ] Five actual Drive links: folder, source ZIP, video, project DOCX and tools/AI DOCX. Connected profile did not match owner details; destination remains unconfirmed. No uploads or sharing performed.
+- [ ] Least-permissive organizer-appropriate Viewer access and child-file playback/downloads verified.
+- [ ] Insert real links into actual main Word file, rerender/review, refresh integrity manifest and replace uploaded document. **Current document has five explicit pending fields and is not submission-ready.**
+- [ ] Owner final headphone approval and official duration/synthetic-narration/AI/file/sharing requirements. No official rules found locally; compliance is not invented.
+- [ ] Outstanding content permissions/current programme availability and physical mobile/actual Safari/full screen-reader/field-performance limitations remain disclosed.
+- [ ] Separate explicit authorization for any organizer portal submission.
+
+Stop at the external-account/link boundary after the verified documentation push. No public signup, application, deployment setting, Supabase security, paid service, history rewrite or visibility change is part of this phase.

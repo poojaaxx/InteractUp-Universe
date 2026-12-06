@@ -1,0 +1,143 @@
+# Phase 11D — final submission package verification
+
+Prepared for **Poojaa**, 6 December 2026 (Asia/Kolkata). This report records actual deliverable files and executed checks. The latest explicit Phase 11D instruction authorizes local packaging and this documentation push; older phase restrictions remain historical.
+
+**Decision: local package complete; not ready for organizer submission.** Five real Drive links, judge-access verification, owner headphone approval and applicable organizer/asset requirements remain outstanding. No external entry was submitted, Drive artifact uploaded or repository visibility changed.
+
+## Source and release binding
+
+- Live public guest website: https://interact-up-universe.vercel.app
+- Private repository reference: https://github.com/poojaaxx/InteractUp-Universe — not promised as judge-accessible source.
+- Approved application reference: `691c8fe5187741c5dcd88c4d436e77da831b85bb`.
+- Packaging snapshot: `b64690e6914f12aae0be7cc40f75b7883ac59c05`; application files match the approved application reference. This phase changes only the three requested tracked Markdown documents.
+- GitHub CLI independently reports the intended repository **PRIVATE**. Effective local author and committer are both `Poojaa <poojaavijayakumar@gmail.com>` on `main`; origin is `https://github.com/poojaaxx/InteractUp-Universe.git`.
+- New installed-Chrome HTTPS check returned 200, the correct headline/Explore entry, no Vercel login and zero browser console errors. This is a fresh accessibility check of the public origin, not a new complete cross-browser audit or a fresh deployment-source attestation.
+
+## Actual local deliverables
+
+Relative to the workspace, the judge folder is:
+
+`tmp/competition-submission/final-release/InteractUp_Universe_Poojaa_Round_1/`
+
+It contains **25 files, 19,428,431 bytes**. Its complete contents are:
+
+```text
+InteractUp_Universe_Poojaa_Round_1/
+  01_Final_Submission_Poojaa.docx
+  02_Website_Walkthrough_Poojaa.mp4
+  03_Project_Documentation_Poojaa.docx
+  04_Tools_and_AI_Disclosure_Poojaa.docx
+  05_Source_Code_Poojaa.zip
+  06_Supporting_Materials/
+    README.md
+    Package_Integrity_Manifest.json
+    Source_Archive_Security_Summary.md
+    Source_Code_Quick_Start.md
+    Testing_and_Verification_Summary.docx
+    Walkthrough_Narration.txt
+    Walkthrough_Subtitles.srt
+    Walkthrough_Thumbnail.png
+    Website_Screenshots/
+      Public_01_Homepage_Confluence.jpg
+      Public_02_Community_Constellation.jpg
+      Public_03_Company_Audience.jpg
+      Public_04_Growth_Navigator.jpg
+      Public_05_Growth_Passport.jpg
+      Public_06_Speaking_Challenge.jpg
+      Mobile_Emulation_07_Chrome_Passport.jpg
+      Private_Development_08_Account_Passport.jpg
+    Architecture_Diagrams/
+      01_Public_Private_System_Architecture.png
+      02_Actual_Four_Table_Database.png
+      03_Sitemap_and_User_Journey.png
+      04_Palette_and_Typography.png
+```
+
+The owner-only `UPLOAD_INSTRUCTIONS_Poojaa.md` is alongside the judge folder in `final-release/`, outside the folder to upload. It gives the exact bulk-upload, sharing, link-return and document-replacement steps. No local file organization or individual renaming is required from the owner. Generated files and QA/build work remain ignored, not committed.
+
+The manifest lists the relative path, byte count and SHA-256 of every other shipping file; it excludes itself. It explicitly records `localPackageComplete: true`, `submissionReady: false` and five pending Drive links. Refresh it after inserting real links into the consolidated document. Eighteen approved copied files match their originals by hash; all 13 pre-existing root artifacts remain unchanged. The original 6:45 movie is preserved locally and excluded from the judge folder.
+
+## Sanitized source ZIP
+
+Actual file: `05_Source_Code_Poojaa.zip`, **437,515 bytes / 427.26 KiB**.
+
+SHA-256: `2061a75262bbca095a5e856597fbe61f8143b1d72872d886122333e074365b91`.
+
+The archive has 171 file members under `InteractUp_Universe_Source/`: an explicit allowlist of 166 tracked functional/configuration/test/migration/document/font files, four package-only guides, and `SOURCE_SNAPSHOT_MANIFEST.json`. The per-file manifest records source commit and hashes. The package includes all application source, the lockfile, Next/TypeScript/PostCSS/ESLint/Playwright configurations, CI workflow, automated tests, Supabase migration and verification scripts, blank `.env.example`, selected useful technical/design/content documents, and both required WOFF2 fonts with their license. Tailwind 4 uses its actual CSS/PostCSS configuration; no nonexistent separate config was invented. There are no tracked public-directory assets omitted; artwork is implemented inline and fonts are retained under source.
+
+Archive-only README and AGENTS, plus `docs/PRIVATE_SUPABASE_SETUP.md` and `docs/DELIVERY_ARCHITECTURE.md`, explain the current implementation and safe guest/private setup. They replace internal instructions/history for delivery without modifying application behavior, dependencies, migrations or tests. The same README is supplied as the external source quick start. Internal historical phase reports, personal-path evidence, private identity inspection and production files are excluded rather than indiscriminately copied from Git.
+
+Every staged text file underwent secret/token/password-assignment, project-credential, database-connection, private-record and personal-path screening. Potential contact literals in the live security script and SQL ownership fixtures were inspected: they use reserved `example.invalid` synthetic addresses, not real accounts. Unit-test addresses are examples. No sensitive value was found, and no rotation is indicated by this review. Functional test code was preserved. Required font binaries have reviewed provenance. No standalone old owner spelling or personal absolute paths remain in the delivered source.
+
+No Git directory, real environment file, private account record/reflection, session/auth state, SMTP credential, dependency tree, build/cache, recording, large generated screenshots or video intermediates are included. Security does not rely only on `.gitignore`. ZIP CRC/path-safety and all extracted file hashes passed. This is a comprehensive local screen within its stated scope, not an independent security certification.
+
+### Actual fresh-extraction execution
+
+The ZIP was extracted into a new work directory and verified with **Node 24.14.0 / npm 11.9.0**. No real environment file was present; both Supabase variables were explicitly blank. The production server used its own local origin/port and its own installed dependencies, then was stopped. Existing previews were not changed.
+
+| Check | Actual result |
+| --- | --- |
+| `npm ci --no-fund` | Passed; 442 packages installed, zero reported vulnerabilities at execution time |
+| ESLint | Passed |
+| TypeScript | Passed |
+| Guest production build | Passed |
+| Unit contracts | 18 passed |
+| Extracted production browser smoke | Five routes passed: home, Constellation, Navigator, Passport, restricted signup |
+| Browser observations | Zero console errors, private Supabase calls or auth cookies; temporary signup restriction visible |
+
+An existing ESLint 9.39.5 deprecation warning remains; no dependency was changed to suppress it. Private integration instructions use placeholders, explain fresh-project migration only, preserve confirmation/RLS and warn that live scripts mutate dedicated synthetic records and require separate authorization. The historical full browser suite was not rerun for packaging; the newly executed checks above are reported separately.
+
+## Film verification
+
+`02_Website_Walkthrough_Poojaa.mp4` is a byte-identical renamed copy of the approved refined film. **372.000 seconds / 6:12; 1920 × 1080; constant 30 FPS; 11,160 frames; H.264 video; AAC 48 kHz stereo audio**. Size 15,405,461 bytes; SHA-256 `2723793cb980d0e1ec50a2140cb41b35a4f73420b9e38901078a6a03bc024745`.
+
+Full frame/audio decode passed through PyAV/FFmpeg; frame intervals are uniform. Actual installed-Chrome playback advanced normally at beginning, middle and end with no playback errors. Automation was muted and is not owner headphone approval. Six critical frames were visually inspected: Poojaa credit and correct live origin, genuine Passport before/after, labeled private authenticated/prototype material, labeled Chrome mobile emulation, and closing attribution. No exposed credentials or real personal records were observed. The reserved demonstration email in the private prototype footage is a synthetic example, not a test login.
+
+The 97-cue subtitle file, actual final thumbnail and narration text match approved originals. Narration remains synthetic edge-tts / Microsoft Edge en-IN-NeerjaNeural, not the owner's recorded voice. Owner visual approval is historical owner-confirmed evidence. Final listening approval is still pending. No official local rulebook establishes acceptance of synthetic narration or a 6:12 duration; neither is certified compliant.
+
+## Word verification and claim review
+
+All four package Word files opened read-only in **Microsoft Word 16**, repaginated and exported to internal QA PDFs. Python-docx/lxml structure checks and PyMuPDF raster review passed. QA PDFs do not replace the requested DOCX deliverables and are not shipped.
+
+| Actual DOCX | Pages | Bytes | SHA-256 |
+| --- | ---: | ---: | --- |
+| `01_Final_Submission_Poojaa.docx` | 7 | 378,988 | `52ba6f0989e30529bb833dc5f8d57ef4190fc672b00f3531ba6deced023a8450` |
+| `03_Project_Documentation_Poojaa.docx` | 18 | 1,391,566 | `effa8bf0f6082fbda075140f4429af01fc1d43cfb86ae69cfdee1632f02300f5` |
+| `04_Tools_and_AI_Disclosure_Poojaa.docx` | 6 | 146,049 | `642d852ccb45b16882fb7edd1c60e3ff2544e0464b948ab001eed53a3ab075f7` |
+| `Testing_and_Verification_Summary.docx` | 2 | 41,264 | `6c82a608b75433a5cefeabd6b59ab0f89e7ceb24a9ce9651d0ba9cabe1f01eb8` |
+
+All nine newly authored pages were visually inspected; final page-two wording was re-rendered/reviewed and the other eight new pages remained pixel-identical. All 24 approved report pages also compare pixel-identical to Phase 11C approved renders. A4, consistent margins, typography, bounded screenshots/diagrams/tables, clear headings, page numbers and Poojaa author/last-editor metadata passed. No title-border defect, clipping, awkward table overflow, unsupported achievement, private credential or unnecessary personal local path was found. Existing links are clickable; new available links point to the live website and clearly private GitHub reference. Pending links are visibly pending text, never fabricated URLs.
+
+The seven-page consolidated document covers cover/tagline/credit, prominent link table, executive concept and innovations, all six audiences, connected journey, readable actual architecture diagram/stack, testing/deployment, meaningful tool/AI disclosure, public/private limitations and the requested closing. It does not duplicate the full 18-page report. The separate summary distinguishes new packaging checks from historical results.
+
+Claims retain scope: 217 local regressions/one intentional skip, 29 hosted regressions/one intentional skip, 18 unit tests, and 285 hosted route-width views are separate historical scopes, not added together. Windows Chrome physical checks, SQL/dashboard checks and genuine email/recovery are owner-confirmed. Live two-account isolation and natural expiry/refresh have recorded prior evidence; they were not repeated against private accounts in this packaging phase. The 81.9/100 figure is internal, never an organizer score. Hosted laboratory measurements are synthetic observations with conditions, not field guarantees.
+
+Guest journeys/browser-local progress are public. Account persistence, consented import and prototype requests were implemented and tested privately; public signup/recovery/account-backed submissions are unavailable in this release. Prototype requests are stored demonstrations, not forwarded to InteractUp. Deterministic Navigator has no external runtime LLM. Public/private/mobile-emulation screenshots and actual four-table diagrams retain these labels and boundaries. Existing source-linked content does not prove current programme availability or content permission.
+
+## Drive boundary and exact next actions
+
+A Drive integration is present. Only its profile was read to verify destination ownership; its identity did not match the owner details on record. No profile values are disclosed. This mismatch is not proof the account is unauthorized, but it leaves the intended destination unconfirmed. No unrelated files were searched/read, no folder created and no uploads/permission changes performed. Private source remains local.
+
+The owner guide specifies the proposed folder **InteractUp Universe - Poojaa - Round 1**, initially Restricted. Use named organizer **Viewer** access if accounts are supplied; use **Anyone with the link — Viewer** only if the actual organizer requirement demands unrestricted links. Never public Editor. Verify child access, playback and downloads from the intended judge access context.
+
+Return only five real URLs: folder, source ZIP, refined video, project DOCX and tools/AI DOCX. They replace the five pending fields in the actual consolidated Word document. Then render/review it, verify link destinations and sharing, refresh the integrity manifest and replace the uploaded main document. No document with unresolved pending fields is submission-ready. No organizer portal action is authorized by this phase.
+
+## Final checklist
+
+- [x] Live HTTPS website opens publicly without Vercel login.
+- [x] Correct refined video present, playable, inspected and accurately disclosed; older backup preserved outside package.
+- [x] Approved project and tools/AI Word documents present, opened and byte-identical.
+- [x] Sanitized source ZIP present, screened, fresh-extracted and actually built without credentials.
+- [x] Seven-page actual consolidated Word document and two-page testing summary rendered/visually inspected.
+- [x] Reviewed screenshots, diagrams, subtitles, thumbnail, narration, quick start and file-integrity manifest assembled.
+- [x] Poojaa attribution; no detected confidential information in reviewed shipping material.
+- [x] Accurate automated versus owner-confirmed results and public/private scope.
+- [ ] Five actual Drive URLs inserted and clickable artifact destinations verified.
+- [ ] Correct judge Viewer access and all artifact downloads/playback verified.
+- [ ] Owner final headphone approval.
+- [ ] Official duration, narration/AI, file/access and other Round 1 rules confirmed; no official rulebook available locally.
+- [ ] Outstanding content permissions/programme availability resolved or accepted with accurate disclosure.
+- [ ] Physical mobile, actual Safari, full screen-reader and field-performance limitations remain disclosed, not claimed complete.
+- [ ] Separate explicit authorization before any organizer submission.
+
+The local package is complete at the genuine external-account/link boundary. Only this report, `SUBMISSION_CHECKLIST.md` and `AI_USAGE_LOG.md` are included in the authorized `Prepare final competition submission package` commit. No application/configuration/dependency/lockfile, Supabase/Vercel security setting, global Git configuration or repository history/visibility was changed. A normal documentation push may trigger existing hosting automation; no manual deployment is performed.
