@@ -124,3 +124,12 @@ The owner reported version replacement; independent downloads found two incorrec
 - [ ] Remote project DOCX: contains the main submission content. Restore the correct local 1,391,566-byte, 18-page report to the existing **03** file.
 - [ ] Reverify after these two replacements: current manifest result is 22/24 matching entries, with exactly those two failures. Keep existing links; no local regeneration or new summary/manifest upload is needed.
 - [ ] Viewer-only role confirmation, owner headphone approval and applicable organizer/content gates remain. Extra older root testing summary is distinct from the correct supporting copy. No automatic submission.
+
+### Corrected-folder final integrity check
+
+- [x] Current folder reidentified after uploads created new main/report IDs. All 24 manifest entries match both remote manifest and approved local files; the manifest itself also matches (25 intended files total).
+- [x] Current main/report contents are correct seven/18-page approved versions; Poojaa author preserved. All 26 visible files downloaded successfully without login.
+- [x] Uploaded main has all five Drive links and the live website URL, with no pending-link fields.
+- [ ] One hyperlink destination remains stale: the embedded project-report link targets old ID `1E25CX2nwRHSFqyAeUrupMleRkhuwKZI5`, still containing the main submission. The correct new report is ID `11UDKh64ofe3vVf9A2JxHYSxEYy_LxvDe`.
+- [ ] Restore the approved 18-page report at that embedded old target to preserve the current main/manifest hashes, or separately revise/reverify/reupload main and manifest for the new target. No edit made by this verification-only check.
+- [ ] Viewer-only confirmation, headphone approval and applicable organizer/content requirements remain. Integrity passes; full submission readiness awaits the remaining destination/approval gates.
