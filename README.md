@@ -147,7 +147,12 @@ The public deployment supports guest exploration and browser-local progress. Acc
 - [Technical Architecture](docs/TECH_ARCHITECTURE.md)
 - [Database Schema](docs/DATABASE_SCHEMA.md)
 - [Security and Privacy](docs/SECURITY_AND_PRIVACY.md)
-- [Deployment Verification](docs/PHASE_10_DEPLOYMENT_VERIFICATION.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Testing and Verification](docs/TESTING_AND_VERIFICATION.md)
+- [Initiative Catalogue](docs/INITIATIVE_CATALOGUE.md)
+- [Assets and Sources](docs/ASSETS_AND_SOURCES.md)
+- [Original Website Audit](docs/WEBSITE_AUDIT.md)
+- [Supabase Setup](docs/SUPABASE_SETUP.md)
 - [AI Usage Log](docs/AI_USAGE_LOG.md)
 
 ## Project Notice

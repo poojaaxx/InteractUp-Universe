@@ -1,10 +1,10 @@
-# Phase 3 design system proposal
+# Design system
 
-Date: 3 December 2026. The palette, local Manrope/Source Sans 3, semantic tokens and refined Confluence hero are approved. Phase 4B now applies the system across the complete homepage, with actual implementation notes at the end. [PHASE_4B_VERIFICATION.md](PHASE_4B_VERIFICATION.md) records current responsive/performance evidence; broader unimplemented product requirements remain proposals.
+Living Weave is the approved redesign system used by the completed application. Source CSS and implemented components are authoritative; reference sizes/budgets below are design guidance, not independent measurement or field guarantees. See [product behavior](PROJECT_BLUEPRINT.md), [sources](ASSETS_AND_SOURCES.md) and [verification](TESTING_AND_VERIFICATION.md).
 
 ## Color roles and section rhythm
 
-| Proposed token | Value | Role / usage rule |
+| Token | Value | Role / usage rule |
 | --- | --- | --- |
 | Obsidian | `#0B0D10` | Hero/discovery/final-action surfaces; primary text on light surfaces |
 | Warm Ivory | `#F4F2EB` | Main editorial surfaces and primary text on dark |
@@ -19,7 +19,7 @@ Date: 3 December 2026. The palette, local Manrope/Source Sans 3, semantic tokens
 
 Do not use all accents in every section. Allocate roughly 80% neutral surface/text, 15% brand violet or functional emphasis and up to 5% secondary accent as an art-direction guide, not a measured implementation ratio. H01 dark → H02 ivory → H03 ivory → H04 dark inset if present → H05 ivory → H06 ivory with coral annotation if supported → H07 ivory with strong dividing rule → H08 dark. Avoid alternating themes just to add effects.
 
-Lime is not an existing brand color; digital violet and coral also require creative approval. The logo retains its approved original colors and proportions. On dark, use an approved reverse asset or a quiet light plaque until one is available; never auto-invert the raster logo. Do not introduce a theme toggle unless a later requirement warrants it; light/dark here describe deliberate section treatments.
+Lime, digital violet and coral are approved redesign accents, not verified original-brand colors. The logo retains its approved original colors and proportions. On dark, use an approved reverse asset or a quiet light plaque until one is available; never auto-invert the raster logo. Do not introduce a theme toggle unless a later requirement warrants it; light/dark here describe deliberate section treatments.
 
 ## Contrast evaluation
 
@@ -44,7 +44,7 @@ For WCAG 2.2 AA, target at least 4.5:1 normal text and 3:1 large text, and 3:1 e
 
 ## Typography and hierarchy
 
-Propose **Manrope** for display/headings and **Source Sans 3** for body, controls and dense details. This intentionally evolves the observed Montserrat/Inter pairing; do not describe it as existing InteractUp typography. Use only two families and a minimal normal/semibold/bold range. Preserve spelling and meaning when headings wrap; no motion-dependent lettering or decorative word substitutions.
+Use **Manrope** for display/headings and **Source Sans 3** for body, controls and dense details. This intentionally evolves the observed Montserrat/Inter pairing; do not describe it as existing InteractUp typography. Use only two families and a minimal normal/semibold/bold range. Preserve spelling and meaning when headings wrap; no motion-dependent lettering or decorative word substitutions.
 
 | Role | 1440 px starting value | 390 px starting value | Rule |
 | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Propose **Manrope** for display/headings and **Source Sans 3** for body, control
 
 Starting display tracking: about −0.035 em; body tracking normal. Use content-driven interpolation between breakpoints, not a fixed height that clips text. No third mono font for dashboard imitation; use tabular numerals from the body family when needed.
 
-License sources reviewed: [Manrope OFL](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt), [Source Sans 3 OFL](https://github.com/google/fonts/blob/main/ofl/sourcesans3/OFL.txt). No fonts were acquired during Phase 3 definition; Phase 4A now self-hosts 400–700 Latin variable WOFF2 subsets with license/provenance files in `src/assets/fonts/` (53,404 bytes combined). No runtime external font service is needed.
+License sources reviewed: [Manrope OFL](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt), [Source Sans 3 OFL](https://github.com/google/fonts/blob/main/ofl/sourcesans3/OFL.txt). The application self-hosts 400–700 Latin variable WOFF2 subsets with license/provenance files in `src/assets/fonts/` (53,404 bytes combined). No runtime external font service is needed.
 
 ## Grid, space and shape
 
@@ -101,7 +101,7 @@ Use actual buttons for in-place state and links for navigation. Prefer 44×44 CS
 
 ## Motion ownership and performance budgets
 
-These are proposed implementation budgets consistent with the technical plan, not achieved measurements for an unbuilt design.
+These are design budgets; actual measurements and limitations are reported in the verification guide.
 
 | Concern | Practical initial budget / behavior |
 | --- | --- |
@@ -121,36 +121,40 @@ These are proposed implementation budgets consistent with the technical plan, no
 | WebGL/context failure | Keep poster and equivalent semantic controls/list; allow retry once with explicit control, no reload loop |
 | Layout stability | Reserve scene/image/menu space; font fallbacks tested; no inserted strip displacing a focused control |
 
-Use CSS for hover/focus/color, Motion for component/panel transitions, GSAP/ScrollTrigger only for a later approved H05 storytelling timeline and React Three Fiber for scene object/camera state. One owner per animated property: do not let GSAP and Motion both transform the same DOM node or let a scene loop fight pointer state. Native scroll remains default; Lenis decision stays deferred. No pinned scroll sequence in the first homepage proposal.
+Use CSS for hover/focus/color, Motion for component/panel transitions and deferred GSAP/ScrollTrigger for editorial storytelling and React Three Fiber for scene object/camera state. One owner per animated property: do not let GSAP and Motion both transform the same DOM node or let a scene loop fight pointer state. Native scroll remains default; Lenis decision stays deferred. No pinned scroll sequence in the first homepage proposal.
 
 Core Web Vitals targets remain LCP ≤2.5 s, INP ≤200 ms, CLS ≤0.1 at the 75th percentile when field data exists. Lab results and design targets must not be presented as field passes. [Web Vitals reference](https://web.dev/articles/vitals)
 
-## Review acceptance before implementation
+## Accessibility review
 
-Approve screen hierarchy at 1440/390, test 320 px and 200%/400% zoom when implemented, validate actual contrast over all imagery and states, run keyboard/screen-reader tasks, prototype the two immersive contexts against budgets and confirm permissioned content. No numeric budget or wireframe establishes that an unbuilt scene is usable or fast.
+Review screen hierarchy at 1440/390, test 320 px and 200%/400% zoom, validate actual contrast over all imagery and states, run keyboard/screen-reader tasks, prototype the two immersive contexts against budgets and confirm permissioned content. No numeric budget or wireframe establishes that an unbuilt scene is usable or fast.
 
-## Phase 4A.1 implementation refinement
+## Hero implementation
 
-H01 retains the approved palette/fonts/tokens. Desktop display type now reaches 104 px at 1440 and 128 px at 1920, with a staggered second line. Mobile goal labels are 14 px, metadata generally 11–12 px, selected descriptions 14 px. Static artwork is 130–154 px high; shared geometry/projection gives each goal a distinct perspective without WebGL. Satin roughness 0.56, metalness 0.06, analytic lighting and a 1024 shadow map require no postprocessing. Scene entrance is 420 ms, headline translation 420–450 ms, finite interruptible object easing with no idle loop. Original targets are not achieved performance claims; see [Phase 4A.1 verification](PHASE_4A1_VERIFICATION.md).
+H01 retains the approved palette/fonts/tokens. Desktop display type now reaches 104 px at 1440 and 128 px at 1920, with a staggered second line. Mobile goal labels are 14 px, metadata generally 11–12 px, selected descriptions 14 px. Static artwork is 130–154 px high; shared geometry/projection gives each goal a distinct perspective without WebGL. Satin roughness 0.56, metalness 0.06, analytic lighting and a 1024 shadow map require no postprocessing. Scene entrance is 420 ms, headline translation 420–450 ms, finite interruptible object easing with no idle loop. Original targets are not achieved performance claims; see [Recorded verification](TESTING_AND_VERIFICATION.md).
 
-## Phase 4B implemented section patterns
+## Homepage patterns
 
-The approved palette, Manrope/Source Sans 3 and hero geometry remain. Section headlines interpolate roughly 36–76 px, editorial rows replace repeated card grids, dark network buttons use explicit selected/pressed states, and native controls prefer 44 px targets. Original SVG art uses ink/brand violet on muted ivory/coral/lime fields; it never stands in for participant photography. Compact mobile network tiles and full-width timer/select controls preserve readable task parity. The Passport paper is flat and unrotated on mobile. Native scrolling continues, with short Motion mini panel translations and deferred GSAP decorative path draws only on eligible non-reduced desktop views. [Measured performance and actual responsive evidence](PHASE_4B_VERIFICATION.md) supersede aspirational targets above.
+The approved palette, Manrope/Source Sans 3 and hero geometry remain. Section headlines interpolate roughly 36–76 px, editorial rows replace repeated card grids, dark network buttons use explicit selected/pressed states, and native controls prefer 44 px targets. Original SVG art uses ink/brand violet on muted ivory/coral/lime fields; it never stands in for participant photography. Compact mobile network tiles and full-width timer/select controls preserve readable task parity. The Passport paper is flat and unrotated on mobile. Native scrolling continues, with short Motion mini panel translations and deferred GSAP decorative path draws only on eligible non-reduced desktop views. [Measured performance and actual responsive evidence](TESTING_AND_VERIFICATION.md) supersede aspirational targets above.
 
-## Phase 4B.2 visual refinement
+## Responsive refinement
 
-Approved tokens, font files, hero headline/sculpture and palette are unchanged. Tablet hero grid clearance, two-column mobile audience choices, compact network/list treatments and larger 12–14 px discovery metadata improve usability. Related-item targets now have at least 44 px height. Ecosystem introduction and human illustration/text proportions vary the editorial rhythm. Inline journey steps use text plus state borders; finite completion feedback uses existing Motion and CSS while GSAP owns the separate scroll paths. Reduced motion removes transitions and keeps the actual progress/content visible. [Rendered evidence and limitations](PHASE_4B2_VERIFICATION.md).
+Approved tokens, font files, hero headline/sculpture and palette are unchanged. Tablet hero grid clearance, two-column mobile audience choices, compact network/list treatments and larger 12–14 px discovery metadata improve usability. Related-item targets now have at least 44 px height. Ecosystem introduction and human illustration/text proportions vary the editorial rhythm. Inline journey steps use text plus state borders; finite completion feedback uses existing Motion and CSS while GSAP owns the separate scroll paths. Reduced motion removes transitions and keeps the actual progress/content visible. [Rendered evidence and limitations](TESTING_AND_VERIFICATION.md).
 
-## Phase 5 dedicated visual grammar
+## Constellation visual grammar
 
-The dedicated Constellation extends the palette/fonts with a compact field-guide introduction, a dark woven landscape and an ivory detail panel. Layered ribbon faces/seams/shadows and deterministic positions provide spatial reading without WebGL. Speaking/exchange/idea/institutional reading islands use varied restrained corner/fold/artwork treatments, not popularity-based node sizes. Goal color and highlighted relationships clarify context. Directory-first mobile shares the same data and uses an optional stepped SVG layout rather than compressing desktop coordinates. Labels are HTML; no essential operation needs a canvas, dragging or hover. Focused-mode opacity preserves at least 4.5:1 in the sampled unrelated-node body/metadata pairs. [Actual evidence](PHASE_5_VERIFICATION.md).
+The dedicated Constellation extends the palette/fonts with a compact field-guide introduction, a dark woven landscape and an ivory detail panel. Layered ribbon faces/seams/shadows and deterministic positions provide spatial reading without WebGL. Speaking/exchange/idea/institutional reading islands use varied restrained corner/fold/artwork treatments, not popularity-based node sizes. Goal color and highlighted relationships clarify context. Directory-first mobile shares the same data and uses an optional stepped SVG layout rather than compressing desktop coordinates. Labels are HTML; no essential operation needs a canvas, dragging or hover. Focused-mode opacity preserves at least 4.5:1 in the sampled unrelated-node body/metadata pairs. [Actual evidence](TESTING_AND_VERIFICATION.md).
 
-## Phase 6 audience compositions
+## Audience compositions
 
-Shared tokens/fonts and navigation remain. Students use an expression ribbon and horizontal roadmap; professionals use perspective steps, objective rows and an ink planner; institutions use layered programme sheets and a ruled cycle; companies use an ink/coral opening, shared-table drawing and preparation brief; communities use offset conversational forms and interest rows; founders use an open notebook and page-local reflection. Mobile prioritizes action and compact stage choices, omits large decorative art and progressively discloses secondary references. Long company choices use full-width rows. These are lightweight vector/HTML interactions, with existing finite Motion panel transitions and no new WebGL/scroll engine. [Rendered verification](PHASE_6_VERIFICATION.md).
+Shared tokens/fonts and navigation remain. Students use an expression ribbon and horizontal roadmap; professionals use perspective steps, objective rows and an ink planner; institutions use layered programme sheets and a ruled cycle; companies use an ink/coral opening, shared-table drawing and preparation brief; communities use offset conversational forms and interest rows; founders use an open notebook and page-local reflection. Mobile prioritizes action and compact stage choices, omits large decorative art and progressively discloses secondary references. Long company choices use full-width rows. These are lightweight vector/HTML interactions, with existing finite Motion panel transitions and no new WebGL/scroll engine. [Rendered verification](TESTING_AND_VERIFICATION.md).
 
-## Phase 7 local journal and planner
+## Journal and planner
 
 Lightweight studies compared an open folio, horizontal ledger and continuous thread. The open folio supplies the Passport's asymmetric journal/cover composition; the continuous thread informs its actual activity timeline. A horizontal parallel-module layout was rejected as generic. Navigator uses an ink/lime decision opening and a connected semantic roadmap, not chat bubbles or an analytics dashboard. Stable milestone markers disclose actual requirements/dates without XP, fictional charts or official credentials.
 
-Mobile omits the decorative cover, keeps direct section links, compacts roadmap stops and discloses optional journal sections. Saved plan steps remain readable with explicit local/self-reported wording. Motion mini owns finite generated-plan/reset transitions; no WebGL, chart dependency, continuous rendering or new scroll system. [Rendered evidence](PHASE_7_VERIFICATION.md).
+Mobile omits the decorative cover, keeps direct section links, compacts roadmap stops and discloses optional journal sections. Saved plan steps remain readable with explicit local/self-reported wording. Motion mini owns finite generated-plan/reset transitions; no WebGL, chart dependency, continuous rendering or new scroll system. [Rendered evidence](TESTING_AND_VERIFICATION.md).
+
+## Creative direction and selection
+
+The selected Living Weave direction favors editorial hierarchy, human connection, original procedural ribbons and restrained goal-based motion over generic gaming/crypto/space templates. Alternative studies were reviewed before choosing the open Confluence sculpture. The homepage/storyboard contracts are consolidated in [the blueprint](PROJECT_BLUEPRINT.md). No essential interaction depends on WebGL, hover, dragging, sound or animation; performance and accessible parity take precedence over extra effects.

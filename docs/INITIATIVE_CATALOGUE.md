@@ -34,9 +34,9 @@ An explicit query/goal filter/audience/programme type determines matching record
 
 Company visitors have no verified company-specific catalogue record. A clearly labeled organization alternative points to the published partnership-query contact and existing company pathway; it does not invent sponsorships, hiring or programme offers. Institutional visitors can inspect the published immersion reference. Other next actions reuse the existing original speaking prompt/local milestone or an official information source. Opening a link is not a submitted or confirmed application.
 
-The source review establishes public text/interface presence, not real-world delivery, current availability, official ownership approval, image rights, statistics or comprehensive initiative coverage. No public participant roster, photograph, testimonial or personal data is migrated. [Phase 5 verification](PHASE_5_VERIFICATION.md) records actual browser and test evidence.
+The source review establishes public text/interface presence, not real-world delivery, current availability, official ownership approval, image rights, statistics or comprehensive initiative coverage. No public participant roster, photograph, testimonial or personal data is migrated. [Testing and verification](TESTING_AND_VERIFICATION.md) records actual browser and test evidence.
 
-## Phase 6 source review and editorial audience change
+## Source review and editorial audience coverage
 
 Rechecked the official homepage and immersion page on 5 December 2026. No new stable initiative was added: gallery/challenge interfaces, general claims and future-event mentions did not establish a sufficiently detailed current opportunity record. The five-reference set, seven goal-based edges, official URLs and unverified availability remain. Institution guides paraphrase the published simulation/debrief/observation/faculty-feedback cycle; this is programme context, not verified delivery or a promised curriculum. Company interests are explicitly visitor questions, not commercial offerings.
 
