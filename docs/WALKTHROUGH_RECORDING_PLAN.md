@@ -132,7 +132,9 @@ This is a source-usage check, not merely a package list. Versions are pinned in 
 | Playwright | `playwright.config.ts`, `tests/e2e/`, Phase 10 hosted ledger | Behavioral browser regressions; emulation is not actual Safari |
 | Vercel | Phase 10 deployment report, verified public domain/source status | Public guest hosting on Hobby; does not host enabled account services |
 
-Do not list Lenis, a runtime LLM/AI model, generated photos/video, live member networking, an admin suite, certificates or real event registrations as shipped features. Distinguish Codex-assisted development (see AI usage log) from runtime AI; follow organizer disclosure rules once supplied.
+Poojaa used ChatGPT for brainstorming, day-by-day planning, learning unfamiliar concepts, refining presentation wording, and coding help through error explanations and short code suggestions. Poojaa chose which suggestions to use and approved the project direction and scope. This short summary is not exhaustive; reconcile additional assistance in the dated AI usage log before submission.
+
+Do not list Lenis, a runtime LLM/AI model, generated photos/video, live member networking, an admin suite, certificates or real event registrations as shipped features. Distinguish development assistance (see AI usage log) from runtime AI; follow organizer disclosure rules once supplied.
 
 ## Existing assets and minimal title treatment
 

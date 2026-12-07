@@ -12,7 +12,8 @@ Phase 9 ended before deployment. Phase 10A now authorizes the restricted guest r
 ## Source material prepared in this repository
 
 - [ ] Reconcile [final audit](PHASE_9_FINAL_AUDIT.md), [demonstration sequence](COMPETITION_DEMO_SCRIPT.md), architecture, schema, security/privacy, asset provenance and AI usage log with the final checked-out commit.
-- [ ] Verify exact installed technologies from package-lock.json. Runtime: Next.js App Router, React/TypeScript, Tailwind, Motion, GSAP/ScrollTrigger, React Three Fiber/Three.js/Drei and Supabase Auth/database/SSR. Development assistance: OpenAI Codex; verification: Playwright and axe. Lenis, runtime LLM/AI, generated photos/video and unused media plugins are not implemented tools.
+- [ ] Verify exact installed technologies from package-lock.json. Runtime: Next.js App Router, React/TypeScript, Tailwind, Motion, GSAP/ScrollTrigger, React Three Fiber/Three.js/Drei and Supabase Auth/database/SSR. Verification: Playwright and axe. Lenis, runtime LLM/AI, generated photos/video and unused media plugins are not implemented tools.
+- [ ] Use the current AI disclosure summary: Poojaa used ChatGPT for brainstorming, day-by-day planning, learning unfamiliar concepts, refining presentation wording, and coding help through error explanations and short code suggestions. Poojaa chose which suggestions to use and approved the project direction and scope. This is not exhaustive; reconcile additional assistance in the dated AI usage log before submission.
 - [ ] Identify original SVG/procedural sculpture/connection mark and local Manrope/Source Sans 3 OFL assets. Keep official content source references separate from AI authorship and asset permission.
 - [ ] Recheck source links, README setup, blank .env.example, lockfile and clean credential-free installation. Never include real environment files, test passwords, session state, personal reflections or raw provider logs in a source/Drive export.
 

@@ -4,6 +4,18 @@ Name correction: the owner is **Poojaa**. Historical Git identity/configuration 
 
 Project: InteractUp Universe. Started 3 December 2026, Asia/Kolkata. This log describes actual assistance in this workspace and future logging requirements; it is not evidence that unbuilt features exist.
 
+## Current disclosure summary
+
+Poojaa used ChatGPT for brainstorming, day-by-day planning, learning unfamiliar concepts, refining presentation wording, and coding help through error explanations and short code suggestions. Poojaa chose which suggestions to use and approved the project direction and scope.
+
+1. **Brainstorming** — ChatGPT helped me explore different ways to develop the redesign idea. I chose which ideas to carry forward.
+2. **Day-by-day planning** — ChatGPT helped break the work into smaller tasks across several days. I set the priorities and adjusted the plan as the project progressed.
+3. **Learning** — ChatGPT gave me plain-language explanations and small examples for unfamiliar concepts.
+4. **Presentation writing** — ChatGPT helped refine wording I had already drafted for the presentation.
+5. **Coding** — ChatGPT helped explain error messages and offered short code suggestions. I reviewed the suggestions and decided what fit the project.
+
+This owner-provided summary is not exhaustive and does not replace the dated records below. Those records also describe implementation, testing, graphics, media production and documentation assistance. Review and reconcile those additional contributions before treating this short summary as a complete submission declaration. No entirely manual code-authorship or manual-editor claim is made here.
+
 ## Actual usage to date
 
 | Date | Tool / assistant | Actual contribution | Human verification / limits |
