@@ -1,5 +1,37 @@
 # Phase 11D — final submission package verification
 
+## Latest remote verification — not ready, 7 December 2026
+
+Following Poojaa's confirmation of version uploads, a new read-only verification inspected the actual current submission folder and downloaded every file without owner authentication. **The remote package fails integrity and main-document hyperlink checks.** The earlier local link-complete revision below remains correct locally; it has not been uploaded to the correct main-document file ID.
+
+### Confirmed remote findings
+
+| Current remote file | Downloaded evidence | Result |
+| --- | --- | --- |
+| `01_Final_Submission_Poojaa.docx`, ID `16vVNwkxzUDI-YfeihCKH1Yp5Z2vA1yhG` | 378,988 bytes; SHA-256 `52ba6f0989e30529bb833dc5f8d57ef4190fc672b00f3531ba6deced023a8450` | Older packaging version. Live website hyperlink is present; all five actual Drive targets are absent and the five table link fields remain pending. |
+| `03_Project_Documentation_Poojaa.docx`, ID `1E25CX2nwRHSFqyAeUrupMleRkhuwKZI5` | 379,183 bytes; SHA-256 `78f7ab428bf864fc89eddcbd899555f262229bf2837ab63a7610f4070501fa4c` | Contains the latest seven-page **main submission document**, rather than the approved 18-page project report. Its project-document link points back to this same incorrectly replaced file. |
+| Supporting testing summary, ID `1UsjonyKs767qdtQCTUXsXXSldrChxVkj` | 41,376 bytes; approved latest local hash matches | Correct updated summary. |
+| Supporting integrity manifest, ID `1Jia7GsokGdlUpSrdfPZ03QWXxIXp6Q3P` | 5,501 bytes; latest local manifest bytes match | Correct manifest, but two files fail its expected content hashes. |
+
+The visible supporting folder is now ID `1uwjcly5e7Kf3FQFcf1JBqajfAmjdTKqx`. Its updated summary/manifest are new file IDs; the old supporting-folder file IDs are not assumed to represent the current upload. The supplied top-level folder and four primary source/video/report links remain the same. An extra older root-level testing summary is still present and distinct from the correct supporting copy.
+
+The remote manifest has **22 of 24 listed file hashes matching**. The two failures are exactly the main submission and project report above. Including the verified manifest itself, **23 of the expected 25 files** match the local delivery package. The extra root testing summary gives 26 remotely visible/downloaded files. No required path is missing. Source ZIP, refined video, tools/AI report, revised supporting summary, supporting text, eight screenshots and four diagrams all match approved bytes. Source ZIP CRC passed for all 171 members.
+
+The actual downloaded DOCX relationships were parsed, not inferred from names or success messages. Both downloaded Word files retain author **Poojaa** and valid DOCX containers. The current uploaded main document fails the explicit requirement to contain all five actual Drive hyperlinks. The correct local main document still contains them and the live URL; no new local regeneration is necessary.
+
+### Judge access and remaining gates
+
+All **26 unsigned file downloads returned HTTP 200** and complete bytes, using a fresh Playwright request context without owner cookies or credentials. A fresh installed-Chrome context independently opened the submission folder and live website with HTTP 200 and no login redirect; the website displayed its expected headline. These checks establish signed-out read/download access, not public Editor/Viewer role certification. Permission-role fields remain unavailable through the connector. No new Drive browser-video playback or full Word editor rendering is claimed by this check.
+
+Two precise owner corrections are required, preserving existing IDs and links through **Manage versions → Upload new version**:
+
+1. On the existing **01 main submission file**, upload local `01_Final_Submission_Poojaa.docx` (379,183 bytes, SHA-256 `78f7ab428bf864fc89eddcbd899555f262229bf2837ab63a7610f4070501fa4c`).
+2. On the existing **03 project documentation file**, upload local `03_Project_Documentation_Poojaa.docx` (1,391,566 bytes, SHA-256 `effa8bf0f6082fbda075140f4429af01fc1d43cfb86ae69cfdee1632f02300f5`), restoring the approved 18-page report. Do not upload the main submission file into this target.
+
+Both correct local files are in `tmp/competition-submission/final-release/InteractUp_Universe_Poojaa_Round_1/`. The correct remote supporting summary and manifest need no further change for these two corrections: their expected hashes already describe the intended files. Recheck remote hashes and all six required hyperlink destinations after replacement. Confirm Viewer-only sharing, final headphone approval and applicable official organizer/content requirements. No official rulebook or new owner audio approval was supplied; do not certify duration/synthetic-narration compliance. Existing physical-mobile/Safari/screen-reader/field-performance limits remain disclosed.
+
+This verification made no remote write, deletion, sharing or local deliverable change. It did not modify the website, repository visibility, authentication, Supabase or deployment. Downloaded evidence remains ignored and local. **Final readiness: blocked by two remote file-version mismatches, with access-role/owner/organizer confirmations still outstanding.** No organizer submission occurred.
+
 ## Current link-complete revision — 7 December 2026
 
 Poojaa supplied all five actual links. They have been inserted as clickable hyperlinks into the actual seven-page consolidated Word document. **Zero missing-link fields remain.** The local package is still not certified submission-ready: the revised files must replace their older uploaded copies, Viewer-only permissions need owner confirmation, and final audio/organizer/content gates remain open. The original 6 December checkpoint below is historical and its five-pending-link statements are superseded here.

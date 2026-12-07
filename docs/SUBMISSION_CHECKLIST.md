@@ -112,3 +112,15 @@ Poojaa supplied all five links. This supersedes the missing-link gate above; rem
 - [ ] Confirm Viewer-only role and final preview/playback access; metadata does not expose role information.
 - [ ] Final owner headphone approval, official duration/narration/AI/file/sharing requirements and outstanding content permissions/availability.
 - [ ] Separate authorization for any organizer portal submission. Physical-device/accessibility/field-performance limits remain disclosed.
+
+### Latest remote verification — two upload mismatches
+
+The owner reported version replacement; independent downloads found two incorrectly versioned targets. This remote checkpoint supersedes any assumption that the correct local link-complete document is already uploaded.
+
+- [x] All 26 visible files downloaded signed-out with HTTP 200; website and main folder opened without login.
+- [x] Revised supporting summary and manifest match latest local files; source ZIP/video/tools report and remaining supporting materials match approved bytes.
+- [x] Remote DOCX hyperlinks and Poojaa author inspected directly. Local main document remains correct and unchanged.
+- [ ] Remote main DOCX: still the old 378,988-byte version, missing all five actual Drive links. Upload the correct local 379,183-byte main DOCX to the existing **01** file.
+- [ ] Remote project DOCX: contains the main submission content. Restore the correct local 1,391,566-byte, 18-page report to the existing **03** file.
+- [ ] Reverify after these two replacements: current manifest result is 22/24 matching entries, with exactly those two failures. Keep existing links; no local regeneration or new summary/manifest upload is needed.
+- [ ] Viewer-only role confirmation, owner headphone approval and applicable organizer/content gates remain. Extra older root testing summary is distinct from the correct supporting copy. No automatic submission.
