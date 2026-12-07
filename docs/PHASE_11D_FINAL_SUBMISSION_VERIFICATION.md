@@ -1,5 +1,22 @@
 # Phase 11D — final submission package verification
 
+## New project-report URL inserted — two local files to replace
+
+On 7 December 2026, Poojaa supplied the replacement URL, https://docs.google.com/document/d/1cnkmvrs0EiYu9jjgSqrznL89rpK1yr0s/edit?usp=drive_link&ouid=116387249393511264317&rtpof=true&sd=true, and authorized changing that hyperlink and the manifest only. Metadata and a fresh unsigned download match the approved 18-page report SHA-256 `effa8bf0f6082fbda075140f4429af01fc1d43cfb86ae69cfdee1632f02300f5`.
+
+The consolidated DOCX was patched at exactly one hyperlink relationship attribute. **All other DOCX parts, body text, styles, other hyperlinks and Poojaa metadata remain byte-identical.** Previous main/manifest copies were retained outside the judge folder. Only two shipping files changed:
+
+| File relative to the existing package folder | Bytes | New SHA-256 |
+| --- | ---: | --- |
+| `01_Final_Submission_Poojaa.docx` | 379,228 | `c8106b9e69cc03f4d78610d47e5ca461f962b91c0796b1a5c076db7d32ff96c8` |
+| `06_Supporting_Materials/Package_Integrity_Manifest.json` | 5,501 | `31e188ef99d85b4a2518348747614443277cce78b1db68a9965a931b1b594851` |
+
+The manifest changes only the main document's byte count/hash; its other entries and metadata are unchanged. All **24 local manifest entries pass** and the other **23 shipping files are unchanged**. The new DOCX passes ZIP/structure/Poojaa metadata checks; all five required Drive targets and the live URL appear as clickable Word relationships and PDF annotations. The exact supplied project URL replaces the obsolete target. The private GitHub reference is unchanged.
+
+Native Word 16 reopened/rendered the main document at seven pages. All seven pages were visually inspected and their PNG hashes are pixel-identical to the pre-edit approved render. Fresh unsigned downloads of source ZIP, video, new project report and tools/AI all returned HTTP 200 with approved hashes. Folder and live website returned HTTP 200 with expected content and no login redirect. Viewer-only permissions and organizer compliance are not certified by these checks.
+
+Owner next action: use **Manage versions → Upload new version** on the existing main submission file and supporting manifest, selecting exactly those two paths under `tmp/competition-submission/final-release/InteractUp_Universe_Poojaa_Round_1/`. Keep current Drive IDs. The project report, testing summary and all other materials need no further replacement. **Remote replacement/reverification remain pending; the local stale-link defect is resolved.** Final owner audio, Viewer-role and applicable organizer/content gates remain. No website/application, unrelated shipping material or remote file was changed, and no organizer submission occurred.
+
 ## Final corrected-folder check — 24/24 integrity passed, one stale destination
 
 On 7 December 2026, after the owner reported correcting the two documents, the current folder was listed again. The correct documents are now present under **new IDs**, rather than the earlier IDs: main `1CzA2akflbDKvcMP6jlVirKWMLlCHs_CW`, project report `11UDKh64ofe3vVf9A2JxHYSxEYy_LxvDe`. Reusing the old ID map initially still retrieved the old files; the map was corrected against the actual current folder before the final integrity conclusion. No failure from the obsolete map is reported as a current-folder failure.

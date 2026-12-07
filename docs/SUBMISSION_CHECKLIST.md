@@ -133,3 +133,11 @@ The owner reported version replacement; independent downloads found two incorrec
 - [ ] One hyperlink destination remains stale: the embedded project-report link targets old ID `1E25CX2nwRHSFqyAeUrupMleRkhuwKZI5`, still containing the main submission. The correct new report is ID `11UDKh64ofe3vVf9A2JxHYSxEYy_LxvDe`.
 - [ ] Restore the approved 18-page report at that embedded old target to preserve the current main/manifest hashes, or separately revise/reverify/reupload main and manifest for the new target. No edit made by this verification-only check.
 - [ ] Viewer-only confirmation, headphone approval and applicable organizer/content requirements remain. Integrity passes; full submission readiness awaits the remaining destination/approval gates.
+
+### Replacement project URL — local correction complete
+
+- [x] Owner supplied report ID `1cnkmvrs0EiYu9jjgSqrznL89rpK1yr0s`; unsigned download matches the approved 18-page report.
+- [x] Replaced only the main DOCX's project hyperlink attribute; all other parts/links/content/formatting/Poojaa metadata preserved. Seven-page Word rendering and all seven page pixels unchanged.
+- [x] Refreshed main-document hash/size in manifest; 24/24 local entries pass and other 23 shipping files are unchanged. All five Drive targets and live URL verified signed-out.
+- [ ] Owner to replace only main DOCX (379,228 bytes) and supporting manifest (5,501 bytes) through Manage versions, preserving current IDs; verify remote hashes afterward. Testing summary and project report need no further replacement.
+- [ ] Final Viewer-only, headphone and applicable organizer/content approvals remain. No application or automatic submission action.
