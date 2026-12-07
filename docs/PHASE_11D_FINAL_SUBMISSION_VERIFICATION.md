@@ -1,5 +1,35 @@
 # Phase 11D — final submission package verification
 
+## Current link-complete revision — 7 December 2026
+
+Poojaa supplied all five actual links. They have been inserted as clickable hyperlinks into the actual seven-page consolidated Word document. **Zero missing-link fields remain.** The local package is still not certified submission-ready: the revised files must replace their older uploaded copies, Viewer-only permissions need owner confirmation, and final audio/organizer/content gates remain open. The original 6 December checkpoint below is historical and its five-pending-link statements are superseded here.
+
+| Artifact | Actual supplied link |
+| --- | --- |
+| Submission folder | https://drive.google.com/drive/folders/1V-P__aDYAzYt--1m7-MiWRnfFgxWkkLW?usp=drive_link |
+| Source ZIP | https://drive.google.com/file/d/1kdrBRqPQdr2ez77Fs-g7GsG2a3eaQu4T/view?usp=drive_link |
+| Refined walkthrough | https://drive.google.com/file/d/1HV5KjNqRobXecrgGjxR9_r-WrAMhAJxe/view?usp=drive_link |
+| Project documentation | https://docs.google.com/document/d/1E25CX2nwRHSFqyAeUrupMleRkhuwKZI5/edit?usp=drive_link |
+| Tools and AI disclosure | https://docs.google.com/document/d/1echWCuW6fya-XCq-24kosHoFncrq-yfW/edit?usp=drive_link |
+
+Unnecessary account-selection/tracking query fields were omitted from the supplied Docs URLs; file IDs and destinations are unchanged. Drive metadata identifies the expected artifacts and all four SHA-256 values match the approved local originals. The supplied folder was inspected only within its submission tree: all five primary files, the supporting folder, eight screenshots, four diagrams and supporting documents are present. An extra root-level testing-summary copy also remains; it was not deleted or moved. No unrelated Drive files were accessed.
+
+Fresh unsigned Chrome contexts loaded the folder, ZIP and film landing views with HTTP 200, visible artifact content and no login/access gate. The two Docs editor views timed out waiting for body text, so their editor rendering is not marked passed. Separate **unsigned HTTP downloads of all four linked files returned HTTP 200 and byte-identical approved hashes**, including both DOCX files and the complete 15,405,461-byte film. This establishes actual signed-out file-download access. It does not prove Viewer-only permissions or new in-browser Drive film playback. The connector returns `access_not_verified` and no permission-role information. No permissions were changed and no external file was replaced automatically.
+
+The revised local files are:
+
+- `01_Final_Submission_Poojaa.docx`: 7 pages, 379,183 bytes, SHA-256 `78f7ab428bf864fc89eddcbd899555f262229bf2837ab63a7610f4070501fa4c`.
+- `06_Supporting_Materials/Testing_and_Verification_Summary.docx`: 2 pages, 41,376 bytes, SHA-256 `28a3bdd8e3897fb3b0089ac67d554b4358f459d14e558249e66aeb615c57c051`.
+- `06_Supporting_Materials/Package_Integrity_Manifest.json`: refreshed hashes, zero pending Drive links, remaining readiness gates explicit.
+
+The current 25-file package is **19,428,920 bytes**. Previous local main/summary/manifest versions were backed up outside the judge folder. All 13 original root artifacts and 18 approved copied assets remain byte-identical. The source ZIP and approved report/movie originals are unchanged; application/dependency tests did not need repeating for a document-link edit.
+
+Native Word 16 reopened/rendered all four Word files. All seven revised main pages and two revised summary pages were visually inspected after final changes. All five supplied URLs are present as actual DOCX relationships and PDF link annotations; labels are visibly underlined hyperlinks. Page numbers, dates, A4/margins, image/table bounds, Poojaa metadata and shipping-text screening passed. The approved 24 report pages remain pixel-identical to Phase 11C renders. An intermediate footer edit was corrected before final verification to retain automatic page fields; no intermediate is delivered as final evidence.
+
+Owner next action: use **Manage versions → Upload new version** for the existing main DOCX, the summary under `06_Supporting_Materials`, and the integrity manifest, preserving their Drive URLs. Their older uploaded bytes were observed and have not been replaced here. Confirm intended Viewer access, preview/playback and final owner/organizer approvals. The owner upload guide alongside the local package now gives these replacement instructions. No organizer submission is performed.
+
+## Initial packaging checkpoint — 6 December 2026
+
 Prepared for **Poojaa**, 6 December 2026 (Asia/Kolkata). This report records actual deliverable files and executed checks. The latest explicit Phase 11D instruction authorizes local packaging and this documentation push; older phase restrictions remain historical.
 
 **Decision: local package complete; not ready for organizer submission.** Five real Drive links, judge-access verification, owner headphone approval and applicable organizer/asset requirements remain outstanding. No external entry was submitted, Drive artifact uploaded or repository visibility changed.

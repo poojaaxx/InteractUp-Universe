@@ -99,3 +99,16 @@ The actual 25-file folder is `tmp/competition-submission/final-release/InteractU
 - [ ] Separate explicit authorization for any organizer portal submission.
 
 Stop at the external-account/link boundary after the verified documentation push. No public signup, application, deployment setting, Supabase security, paid service, history rewrite or visibility change is part of this phase.
+
+### Phase 11D real-link follow-up — 7 December 2026
+
+Poojaa supplied all five links. This supersedes the missing-link gate above; remaining permissions/approval gates stay open. See the current revision at the top of [Phase 11D verification](PHASE_11D_FINAL_SUBMISSION_VERIFICATION.md).
+
+- [x] Five actual artifact/folder links identified and inserted into the seven-page main DOCX as real clickable hyperlinks; zero missing-link fields.
+- [x] Fresh signed-out downloads of source ZIP, film and both approved reports succeeded and matched approved SHA-256 values. Folder/ZIP/video landing pages opened without a login gate. Docs editor rendering timed out and is not marked passed.
+- [x] Submission folder and its supporting tree inspected; eight screenshots and four diagrams present. No unrelated Drive access or sharing change.
+- [x] Revised main/summary rendered in Word, all nine pages visually inspected; source/media/original reports preserved, and local integrity manifest refreshed.
+- [ ] Replace the older uploaded main DOCX, supporting testing summary and manifest with these local revisions using Manage versions; preserve existing links.
+- [ ] Confirm Viewer-only role and final preview/playback access; metadata does not expose role information.
+- [ ] Final owner headphone approval, official duration/narration/AI/file/sharing requirements and outstanding content permissions/availability.
+- [ ] Separate authorization for any organizer portal submission. Physical-device/accessibility/field-performance limits remain disclosed.
